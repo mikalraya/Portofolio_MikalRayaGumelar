@@ -21,7 +21,7 @@
   let scrollIdleTimer = null;
 
   /* Project detail data — used by the modal. No fake URLs: "#" = not provided. */
-  const projectLinks = { github: '#', demo: '#' };
+  // const projectLinks = { github: '#', demo: '#' };
 
   const projectsData = {
     'jastru': {
@@ -40,7 +40,7 @@
     },
     'bengkel-one': {
       title: 'Bengkel.One',
-      sub: 'Web-based Information System · 2025',
+      sub: 'PT Teknologi Mudah Terhubung',
       image: 'assets/projects/bengkel.one.png',
       fallback: 'BO',
       description: 'Web-based workshop information system used to support vehicle registration, service management, sparepart inventory, service monitoring, payment recording, and receipt management.',
@@ -68,7 +68,7 @@
     // },
     'infaq': {
       title: 'Infaq Niaga',
-      sub: 'Web-based Information System',
+      sub: 'PT Teknologi Mudah Terhubung',
       image: 'assets/projects/infaq.png',
       fallback: 'IN',
       description: 'Berperan sebagai Frontend Developer dalam pengembangan sistem Infaq Niaga. Bertanggung jawab dalam pembuatan tampilan (UI) sistem, mengimplementasikan desain ke dalam antarmuka yang sesuai dengan kebutuhan dan alur yang telah ditentukan.',
@@ -82,7 +82,7 @@
     },
     'kas-bb': {
       title: 'Kas Bengkel',
-      sub: 'Web-based Information System',
+      sub: 'PT Teknologi Mudah Terhubung',
       image: 'assets/projects/kas bb.png',
       fallback: 'KB',
       description: 'Berperan sebagai Full Stack Developer dalam pengembangan sistem Kas Bengkel. Bertanggung jawab memastikan frontend dan backend berjalan normal sesuai alur yang telah ditentukan, serta memastikan integrasi dengan database berjalan lancar.',
@@ -96,7 +96,7 @@
     },
     'phri': {
       title: 'PHRI Subang',
-      sub: 'Web-based Information System',
+      sub: 'PT Teknologi Mudah Terhubung',
       image: 'assets/projects/phri.png',
       fallback: 'PS',
       description: 'Berperan sebagai Full Stack Developer dalam pengembangan sistem PHRI Subang. Bertanggung jawab memastikan frontend dan backend berjalan normal sesuai alur yang telah ditentukan, serta memastikan integrasi dengan database berjalan lancar.',
