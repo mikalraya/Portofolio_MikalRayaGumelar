@@ -12,7 +12,7 @@ Semua konten ada di DOM (bisa dibaca crawler); JS hanya mengatur "OS" di atasnya
 | Experience | 2 pengalaman utama (deskripsi + tag) + 6 pengalaman lain (expandable) |
 | Projects | 6 project (gambar, judul, sub, kategori) + detail (deskripsi, role, tech, fitur, link GitHub/Demo opsional) |
 | Skills | 13 tools (logo brand), Analysis & System (4), Soft Skills (5) |
-| Education | D3 Sistem Informasi (IPK 3.78/4.00), SMA Negeri 3 Subang (IPS) |
+| Education | D3 Sistem Informasi (IPK 3.73/4.00), SMA Negeri 3 Subang (IPS) |
 | Certifications | MOS Excel 2023, Associate Data Analyst 2026, TOEIC 2026 |
 | Contact | WhatsApp, Instagram, Email, Lokasi; form "Send a Message" (wa.me / mailto, sempat di-comment) |
 | Dokumen | CV PDF |
