@@ -74,8 +74,47 @@
 .window--day::before, .window--day::after { background: #f1e4c8; }
 .window--day .tree {
   position: absolute; left: 18px; bottom: 0; width: 70px; height: 80px;
-  background: radial-gradient(circle at 50% 40%, #4f9a46 0 30px, transparent 31px), linear-gradient(90deg, transparent 32px, #6b4423 32px 38px, transparent 38px);
+  background: radial-gradient(circle at 50% 40%, var(--leaf, #4f9a46) 0 30px, transparent 31px), linear-gradient(90deg, transparent 32px, var(--trunk, #6b4423) 32px 38px, transparent 38px);
 }
+
+/* ---- live sky: js sets data-sky = morning | day | dusk | night from the visitor's clock ---- */
+.window--day .cloud { background: var(--cloud, #fff); box-shadow: 8px -6px 0 var(--cloud, #fff), 16px 0 0 var(--cloud, #fff); }
+.sky-sun, .sky-moon, .sky-stars { position: absolute; display: none; }
+.sky-sun {
+  width: 24px; height: 24px; background: var(--sun, #ffe066);
+  clip-path: polygon(30% 0, 70% 0, 70% 10%, 90% 10%, 90% 30%, 100% 30%, 100% 70%, 90% 70%, 90% 90%, 70% 90%, 70% 100%, 30% 100%, 30% 90%, 10% 90%, 10% 70%, 0 70%, 0 30%, 10% 30%, 10% 10%, 30% 10%);
+  box-shadow: 0 0 0 40px #fff0;
+}
+.sky-moon {
+  right: 20px; top: 16px; width: 22px; height: 22px; border-radius: 50%;
+  box-shadow: inset -7px 3px 0 0 #f6efc6; filter: drop-shadow(0 0 6px #f6efc666);
+}
+.sky-stars {
+  inset: 0 0 35% 0;
+  background:
+    radial-gradient(circle, #fff 0 1px, transparent 1.5px) 6px 8px / 34px 26px,
+    radial-gradient(circle, #fff9 0 1px, transparent 1.5px) 22px 20px / 41px 31px,
+    radial-gradient(circle, #ffe9a8 0 1.2px, transparent 1.8px) 15px 4px / 57px 37px;
+  animation: twinkle 2.4s steps(2) infinite;
+}
+@keyframes twinkle { 50% { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .sky-stars { animation: none; } }
+
+.floor[data-theme="living"] .window--day[data-sky="morning"] { background: linear-gradient(#7ec3f2, #cde9f8 62%, #ffe7b3); }
+.window--day[data-sky="morning"] .sky-sun { display: block; left: 112px; top: 92px; --sun: #fff1a6; }
+.window--day[data-sky="morning"] { --leaf: #5aa64f; }
+
+.window--day[data-sky="day"] .sky-sun { display: block; right: 16px; top: 12px; }
+
+.floor[data-theme="living"] .window--day[data-sky="dusk"] { background: linear-gradient(#3d3274, #8f4a86 34%, #e8705a 66%, #ffb35c); }
+.window--day[data-sky="dusk"] .sky-sun { display: block; left: 104px; top: 108px; width: 30px; height: 30px; --sun: #ff8a3d; }
+.window--day[data-sky="dusk"] { --cloud: #f6b3a0; --leaf: #3f6e3a; --trunk: #4d2f18; }
+
+.floor[data-theme="living"] .window--day[data-sky="night"] { background: linear-gradient(#070b22, #141c45 62%, #27306a); }
+.window--day[data-sky="night"] .sky-moon,
+.window--day[data-sky="night"] .sky-stars { display: block; }
+.window--day[data-sky="night"] .cloud { opacity: .35; }
+.window--day[data-sky="night"] { --cloud: #6b74a8; --leaf: #1c3a2b; --trunk: #2a1b10; }
 .curtain { position: absolute; z-index: 3; top: -8px; left: -14px; width: 26px; height: calc(100% + 16px); background: repeating-linear-gradient(90deg, #a3343a 0 6px, #86282d 6px 10px); }
 .curtain--r { left: auto; right: -14px; }
 
@@ -87,8 +126,21 @@
   position: absolute; z-index: 1; left: calc(var(--col) + 46%); top: 60px; display: none;
   width: 44px; height: 44px; background: #f4ead2; border: 5px solid #3b2a1c; box-shadow: 3px 3px 0 #0005;
 }
-.clock::before { content: ''; position: absolute; left: 16px; top: 6px; width: 3px; height: 13px; background: #222; }
-.clock::after { content: ''; position: absolute; left: 16px; top: 16px; width: 11px; height: 3px; background: #222; }
+/* hour marks at 12 / 3 / 6 / 9 */
+.clock::before {
+  content: ''; position: absolute; inset: 2px;
+  background:
+    linear-gradient(#3b2a1c, #3b2a1c) 50% 0 / 2px 4px no-repeat,
+    linear-gradient(#3b2a1c, #3b2a1c) 50% 100% / 2px 4px no-repeat,
+    linear-gradient(#3b2a1c, #3b2a1c) 0 50% / 4px 2px no-repeat,
+    linear-gradient(#3b2a1c, #3b2a1c) 100% 50% / 4px 2px no-repeat;
+}
+/* centre pin */
+.clock::after { content: ''; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; background: #c0392b; z-index: 2; }
+.clock span { position: absolute; left: 50%; bottom: 50%; transform-origin: 50% 100%; background: #1d1d22; }
+.clock-h { width: 3px; height: 9px; margin-left: -1.5px; transform: rotate(var(--h, 300deg)); }
+.clock-m { width: 2px; height: 13px; margin-left: -1px; transform: rotate(var(--m, 60deg)); }
+.clock-s { width: 1px; height: 14px; margin-left: -.5px; background: #c0392b !important; transform: rotate(var(--s, 0deg)); }
 
 .sofa {
   position: absolute; z-index: 1; right: 60px; bottom: 30px; width: 230px; height: 88px; display: none;

@@ -1061,6 +1061,34 @@
     }
   });
 
+  /* ------------------------------------------------------------------ */
+  /* Living room: wall clock + window sky follow the visitor's real time */
+  /* ------------------------------------------------------------------ */
+  const wallClock = $('#wallClock');
+  const skyWindow = $('#skyWindow');
+  function skyFor(d) {
+    const t = d.getHours() + d.getMinutes() / 60;
+    if (t >= 5 && t < 10) return 'morning';     // pagi
+    if (t >= 10 && t < 15) return 'day';        // siang
+    if (t >= 15 && t < 18.5) return 'dusk';     // sore / senja
+    return 'night';                             // malam
+  }
+  function tickTime() {
+    const d = new Date();
+    const s = d.getSeconds(), m = d.getMinutes() + s / 60, h = (d.getHours() % 12) + m / 60;
+    if (wallClock) {
+      wallClock.style.setProperty('--s', s * 6 + 'deg');
+      wallClock.style.setProperty('--m', m * 6 + 'deg');
+      wallClock.style.setProperty('--h', h * 30 + 'deg');
+    }
+    if (skyWindow) {
+      const sky = skyFor(d);
+      if (skyWindow.dataset.sky !== sky) skyWindow.dataset.sky = sky;
+    }
+  }
+  tickTime();
+  setInterval(tickTime, 1000);
+
   setPose('front');
   player.classList.add('is-idle');
   window.addEventListener('scroll', onScroll, { passive: true });
