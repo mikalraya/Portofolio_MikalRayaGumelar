@@ -115,7 +115,7 @@
   const CV_URL = 'assets/dokumen/Curriculum Vitae-Mikal Raya Gumelar.pdf';
   const CV_FILENAME = 'Curriculum Vitae - Mikal Raya Gumelar.pdf';
   const WHATSAPP_NUMBER = '6289512413003'; // +62 895-1241-3003
-  const EMAIL_ADDRESS = 'mikalraya02@gmail.com';
+  const EMAIL_ADDRESS = 'mikalraya01@gmail.com';
   const baseUrl = () => location.href.split('#')[0];
 
   /* =====================================================================

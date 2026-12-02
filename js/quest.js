@@ -1004,7 +1004,7 @@
     if (!msg) { composer.elements.message.focus(); return; }
     const text = (name ? `Halo Mikal, saya ${name}.\n\n` : '') + msg;
     const url = via === 'mail'
-      ? `mailto:mikalraya02@gmail.com?subject=${encodeURIComponent('Halo dari portfolio' + (name ? ' — ' + name : ''))}&body=${encodeURIComponent(text)}`
+      ? `mailto:mikalraya01@gmail.com?subject=${encodeURIComponent('Halo dari portfolio' + (name ? ' — ' + name : ''))}&body=${encodeURIComponent(text)}`
       : `https://wa.me/6289512413003?text=${encodeURIComponent(text)}`;
     markGoal('contact');
     window.open(url, via === 'mail' ? '_self' : '_blank', 'noopener');
