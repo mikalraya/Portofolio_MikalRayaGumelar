@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Mikal Raya Gumelar | Full Stack Developer</title>
+<meta name="description" content="Portfolio Mikal Raya Gumelar — Full Stack Developer dan Fresh Graduate D3 Sistem Informasi Politeknik Negeri Subang. Project, pengalaman, skill, sertifikat, dan kontak.">
+
+<!-- Open Graph / sharing -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mikal Raya Gumelar — Full Stack Developer">
+<meta property="og:description" content="Fresh Graduate D3 Sistem Informasi dengan pengalaman magang sebagai Programmer. Lihat project, pengalaman, dan cara menghubungi.">
+<meta property="og:image" content="assets/img/profile-photo2.jpeg">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary">
+
+<!-- iOS / PWA chrome -->
+<meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mikal Raya">
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+
+<!-- Restore saved preferences before first paint (no theme/layout flash) -->
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    try {
+      var t = localStorage.getItem('portfolio-theme');
+      if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+      if (localStorage.getItem('portfolio-text') === 'large') d.classList.add('text-large');
+      if (localStorage.getItem('portfolio-motion') === 'reduced') d.classList.add('reduce-motion');
+    } catch (e) { /* storage unavailable */ }
+  })();
+</script>
+
+<!-- Inter = fallback for non-Apple devices (Apple devices use the system font first) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+
+<link rel="preload" as="image" href="assets/img/wallpaper.jpg">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/os.css">
+<link rel="stylesheet" href="css/apps.css">
+<link rel="stylesheet" href="css/overlays.css">
+</head>
+<body>
+
+<!-- =====================================================================
+     ICON SPRITE — Lucide-style line icons (ISC license), 24px grid,
+     2px rounded stroke. Brand marks for skills keep their own colors.
+     ===================================================================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+    <symbol id="i-message-fill" viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.8 2 11.5c0 2.5 1.3 4.8 3.4 6.3-.2 1.3-.9 2.5-1.9 3.4 1.9 0 3.6-.7 4.9-1.8 1.1.4 2.3.6 3.6.6 5.5 0 10-3.8 10-8.5S17.5 3 12 3Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-search-x" viewBox="0 0 24 24"><path d="m13.5 8.5-5 5"/><path d="m8.5 8.5 5 5"/><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.6v14.8a1 1 0 0 0 1.53.85l11.8-7.4a1 1 0 0 0 0-1.7L8.53 3.75A1 1 0 0 0 7 4.6Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="5.5" y="4" width="4.5" height="16" rx="1.4"/><rect x="14" y="4" width="4.5" height="16" rx="1.4"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+    <symbol id="i-volume-low" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></symbol>
+    <symbol id="i-volume-x" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></symbol>
+    <symbol id="i-rewind" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><text x="12" y="15.5" font-size="7.5" font-weight="700" font-family="Arial, sans-serif" text-anchor="middle" fill="currentColor" stroke="none">10</text></symbol>
+    <symbol id="i-skip" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><text x="12" y="15.5" font-size="7.5" font-weight="700" font-family="Arial, sans-serif" text-anchor="middle" fill="currentColor" stroke="none">10</text></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-ellipsis" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M21 4h-7"/><path d="M10 4H3"/><path d="M21 12h-9"/><path d="M8 12H3"/><path d="M21 20h-5"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+    <symbol id="i-smartphone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="3"/><path d="M12 18h.01"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></symbol>
+    <symbol id="i-maximize" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+    <symbol id="i-languages" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></symbol>
+    <symbol id="i-text-size" viewBox="0 0 24 24"><path d="M3 7V5h10v2"/><path d="M8 5v14"/><path d="M6 19h4"/><path d="M13 13v-1h8v1"/><path d="M17 12v7"/><path d="M15.5 19h3"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></symbol>
+    <symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+    <symbol id="i-workflow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></symbol>
+    <symbol id="i-network" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></symbol>
+    <symbol id="i-shapes" viewBox="0 0 24 24"><path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17.5" cy="17.5" r="3.5"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+    <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="i-school" viewBox="0 0 24 24"><path d="M14 22v-4a2 2 0 1 0-4 0v4"/><path d="m18 10 3.447 1.724a1 1 0 0 1 .553.894V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7.382a1 1 0 0 1 .553-.894L6 10"/><path d="M18 5v17"/><path d="m4 6 7.106-3.553a2 2 0 0 1 1.788 0L20 6"/><path d="M6 5v17"/><circle cx="12" cy="9" r="2"/></symbol>
+    <!-- status bar glyphs (filled) -->
+    <symbol id="i-signal" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="0.8"/><rect x="5" y="5.5" width="3" height="6.5" rx="0.8"/><rect x="10" y="3" width="3" height="9" rx="0.8"/><rect x="15" y="0" width="3" height="12" rx="0.8"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 16 12"><path d="M8 2.2c2.4 0 4.6.9 6.3 2.5l1.2-1.3A10.6 10.6 0 0 0 8 .4C5.2.4 2.5 1.5.5 3.4l1.2 1.3A9 9 0 0 1 8 2.2Zm0 3.6c1.4 0 2.7.5 3.7 1.4l1.2-1.3A7.2 7.2 0 0 0 8 4c-1.8 0-3.5.7-4.9 1.9l1.2 1.3c1-.9 2.3-1.4 3.7-1.4Zm0 3.5c-.6 0-1.2.2-1.6.6L8 11.6l1.6-1.7c-.4-.4-1-.6-1.6-.6Z"/></symbol>
+    <symbol id="i-battery" viewBox="0 0 27 13"><rect x="0.5" y="0.5" width="23" height="12" rx="3.6" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2.2"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" opacity=".45"/></symbol>
+
+    <!-- Brand marks (real brand colors baked in) -->
+    <linearGradient id="canva-gradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00C4CC" /><stop offset="0.5" stop-color="#7D2AE8" /><stop offset="1" stop-color="#FF6B6B" />
+    </linearGradient>
+    <symbol id="logo-msoffice" viewBox="0 0 24 24"><rect x="2" y="2" width="9" height="9" rx="1.5" fill="#2B579A" /><rect x="13" y="2" width="9" height="9" rx="1.5" fill="#21A366" /><rect x="2" y="13" width="9" height="9" rx="1.5" fill="#D35230" /><rect x="13" y="13" width="9" height="9" rx="1.5" fill="#0072C6" /></symbol>
+    <symbol id="logo-sql" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3" fill="#336791" /><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6" fill="none" stroke="#336791" stroke-width="2" /><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" fill="none" stroke="#336791" stroke-width="2" /></symbol>
+    <symbol id="logo-mysql" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3" fill="#00758F" /><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6" fill="none" stroke="#00758F" stroke-width="2" /><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" fill="none" stroke="#00758F" stroke-width="2" /><path d="M9 16.2l2 2 4-5" fill="none" stroke="#E48E00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+    <symbol id="logo-data" viewBox="0 0 24 24"><rect x="3" y="12" width="4" height="9" rx="1.2" fill="#5AC8FA" /><rect x="10" y="7" width="4" height="14" rx="1.2" fill="#007AFF" /><rect x="17" y="3" width="4" height="18" rx="1.2" fill="#5856D6" /></symbol>
+    <symbol id="logo-php" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="11" ry="7" fill="#777BB4" /><text x="12" y="15" font-size="8" font-weight="700" font-family="Arial, sans-serif" fill="#ffffff" text-anchor="middle">php</text></symbol>
+    <symbol id="logo-laravel" viewBox="0 0 24 24"><rect x="0" y="0" width="24" height="24" fill="#FF2D20" /><text x="12" y="17" font-size="13" font-weight="800" font-family="Georgia, 'Times New Roman', serif" fill="#ffffff" text-anchor="middle">L</text></symbol>
+    <symbol id="logo-html5" viewBox="0 0 24 24"><path d="M3 2h18l-1.6 18L12 22 4.6 20 3 2Z" fill="#E34F26" /><text x="12" y="16" font-size="9" font-weight="800" font-family="Arial, sans-serif" fill="#ffffff" text-anchor="middle">5</text></symbol>
+    <symbol id="logo-css3" viewBox="0 0 24 24"><path d="M3 2h18l-1.6 18L12 22 4.6 20 3 2Z" fill="#1572B6" /><text x="12" y="16" font-size="9" font-weight="800" font-family="Arial, sans-serif" fill="#ffffff" text-anchor="middle">3</text></symbol>
+    <symbol id="logo-js" viewBox="0 0 24 24"><rect x="0" y="0" width="24" height="24" fill="#F7DF1E" /><text x="15" y="19" font-size="9" font-weight="800" font-family="Arial, sans-serif" fill="#000000" text-anchor="middle">JS</text></symbol>
+    <symbol id="logo-github" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#181717" /><path d="M12 5.5a6.5 6.5 0 0 0-2.05 12.67c.325.06.445-.14.445-.312v-1.09c-1.81.394-2.19-.871-2.19-.871-.297-.75-.725-.952-.725-.952-.59-.404.045-.396.045-.396.654.046 1 .673 1 .673.58.994 1.523.708 1.895.54.06-.42.227-.708.412-.871-1.445-.164-2.965-.723-2.965-3.216 0-.71.253-1.29.67-1.744-.068-.164-.29-.826.063-1.72 0 0 .547-.175 1.79.666a6.2 6.2 0 0 1 3.26 0c1.242-.84 1.788-.667 1.788-.667.354.895.132 1.557.065 1.72.417.455.67 1.034.67 1.745 0 2.5-1.523 3.05-2.973 3.21.234.202.442.6.442 1.212v1.797c0 .173.117.375.45.311A6.5 6.5 0 0 0 12 5.5Z" fill="#ffffff" /></symbol>
+    <symbol id="logo-gitlab" viewBox="0 0 24 24"><path d="M12 21 4.5 9.5 7 3l1.8 5.5h6.4L17 3l2.5 6.5L12 21Z" fill="#FC6D26" /><path d="M12 21 8.8 8.5h6.4L12 21Z" fill="#E24329" /></symbol>
+    <symbol id="logo-capcut" viewBox="0 0 24 24"><rect x="0" y="0" width="24" height="24" fill="#000000" /><path d="M15.5 7.5a5.5 5.5 0 1 0 0 9" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" /><circle cx="16.4" cy="7.2" r="1.6" fill="#00F0FF" /><circle cx="16.4" cy="16.8" r="1.6" fill="#FF3B7F" /></symbol>
+    <symbol id="logo-canva" viewBox="0 0 24 24"><rect x="0" y="0" width="24" height="24" fill="url(#canva-gradient)" /><text x="12" y="16.5" font-size="12" font-weight="800" font-family="Arial, sans-serif" fill="#ffffff" text-anchor="middle">C</text></symbol>
+  </defs>
+</svg>
+
+<!-- =====================================================================
+     STAGE — the desktop backdrop that hosts the device (and side panels)
+     ===================================================================== -->
+<div class="stage" id="stage">
+  <div class="stage-ambient" aria-hidden="true"></div>
+
+  <!-- Left panel (desktop, phone view only) -->
+  <aside class="stage-panel stage-panel--left" aria-label="Introduction">
+    <p class="stage-eyebrow" data-i18n="stage.eyebrow">Interactive portfolio</p>
+    <p class="stage-name">Mikal Raya Gumelar</p>
+    <p class="stage-role">Full Stack Developer · Subang, Jawa Barat</p>
+    <p class="stage-desc">Fresh Graduate D-3 Sistem Informasi Politeknik Negeri Subang dengan pengalaman magang sebagai Programmer dan keterlibatan dalam perancangan dan pengembangan sistem informasi berbasis web.</p>
+    <div class="stage-actions">
+      <button class="btn btn-filled" type="button" data-action="layout-full"><svg class="icon"><use href="#i-monitor"/></svg><span data-i18n="stage.full">Open Full Layout</span></button>
+      <button class="btn btn-tinted" type="button" data-action="download-cv"><svg class="icon"><use href="#i-download"/></svg><span>CV</span></button>
+    </div>
+    <ul class="stage-keys" aria-label="Keyboard shortcuts">
+      <li><kbd>/</kbd> <span data-i18n="keys.search">Spotlight search</span></li>
+      <li><kbd>Esc</kbd> <span data-i18n="keys.home">Back / Home</span></li>
+      <li><kbd>[</kbd> <kbd>]</kbd> <span data-i18n="keys.prevnext">Previous / next app</span></li>
+    </ul>
+  </aside>
+
+  <!-- ===================================================================
+       DEVICE
+       =================================================================== -->
+  <div class="device" id="device">
+    <span class="device-btn device-btn--action" aria-hidden="true"></span>
+    <span class="device-btn device-btn--vol-up" aria-hidden="true"></span>
+    <span class="device-btn device-btn--vol-down" aria-hidden="true"></span>
+    <button class="device-btn device-btn--power" type="button" data-action="lock" aria-label="Lock screen" data-i18n-label="a11y.lock"></button>
+
+    <div class="screen" id="screen" data-state="locked">
+      <div class="wallpaper" aria-hidden="true"><div class="wallpaper-mesh"></div></div>
+
+      <!-- Status bar (decorative) -->
+      <div class="status-bar" aria-hidden="true">
+        <span class="sb-time" data-clock="time">9:41</span>
+        <span class="sb-right">
+          <svg class="sb-glyph sb-signal"><use href="#i-signal"/></svg>
+          <svg class="sb-glyph sb-wifi"><use href="#i-wifi"/></svg>
+          <svg class="sb-glyph sb-battery"><use href="#i-battery"/></svg>
+        </span>
+      </div>
+
+      <!-- Dynamic Island (interactive) -->
+      <div class="island" id="island" data-mode="idle">
+        <button class="island-pill" id="islandPill" type="button" aria-expanded="false" aria-controls="islandPanel" aria-label="Status: open to work">
+          <span class="island-lead"><span class="island-dot"></span><img class="island-art" src="assets/img/profile-photo2.jpeg" alt=""></span>
+          <span class="island-label" id="islandLabel" data-i18n="island.open">Open to work</span>
+          <span class="island-trail"><span class="island-wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
+        </button>
+        <div class="island-panel" id="islandPanel" hidden>
+          <img class="island-avatar" src="assets/img/profile-photo2.jpeg" alt="">
+          <div class="island-info">
+            <strong>Mikal Raya Gumelar</strong>
+            <span><span class="status-dot"></span> <span data-i18n="status.available">Available for work</span></span>
+          </div>
+          <div class="island-actions">
+            <a class="island-action" href="#/contact" data-open="contact" aria-label="Send a message"><svg class="icon"><use href="#i-message"/></svg></a>
+            <button class="island-action" type="button" data-action="download-cv" aria-label="Download CV"><svg class="icon"><use href="#i-download"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Splash (≤ 1s, never blocks content) -->
+      <div class="splash" id="splash" aria-hidden="true">
+        <span class="splash-mark">MR</span>
+        <span class="spinner spinner--light" data-spinner></span>
+      </div>
+
+      <!-- ================= LOCK SCREEN ================= -->
+      <section class="lock" id="lock" aria-label="Lock Screen">
+        <div class="lock-content">
+          <svg class="icon lock-glyph" aria-hidden="true"><use href="#i-lock"/></svg>
+          <p class="lock-date" data-clock="date">&nbsp;</p>
+          <p class="lock-time" data-clock="time" aria-hidden="true">9:41</p>
+          <h1 class="lock-greeting">Hi, I'm Mikal Raya</h1>
+
+          <ul class="lock-widgets" aria-label="Highlights">
+            <li class="lw glass-wall"><svg class="icon"><use href="#i-briefcase"/></svg><span class="lw-label" data-i18n="lock.role">Role</span><strong>Full Stack Developer</strong></li>
+            <li class="lw glass-wall"><svg class="icon"><use href="#i-pin"/></svg><span class="lw-label" data-i18n="lock.location">Location</span><strong>Subang, Jawa Barat</strong></li>
+            <li class="lw glass-wall"><span class="status-dot status-dot--lg"></span><span class="lw-label" data-i18n="lock.status">Status</span><strong data-i18n="status.available">Available for work</strong></li>
+          </ul>
+
+          <button class="notif glass-wall pressable" type="button" data-open="about" data-unlock>
+            <span class="notif-icon app-icon ai-about" aria-hidden="true"><svg class="icon"><use href="#i-user"/></svg></span>
+            <span class="notif-text">
+              <span class="notif-head"><strong>Portfolio</strong><span data-i18n="time.now">now</span></span>
+              <span class="notif-body">Fresh Graduate D-3 Sistem Informasi Politeknik Negeri Subang dengan pengalaman magang sebagai Programmer dan keterlibatan dalam perancangan dan pengembangan sistem informasi berbasis web.</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="lock-bottom">
+          <button class="lock-quick glass-wall" type="button" data-open="contact" data-unlock aria-label="Open Messages" data-i18n-label="a11y.openMessages"><svg class="icon"><use href="#i-message"/></svg></button>
+          <button class="lock-hint" type="button" id="unlockBtn">
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-up"/></svg>
+            <span data-i18n="lock.hint">Swipe up or scroll to unlock</span>
+          </button>
+          <button class="lock-quick glass-wall" type="button" data-open="projects" data-unlock aria-label="Open Projects" data-i18n-label="a11y.openProjects"><svg class="icon"><use href="#i-code"/></svg></button>
+        </div>
+      </section>
+
+      <!-- ================= iPadOS SIDEBAR (Full Layout / tablet) ================= -->
+      <nav class="sidebar" id="sidebar" aria-label="Apps">
+        <div class="sidebar-profile">
+          <img src="assets/img/profile-photo2.jpeg" alt="">
+          <div><strong>Mikal Raya</strong><span data-i18n="stage.eyebrow">Interactive portfolio</span></div>
+        </div>
+        <ul class="list sidebar-list">
+          <li><a class="row" href="#/home" data-nav="home"><span class="tile-icon" style="--tile: var(--accent)"><svg class="icon"><use href="#i-grid"/></svg></span><span class="row-body"><span class="row-title" data-i18n="app.home">Home</span></span></a></li>
+          <li><a class="row" href="#/about" data-nav="about"><span class="tile-icon" style="--tile: var(--gray)"><svg class="icon"><use href="#i-user"/></svg></span><span class="row-body"><span class="row-title" data-i18n="app.about">About</span></span></a></li>
+          <li><a class="row" href="#/projects" data-nav="projects"><span class="tile-icon" style="--tile: var(--accent)"><svg class="icon"><use href="#i-code"/></svg></span><span class="row-body"><span class="row-title" data-i18n="app.projects">Projects</span></span></a></li>
+          <li><a class="row" href="#/experience" data-nav="experience"><span class="tile-icon" style="--tile: var(--orange)"><svg class="icon"><use href="#i-briefcase"/></svg></span><span class="row-body"><span class="row-title" data-i18n="app.experience">Experience</span></span></a></li>
+          <li><a class="row" href="#/education" data-nav="education"><span class="tile-icon" style="--tile: var(--teal)"><svg class="icon"><use href="#i-cap"/></svg></span><span class="row-body"><span class="row-title" data-i18n="app.education">Education</span></span></a></li>
+          <li><a class="row" href="#/skills" data-nav="skills"><span class="tile-icon" style="--tile: var(--gray)"><svg class="icon"><use href="#i-zap"/></svg></span><span class="row-body"><span class="row-title" data-i18n="app.skills">Skills</span></span></a></li>
+          <li><a class="row" href="#/certificates" data-nav="certificates"><span class="tile-icon" style="--tile: var(--accent)"><svg class="icon"><use href="#i-folder"/></svg></span><span class="row-body"><span class="row-title" data-i18n="app.certificates">Certificates</span></span></a></li>
+          <li><a class="row" href="#/contact" data-nav="contact"><span class="tile-icon" style="--tile: var(--green)"><svg class="icon"><use href="#i-message"/></svg></span><span class="row-body"><span class="row-title" data-i18n="app.contact">Messages</span></span></a></li>
+          <li><a class="row" href="#/music" data-nav="music"><span class="tile-icon" style="--tile: var(--pink)"><svg class="icon"><use href="#i-music"/></svg></span><span class="row-body"><span class="row-title" data-i18n="app.music">Music</span></span></a></li>
+        </ul>
+        <div class="sidebar-foot">
+          <button class="btn btn-gray btn-sm" type="button" data-action="control-center"><svg class="icon"><use href="#i-sliders"/></svg><span data-i18n="cc.title">Control Center</span></button>
+          <button class="btn btn-gray btn-sm sidebar-phone" type="button" data-action="layout-phone"><svg class="icon"><use href="#i-smartphone"/></svg><span data-i18n="stage.phone">Phone View</span></button>
+        </div>
+      </nav>
+
+      <!-- ================= WORKSPACE (home + apps) ================= -->
+      <div class="workspace" id="workspace">
+
+        <!-- ---------------- HOME SCREEN ---------------- -->
+        <div class="home" id="home" aria-label="Home Screen">
+          <div class="ptr-home" aria-hidden="true"><svg class="icon"><use href="#i-search"/></svg></div>
+
+          <div class="home-pages" id="homePages">
+            <!-- Page 1 -->
+            <div class="home-page" aria-label="Home page 1">
+              <button class="widget widget--m widget-profile glass-wall pressable" type="button" data-open="about" aria-label="Open About">
+                <img class="wp-avatar" src="assets/img/profile-photo2.jpeg" alt="">
+                <span class="wp-text">
+                  <strong>Mikal Raya Gumelar</strong>
+                  <span>Full Stack Developer</span>
+                  <span class="wp-status"><span class="status-dot"></span><span data-i18n="status.available">Available for work</span></span>
+                </span>
+                <span class="widget-name" data-i18n="widget.profile">Profile</span>
+              </button>
+
+              <a class="app-tile pressable" href="#/experience" data-open="experience"><span class="app-icon ai-exp"><svg class="icon"><use href="#i-briefcase"/></svg></span><span class="app-label" data-i18n="app.experience">Experience</span></a>
+              <a class="app-tile pressable" href="#/education" data-open="education"><span class="app-icon ai-edu"><svg class="icon"><use href="#i-cap"/></svg></span><span class="app-label" data-i18n="app.education">Education</span></a>
+              <a class="app-tile pressable" href="#/skills" data-open="skills"><span class="app-icon ai-skills"><svg class="icon"><use href="#i-zap"/></svg></span><span class="app-label" data-i18n="app.skills">Skills</span></a>
+              <a class="app-tile pressable" href="#/certificates" data-open="certificates"><span class="app-icon ai-files"><svg class="icon"><use href="#i-folder"/></svg></span><span class="app-label" data-i18n="app.certificates">Certificates</span></a>
+
+              <button class="widget widget--s widget-featured pressable" style="--g1:#5B8CFF;--g2:#2F5BEA" type="button" data-open-project="jastru" aria-label="Featured project: Jastru.ID">
+                <span class="media"><img src="assets/projects/jastru.png" alt="" loading="lazy"></span>
+                <span class="wf-text"><span class="wf-kicker" data-i18n="widget.featured">Featured</span><strong>Jastru.ID</strong></span>
+                <span class="widget-name" data-i18n="app.projects">Projects</span>
+              </button>
+              <button class="widget widget--s widget-stats glass-wall pressable" type="button" data-open="projects" aria-label="Portfolio at a glance">
+                <span class="ws-grid">
+                  <span><strong data-count="6">6</strong><em data-i18n="stat.projects">Projects</em></span>
+                  <span><strong data-count="13">13</strong><em data-i18n="stat.tools">Tools</em></span>
+                  <span><strong data-count="3">3</strong><em data-i18n="stat.certs">Certificates</em></span>
+                  <span><strong data-count="3.78" data-decimals="2">3.78</strong><em>IPK</em></span>
+                </span>
+                <span class="widget-name" data-i18n="widget.glance">At a Glance</span>
+              </button>
+
+              <a class="app-tile pressable" href="#/about" data-open="about"><span class="app-icon ai-about"><svg class="icon"><use href="#i-user"/></svg></span><span class="app-label" data-i18n="app.about">About</span></a>
+              <a class="app-tile pressable" href="#/projects" data-open="projects"><span class="app-icon ai-projects"><svg class="icon"><use href="#i-code"/></svg></span><span class="app-label" data-i18n="app.projects">Projects</span></a>
+              <a class="app-tile pressable" href="#/contact" data-open="contact"><span class="app-icon ai-messages"><svg class="icon"><use href="#i-message-fill"/></svg></span><span class="app-label" data-i18n="app.contact">Messages</span></a>
+              <button class="app-tile pressable" type="button" data-action="download-cv"><span class="app-icon ai-resume"><svg class="icon"><use href="#i-file"/></svg></span><span class="app-label" data-i18n="app.resume">Resume</span></button>
+            </div>
+
+            <!-- Page 2 -->
+            <div class="home-page" aria-label="Home page 2">
+              <button class="widget widget--l widget-stack glass-wall pressable" type="button" data-open="skills" aria-label="Open Skills">
+                <span class="wst-head"><span class="wst-title" data-i18n="widget.stack">Tech Stack</span><span class="wst-sub">13 tools</span></span>
+                <span class="wst-grid" aria-hidden="true">
+                  <span><span class="tile-icon tile-icon--brand"><svg><use href="#logo-php"/></svg></span>PHP</span>
+                  <span><span class="tile-icon tile-icon--bleed"><svg><use href="#logo-laravel"/></svg></span>Laravel</span>
+                  <span><span class="tile-icon tile-icon--brand"><svg><use href="#logo-mysql"/></svg></span>MySQL</span>
+                  <span><span class="tile-icon tile-icon--bleed"><svg><use href="#logo-js"/></svg></span>JavaScript</span>
+                  <span><span class="tile-icon tile-icon--brand"><svg><use href="#logo-html5"/></svg></span>HTML</span>
+                  <span><span class="tile-icon tile-icon--brand"><svg><use href="#logo-css3"/></svg></span>CSS</span>
+                  <span><span class="tile-icon tile-icon--brand"><svg><use href="#logo-github"/></svg></span>GitHub</span>
+                  <span><span class="tile-icon tile-icon--bleed"><svg><use href="#logo-canva"/></svg></span>Canva</span>
+                </span>
+                <span class="wst-foot">Flowchart · UML · Business Process Mapping · Problem Solving</span>
+                <span class="widget-name" data-i18n="app.skills">Skills</span>
+              </button>
+
+              <div class="widget widget--s widget-music glass-wall">
+                <span class="wm-head"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg><span data-i18n="widget.nowPlaying">Now Playing</span></span>
+                <span class="wm-wave" aria-hidden="true"><i></i><i></i><i></i></span>
+                <a class="wm-track" href="#/music" data-open="music"><strong>Ribuan Memori</strong><span>Lomba Sihir</span></a>
+                <button class="wm-play" type="button" data-action="toggle-music" aria-label="Play music" aria-pressed="false"><svg class="icon icon-fill"><use href="#i-play"/></svg></button>
+                <span class="widget-name" data-i18n="app.music">Music</span>
+              </div>
+              <button class="widget widget--s widget-latest glass-wall pressable" type="button" data-open="experience" aria-label="Latest experience">
+                <span class="wl-kicker" data-i18n="widget.latest">Latest</span>
+                <strong>Full Stack Developer Intern</strong>
+                <span>PT Teknologi Mudah Terhubung</span>
+                <span class="wl-date">2025 – 2026</span>
+                <span class="widget-name" data-i18n="app.experience">Experience</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="page-dots" id="pageDots" role="tablist" aria-label="Home Screen pages">
+            <button type="button" role="tab" aria-selected="true" aria-label="Page 1"></button>
+            <button type="button" role="tab" aria-selected="false" aria-label="Page 2"></button>
+          </div>
+
+          <button class="home-search glass-wall pressable" type="button" data-action="spotlight"><svg class="icon"><use href="#i-search"/></svg><span data-i18n="spotlight.pill">Search</span></button>
+
+          <nav class="dock glass-wall" aria-label="Dock">
+            <a class="app-tile pressable" href="#/music" data-open="music"><span class="app-icon ai-music"><svg class="icon"><use href="#i-music"/></svg></span><span class="app-label" data-i18n="app.music">Music</span></a>
+            <a class="app-tile pressable" href="https://www.instagram.com/mikalraya?igsi=MWRjb2sxMzg1bGNmOA==" target="_blank" rel="noopener noreferrer"><span class="app-icon ai-insta"><svg class="icon"><use href="#i-instagram"/></svg></span><span class="app-label">Instagram</span></a>
+            <a class="app-tile pressable" href="https://wa.me/6289512413003" target="_blank" rel="noopener noreferrer"><span class="app-icon ai-whatsapp"><svg class="icon"><use href="#i-phone"/></svg></span><span class="app-label">WhatsApp</span></a>
+            <a class="app-tile pressable" href="mailto:mikalraya02@gmail.com"><span class="app-icon ai-mail"><svg class="icon"><use href="#i-mail"/></svg></span><span class="app-label">Mail</span></a>
+          </nav>
+
+          <button class="home-cc glass-wall" type="button" data-action="control-center" aria-label="Open Control Center" data-i18n-label="a11y.cc"><svg class="icon"><use href="#i-sliders"/></svg></button>
+          <button class="home-done btn btn-sm" type="button" id="editDone" hidden data-i18n="common.done">Done</button>
+        </div>
+
+        <!-- ---------------- APPS ---------------- -->
+        <main class="apps" id="apps">
+
+          <!-- ========== ABOUT (Contacts) ========== -->
+          <section class="app" id="app-about" data-app="about" aria-labelledby="about-title">
+            <div class="app-page" data-page="root">
+              <header class="navbar">
+                <button class="nav-back" type="button" data-action="back"><svg class="icon"><use href="#i-chevron-left"/></svg><span data-i18n="app.home">Home</span></button>
+                <p class="nav-title" aria-hidden="true">Mikal Raya Gumelar</p>
+                <div class="nav-actions"><button class="nav-btn" type="button" data-action="share" aria-label="Share"><svg class="icon"><use href="#i-share"/></svg></button></div>
+              </header>
+              <div class="app-scroll">
+                <div class="ptr" aria-hidden="true"><span class="spinner" data-spinner></span></div>
+                <div class="contact-hero">
+                  <div class="avatar-xl media"><img src="assets/img/profile-photo2.jpeg" alt="Foto profil Mikal Raya Gumelar" onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback')"><span class="fallback">MR</span></div>
+                  <h2 class="large-title t-large-title" id="about-title">Mikal Raya Gumelar</h2>
+                  <p class="contact-role">Full Stack Developer</p>
+                  <div class="contact-actions">
+                    <a class="ca" href="#/contact" data-open="contact"><span class="ca-btn"><svg class="icon"><use href="#i-message"/></svg></span><span data-i18n="ca.message">message</span></a>
+                    <a class="ca" href="https://wa.me/6289512413003" target="_blank" rel="noopener noreferrer"><span class="ca-btn"><svg class="icon"><use href="#i-phone"/></svg></span><span data-i18n="ca.call">call</span></a>
+                    <a class="ca" href="mailto:mikalraya02@gmail.com"><span class="ca-btn"><svg class="icon"><use href="#i-mail"/></svg></span><span data-i18n="ca.mail">mail</span></a>
+                    <a class="ca" href="https://www.instagram.com/mikalraya?igsi=MWRjb2sxMzg1bGNmOA==" target="_blank" rel="noopener noreferrer"><span class="ca-btn"><svg class="icon"><use href="#i-instagram"/></svg></span><span>instagram</span></a>
+                    <button class="ca" type="button" data-action="download-cv"><span class="ca-btn"><svg class="icon"><use href="#i-download"/></svg></span><span>CV</span></button>
+                  </div>
+                </div>
+
+                <ul class="list stagger">
+                  <li class="row"><span class="tile-icon" style="--tile: var(--green)"><svg class="icon"><use href="#i-check-circle"/></svg></span><span class="row-body"><span class="row-text"><span class="row-sub" data-i18n="lock.status">Status</span><span class="row-title" data-i18n="status.available">Available for work</span></span></span></li>
+                  <li class="row"><span class="tile-icon" style="--tile: var(--red)"><svg class="icon"><use href="#i-pin"/></svg></span><span class="row-body"><span class="row-text"><span class="row-sub" data-i18n="lock.location">Location</span><span class="row-title">Subang, Jawa Barat, Indonesia</span></span></span></li>
+                  <li class="row"><span class="tile-icon" style="--tile: var(--teal)"><svg class="icon"><use href="#i-cap"/></svg></span><span class="row-body"><span class="row-text"><span class="row-sub" data-i18n="app.education">Education</span><span class="row-title">D3 Sistem Informasi &middot; Cumlaude 2026</span></span></span></li>
+                </ul>
+
+                <h3 class="group-header" data-i18n="about.profile">Profile</h3>
+                <div class="card note-card" data-search="profile fresh graduate full stack developer information systems web development">
+                  <p class="hero-desc">Fresh Graduate D-3 Sistem Informasi Politeknik Negeri Subang dengan pengalaman magang sebagai Programmer dan keterlibatan dalam perancangan dan pengembangan sistem informasi berbasis web.</p>
+                  <ul class="chips chips--tinted hero-tags"><li>Full Stack Developer</li><li>Information Systems</li><li>Web Development</li></ul>
+                </div>
+
+                <h3 class="group-header">Background &amp; Journey</h3>
+                <div class="card note-card" data-search="about background journey profile sistem informasi programmer">
+                  <p>Fresh Graduate D-3 Sistem Informasi Politeknik Negeri Subang dengan pengalaman magang sebagai Programmer dan keterlibatan dalam perancangan dan pengembangan sistem informasi berbasis web. Selama perkuliahan, terlibat dalam proses analisis kebutuhan, perancangan, hingga pembuatan sistem. Memiliki pengalaman Praktik Kerja Lapangan sebagai bagian dari tim development dengan tugas melakukan <strong>maintenance dan pengembangan sistem</strong>, seperti menyesuaikan, menambahkan, maupun menghapus fitur serta menyesuaikan alur dan tampilan sistem berdasarkan kebutuhan pengguna. Terbiasa melakukan pengujian dan memastikan perubahan sistem berjalan sesuai kebutuhan. Memiliki kemampuan analitis, teliti, serta pemahaman dalam pengembangan web, SQL, dan pengelolaan data.</p>
+                </div>
+
+                <h3 class="group-header" data-i18n="about.photos">Photos</h3>
+                <figure class="card photo-card media" data-search="mikal raya gumelar politeknik negeri subang cumlaude wisuda">
+                  <img src="assets/img/profile-photo2.jpeg" alt="Foto Mikal Raya Gumelar saat wisuda Politeknik Negeri Subang" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback')">
+                  <span class="fallback">MR</span>
+                  <figcaption><strong>Mikal Raya Gumelar</strong><span>D3 Sistem Informasi &middot; Cumlaude 2026</span></figcaption>
+                </figure>
+
+                <ul class="list" style="margin-top: 28px">
+                  <li><button class="row" type="button" data-action="share"><span class="row-body"><span class="row-title accent" data-i18n="about.share">Share Profile</span></span></button></li>
+                  <li><button class="row" type="button" data-action="copy-link"><span class="row-body"><span class="row-title accent" data-i18n="about.copy">Copy Profile Link</span></span></button></li>
+                  <li><button class="row" type="button" data-action="print"><span class="row-body"><span class="row-title accent" data-i18n="about.print">Print Portfolio</span></span></button></li>
+                </ul>
+              </div>
+            </div>
+            <div class="edge-swipe" aria-hidden="true"></div>
+          </section>
+
+          <!-- ========== PROJECTS (App Store "Today") ========== -->
+          <section class="app" id="app-projects" data-app="projects" aria-labelledby="projects-title">
+            <div class="app-page" data-page="root">
+              <header class="navbar">
+                <button class="nav-back" type="button" data-action="back"><svg class="icon"><use href="#i-chevron-left"/></svg><span data-i18n="app.home">Home</span></button>
+                <p class="nav-title" aria-hidden="true" data-i18n="app.projects">Projects</p>
+                <div class="nav-actions"><button class="nav-btn" type="button" data-action="share" aria-label="Share"><svg class="icon"><use href="#i-share"/></svg></button></div>
+              </header>
+              <div class="app-scroll">
+                <div class="ptr" aria-hidden="true"><span class="spinner" data-spinner></span></div>
+                <div class="today-head">
+                  <div>
+                    <p class="today-date" data-clock="today">TODAY</p>
+                    <h2 class="large-title t-large-title" id="projects-title" data-i18n="app.projects">Projects</h2>
+                  </div>
+                  <a class="today-avatar" href="#/about" data-open="about" aria-label="About Mikal Raya"><img src="assets/img/profile-photo2.jpeg" alt=""></a>
+                </div>
+
+                <div class="segmented" id="projectFilter" role="tablist" aria-label="Filter projects by category" style="--count: 4; --index: 0">
+                  <span class="segmented-thumb" aria-hidden="true"></span>
+                  <button type="button" role="tab" aria-selected="true" data-filter="all" data-i18n="filter.all">All</button>
+                  <button type="button" role="tab" aria-selected="false" data-filter="web-development">Web Dev</button>
+                  <button type="button" role="tab" aria-selected="false" data-filter="ui-ux">UI/UX</button>
+                  <button type="button" role="tab" aria-selected="false" data-filter="full-stack">Full Stack</button>
+                  <!-- <button type="button" role="tab" aria-selected="false" data-filter="creative">Creative</button> -->
+                </div>
+
+                <div class="today-list stagger" id="projectGrid">
+                  <article class="tc-card pressable" style="--g1:#5B8CFF;--g2:#2F5BEA" tabindex="0" role="button" data-project="jastru" data-categories="ui-ux web-development" data-search="jastru id indobuzz ui ux design frontend developer quality assurance testing" aria-label="Jastru.ID — PT Indobuzz, 2025">
+                    <div class="tc-media media"><img src="assets/projects/jastru.png" alt="Tampilan project Jastru.ID" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback')"><span class="fallback">JD</span></div>
+                    <div class="tc-top"><p class="tc-kicker" data-i18n="widget.featured">Featured</p><h3 class="tc-title">Jastru.ID</h3></div>
+                    <div class="tc-bar"><span class="tc-app app-icon" style="--g1:#5B8CFF;--g2:#2F5BEA">JD</span><span class="tc-meta"><strong>Jastru.ID</strong><span>PT Indobuzz • 2025</span></span><span class="tc-get" aria-hidden="true" data-i18n="common.view">View</span></div>
+                  </article>
+
+                  <article class="tc-card pressable" style="--g1:#FF8A5B;--g2:#E5482B" tabindex="0" role="button" data-project="bengkel-one" data-categories="web-development full-stack" data-search="bengkel one workshop information system php laravel mysql maintenance" aria-label="Bengkel.One — PT Teknologi Mudah Terhubung">
+                    <div class="tc-media media"><img src="assets/projects/bengkel.one.png" alt="Tampilan project Bengkel.One" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback')"><span class="fallback">BO</span></div>
+                    <div class="tc-top"><p class="tc-kicker">Full Stack · Web</p><h3 class="tc-title">Bengkel.One</h3></div>
+                    <div class="tc-bar"><span class="tc-app app-icon" style="--g1:#FF8A5B;--g2:#E5482B">BO</span><span class="tc-meta"><strong>Bengkel.One</strong><span>PT Teknologi Mudah Terhubung</span></span><span class="tc-get" aria-hidden="true" data-i18n="common.view">View</span></div>
+                  </article>
+
+                  <!-- <article class="tc-card pressable" tabindex="0" role="button" data-project="creative-works" data-categories="creative" data-search="freelance photography videography visual content creative" aria-label="Creative Works">
+                    <div class="tc-media media"><img src="assets/projects/creative-works.jpg" alt="Dokumentasi hasil fotografi dan videografi" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback')"><span class="fallback">CW</span></div>
+                    <div class="tc-top"><p class="tc-kicker">Creative</p><h3 class="tc-title">Creative Works</h3></div>
+                    <div class="tc-bar"><span class="tc-app app-icon">CW</span><span class="tc-meta"><strong>Creative Works</strong><span>Freelance Photography &amp; Videography • 2021 – 2024</span></span><span class="tc-get" aria-hidden="true">View</span></div>
+                  </article> -->
+
+                  <article class="tc-card pressable" style="--g1:#46D39A;--g2:#14966A" tabindex="0" role="button" data-project="infaq" data-categories="web-development" data-search="infaq niaga frontend developer tampilan sistem ui" aria-label="Infaq Niaga — PT Teknologi Mudah Terhubung">
+                    <div class="tc-media media"><img src="assets/projects/infaq.png" alt="Tampilan project Infaq Niaga" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback')"><span class="fallback">IN</span></div>
+                    <div class="tc-top"><p class="tc-kicker">Web Development</p><h3 class="tc-title">Infaq Niaga</h3></div>
+                    <div class="tc-bar"><span class="tc-app app-icon" style="--g1:#46D39A;--g2:#14966A">IN</span><span class="tc-meta"><strong>Infaq Niaga</strong><span>PT Teknologi Mudah Terhubung</span></span><span class="tc-get" aria-hidden="true" data-i18n="common.view">View</span></div>
+                  </article>
+
+                  <article class="tc-card pressable" style="--g1:#FFC24A;--g2:#F08A00" tabindex="0" role="button" data-project="kas-bb" data-categories="web-development full-stack" data-search="kas bengkel full stack developer frontend backend database" aria-label="Kas Bengkel — PT Teknologi Mudah Terhubung">
+                    <div class="tc-media media"><img src="assets/projects/kas bb.png" alt="Tampilan project Kas Bengkel" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback')"><span class="fallback">KB</span></div>
+                    <div class="tc-top"><p class="tc-kicker">Full Stack · Web</p><h3 class="tc-title">Kas Bengkel</h3></div>
+                    <div class="tc-bar"><span class="tc-app app-icon" style="--g1:#FFC24A;--g2:#F08A00">KB</span><span class="tc-meta"><strong>Kas Bengkel</strong><span>PT Teknologi Mudah Terhubung</span></span><span class="tc-get" aria-hidden="true" data-i18n="common.view">View</span></div>
+                  </article>
+
+                  <article class="tc-card pressable" style="--g1:#9B7BFF;--g2:#5B3BD6" tabindex="0" role="button" data-project="phri" data-categories="web-development full-stack" data-search="phri subang full stack developer frontend backend database" aria-label="PHRI Subang — PT Teknologi Mudah Terhubung">
+                    <div class="tc-media media"><img src="assets/projects/phri.png" alt="Tampilan project PHRI Subang" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback')"><span class="fallback">PS</span></div>
+                    <div class="tc-top"><p class="tc-kicker">Full Stack · Web</p><h3 class="tc-title">PHRI Subang</h3></div>
+                    <div class="tc-bar"><span class="tc-app app-icon" style="--g1:#9B7BFF;--g2:#5B3BD6">PS</span><span class="tc-meta"><strong>PHRI Subang</strong><span>PT Teknologi Mudah Terhubung</span></span><span class="tc-get" aria-hidden="true" data-i18n="common.view">View</span></div>
+                  </article>
+
+                  <article class="tc-card pressable" style="--g1:#FF7AA8;--g2:#D62D6B" tabindex="0" role="button" data-project="khimiya" data-categories="web-development full-stack" data-search="khimiya personal project produk keuangan warung" aria-label="Khimiya — Personal Project">
+                    <div class="tc-media media"><img src="assets/projects/khimiya.png" alt="Tampilan project Khimiya" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback')"><span class="fallback">KH</span></div>
+                    <div class="tc-top"><p class="tc-kicker">Personal Project</p><h3 class="tc-title">Khimiya</h3></div>
+                    <div class="tc-bar"><span class="tc-app app-icon" style="--g1:#FF7AA8;--g2:#D62D6B">KH</span><span class="tc-meta"><strong>Khimiya</strong><span>Personal Project</span></span><span class="tc-get" aria-hidden="true" data-i18n="common.view">View</span></div>
+                  </article>
+                </div>
+                <div class="empty" id="projectEmpty" hidden><svg class="icon"><use href="#i-search-x"/></svg><strong data-i18n="empty.title">No results found</strong><span data-i18n="empty.filter">Try another category.</span></div>
+              </div>
+            </div>
+
+            <!-- Project detail page (pushed on top, filled from data) -->
+            <div class="app-page app-page--detail" data-page="detail" aria-labelledby="pd-title">
+              <header class="navbar navbar--float">
+                <button class="nav-back" type="button" data-action="back"><svg class="icon"><use href="#i-chevron-left"/></svg><span data-i18n="app.projects">Projects</span></button>
+                <p class="nav-title" aria-hidden="true" id="pdNavTitle"></p>
+                <div class="nav-actions"><button class="nav-btn" type="button" data-action="share-project" aria-label="Share project"><svg class="icon"><use href="#i-share"/></svg></button></div>
+              </header>
+              <div class="app-scroll detail-scroll">
+                <div class="detail-hero media" id="pdHero">
+                  <span class="spinner" data-spinner></span>
+                  <img id="pdImage" src="" alt="" onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback')">
+                  <span class="fallback" id="pdFallback"></span>
+                </div>
+                <div class="detail-body">
+                  <div class="detail-head">
+                    <span class="app-icon detail-icon" id="pdIcon"></span>
+                    <div class="detail-titles">
+                      <h3 class="t-title-2" id="pd-title"></h3>
+                      <p class="t-subhead t-secondary" id="pdSub"></p>
+                      <div class="detail-buttons">
+                        <a class="btn btn-filled btn-sm" id="pdDemo" href="#" aria-disabled="true"><span data-i18n="pd.get">Get</span></a>
+                        <a class="btn btn-tinted btn-sm" id="pdSource" href="#" aria-disabled="true"><svg class="icon"><use href="#i-github"/></svg><span data-i18n="pd.source">Source</span></a>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="detail-note" id="pdLinkNote" data-i18n="pd.noLinks">Demo and source links aren't published yet.</p>
+                  <div class="detail-strip" id="pdStrip"></div>
+                  <p class="detail-desc" id="pdDesc"></p>
+                  <div id="pdRoleWrap"><h4 class="group-header">Role</h4><ul class="chips chips--tinted" id="pdRole"></ul></div>
+                  <div id="pdTechWrap"><h4 class="group-header" id="pdTechLabel">Technology</h4><ul class="chips" id="pdTech"></ul></div>
+                  <div id="pdFeaturesWrap"><h4 class="group-header" id="pdFeaturesLabel">Features</h4><ul class="list" id="pdFeatures"></ul></div>
+                  <h4 class="group-header" data-i18n="pd.more">More Projects</h4>
+                  <div class="more-row" id="pdMore"></div>
+                </div>
+              </div>
+            </div>
+            <div class="edge-swipe" aria-hidden="true"></div>
+          </section>
+
+          <!-- ========== EXPERIENCE (timeline) ========== -->
+          <section class="app" id="app-experience" data-app="experience" aria-labelledby="experience-title">
+            <div class="app-page" data-page="root">
+              <header class="navbar">
+                <button class="nav-back" type="button" data-action="back"><svg class="icon"><use href="#i-chevron-left"/></svg><span data-i18n="app.home">Home</span></button>
+                <p class="nav-title" aria-hidden="true" data-i18n="app.experience">Experience</p>
+                <div class="nav-actions"><button class="nav-btn" type="button" data-action="share" aria-label="Share"><svg class="icon"><use href="#i-share"/></svg></button></div>
+              </header>
+              <div class="app-scroll">
+                <div class="ptr" aria-hidden="true"><span class="spinner" data-spinner></span></div>
+                <h2 class="large-title t-large-title" id="experience-title" data-i18n="app.experience">Experience</h2>
+                <p class="app-lede" data-i18n="exp.lede">Work, projects and organisations — newest first.</p>
+
+                <h3 class="group-header" data-i18n="exp.highlights">Highlights</h3>
+                <ol class="timeline stagger">
+                  <li class="tl-item" data-search="full stack developer intern pt teknologi mudah terhubung php laravel mysql javascript maintenance testing">
+                    <span class="tl-dot" style="--tile: var(--orange)"><svg class="icon"><use href="#i-briefcase"/></svg></span>
+                    <article class="card tl-card">
+                      <p class="tl-date">2025 – 2026</p>
+                      <h4 class="tl-title">Full Stack Developer Intern</h4>
+                      <p class="tl-org">PT Teknologi Mudah Terhubung</p>
+                      <p class="tl-desc">Berperan sebagai Full Stack Developer dalam melakukan maintenance dan pengembangan sistem sesuai dengan kebutuhan pengguna. Bertanggung jawab melakukan penyesuaian pada sisi frontend dan backend, termasuk menambahkan, mengubah, maupun menghapus fitur serta menyesuaikan alur sistem berdasarkan permintaan user untuk meningkatkan kemudahan dan efektivitas penggunaan sistem. Selain itu, melakukan pengecekan dan pengujian setiap perubahan untuk memastikan hasil maintenance sesuai dengan kebutuhan user serta tidak memengaruhi fungsi sistem lainnya.</p>
+                      <ul class="chips"><li>Full Stack Development</li><li>Frontend</li><li>Backend</li><li>PHP</li><li>Laravel</li><li>MySQL</li><li>JavaScript</li><li>Maintenance</li><li>Testing</li></ul>
+                    </article>
+                  </li>
+                  <li class="tl-item" data-search="project external pt indobuzz jastru ui ux designer frontend developer quality assurance qa">
+                    <span class="tl-dot" style="--tile: var(--pink)"><svg class="icon"><use href="#i-palette"/></svg></span>
+                    <article class="card tl-card">
+                      <p class="tl-date">2025</p>
+                      <h4 class="tl-title">Project External</h4>
+                      <p class="tl-org">PT Indobuzz</p>
+                      <p class="tl-desc">Berperan sebagai UI/UX Designer, Frontend Developer, dan Quality Assurance (QA) dalam pengembangan aplikasi Jastru.ID bersama PT Indobuzz. Bertanggung jawab dalam merancang antarmuka dan pengalaman pengguna, mengimplementasikan desain ke dalam frontend, serta melakukan pengujian fitur untuk memastikan sistem berjalan sesuai dengan kebutuhan dan rancangan yang telah ditentukan. Pengalaman ini mengembangkan kemampuan dalam UI/UX design, frontend development, functional testing, problem solving, dan quality assurance.</p>
+                      <ul class="chips"><li>Desain UI/UX</li><li>Frontend</li><li>QA</li></ul>
+                    </article>
+                  </li>
+                </ol>
+
+                <h3 class="group-header">Other Experience</h3>
+                <ol class="timeline stagger" id="experienceList">
+                  <li class="tl-item" data-search="staff biro himatikom social media content documentation">
+                    <span class="tl-dot" style="--tile: var(--accent)"><svg class="icon"><use href="#i-megaphone"/></svg></span>
+                    <article class="card tl-card tl-card--fold">
+                      <button class="tl-toggle" type="button" aria-expanded="false">
+                        <span class="tl-head"><span class="tl-date">2024 – 2025</span><strong class="tl-title">Staff BIRO</strong><span class="tl-org">Himpunan Mahasiswa Teknologi Informasi dan Komputer</span></span>
+                        <svg class="icon tl-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+                      </button>
+                      <div class="tl-panel"><div class="tl-panel-inner">
+                        <p class="tl-desc">Bertanggung bertanggung jawab dalam mengelola media sosial himpunan, membuat dan menyusun konten untuk kebutuhan publikasi, serta melakukan dokumentasi berbagai kegiatan himpunan. Pengalaman ini mengembangkan kemampuan dalam pengelolaan media sosial, pembuatan konten, dokumentasi, kreativitas, komunikasi, dan kerja sama tim.</p>
+                        <ul class="chips"><li>Social Media Management</li><li>Content Creation</li><li>Event Documentation</li><li>Publication</li><li>Teamwork</li></ul>
+                      </div></div>
+                    </article>
+                  </li>
+                  <li class="tl-item" data-search="ketua divisi desain digital festival poster banner id card">
+                    <span class="tl-dot" style="--tile: var(--pink)"><svg class="icon"><use href="#i-palette"/></svg></span>
+                    <article class="card tl-card tl-card--fold">
+                      <button class="tl-toggle" type="button" aria-expanded="false">
+                        <span class="tl-head"><span class="tl-date">2024</span><strong class="tl-title">Ketua Divisi Desain</strong><span class="tl-org">Digital Festival</span></span>
+                        <svg class="icon tl-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+                      </button>
+                      <div class="tl-panel"><div class="tl-panel-inner">
+                        <p class="tl-desc">Bertanggung bertanggung jawab dalam merancang konsep visual acara sesuai dengan tema yang ditentukan. Mengatur timeline publikasi, merancang poster promosi, serta menyiapkan berbagai kebutuhan visual dan desain acara seperti banner, ID card, cover proposal, dan dekorasi lokasi. Pengalaman ini mengembangkan kemampuan dalam kepemimpinan, desain grafis, perencanaan, koordinasi tim, kreativitas, dan manajemen waktu. jawab dalam merancang konsep visual acara sesuai dengan tema yang ditentukan. Mengatur timeline publikasi, merancang poster promosi, serta menyiapkan berbagai kebutuhan visual dan desain acara seperti banner, ID card, cover proposal, dan dekorasi lokasi. Pengalaman ini mengembangkan kemampuan dalam kepemimpinan, desain grafis, perencanaan, koordinasi tim, kreativitas, dan manajemen waktu.</p>
+                        <ul class="chips"><li>Visual Concept</li><li>Poster Design</li><li>Banner Design</li><li>ID Card Design</li><li>Publication Timeline</li><li>Team Coordination</li></ul>
+                      </div></div>
+                    </article>
+                  </li>
+                  <li class="tl-item" data-search="mabim himatikom polsub video footage teaser editing publikasi">
+                    <span class="tl-dot" style="--tile: var(--purple)"><svg class="icon"><use href="#i-video"/></svg></span>
+                    <article class="card tl-card tl-card--fold">
+                      <button class="tl-toggle" type="button" aria-expanded="false">
+                        <span class="tl-head"><span class="tl-date">2023 – 2024</span><strong class="tl-title">Anggota Divisi Publikasi, Desain &amp; Dokumentasi</strong><span class="tl-org">MABIM HIMATIKOM POLSUB</span></span>
+                        <svg class="icon tl-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+                      </button>
+                      <div class="tl-panel"><div class="tl-panel-inner">
+                        <p class="tl-desc">Bertanggung jawab dalam pengambilan footage before-after movie, pembuatan teaser MABIM, proses penyuntingan video, serta kebutuhan desain publikasi acara.</p>
+                        <ul class="chips"><li>Video Footage</li><li>Teaser Production</li><li>Video Editing</li><li>Publication Design</li><li>Event Documentation</li></ul>
+                      </div></div>
+                    </article>
+                  </li>
+                  <li class="tl-item" data-search="ketua divisi penanggung jawab lomba jtik cup peraturan teknis">
+                    <span class="tl-dot" style="--tile: var(--orange)"><svg class="icon"><use href="#i-trophy"/></svg></span>
+                    <article class="card tl-card tl-card--fold">
+                      <button class="tl-toggle" type="button" aria-expanded="false">
+                        <span class="tl-head"><span class="tl-date">2023</span><strong class="tl-title">Ketua Divisi Penanggung Jawab Lomba</strong><span class="tl-org">JTIK-CUP</span></span>
+                        <svg class="icon tl-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+                      </button>
+                      <div class="tl-panel"><div class="tl-panel-inner">
+                        <p class="tl-desc">Bertanggung jawab dalam pengambilan footage before-after movie, pembuatan teaser MABIM, serta proses penyuntingan video. Selain itu, turut membuat berbagai kebutuhan desain publikasi untuk mendukung pelaksanaan dan dokumentasi kegiatan. Pengalaman ini mengembangkan kemampuan videografi, video editing, desain grafis, kreativitas, kerja sama tim, dan manajemen waktu.</p>
+                        <ul class="chips"><li>Competition Rules</li><li>Technical Guidelines</li><li>Event Coordination</li><li>Administration</li><li>Problem Solving</li></ul>
+                      </div></div>
+                    </article>
+                  </li>
+                  <li class="tl-item" data-search="freelance photographer videographer photography video editing">
+                    <span class="tl-dot" style="--tile: var(--teal)"><svg class="icon"><use href="#i-camera"/></svg></span>
+                    <article class="card tl-card tl-card--fold">
+                      <button class="tl-toggle" type="button" aria-expanded="false">
+                        <span class="tl-head"><span class="tl-date">2021 – 2024</span><strong class="tl-title">Freelance Photographer &amp; Videographer</strong><span class="tl-org">Freelance</span></span>
+                        <svg class="icon tl-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+                      </button>
+                      <div class="tl-panel"><div class="tl-panel-inner">
+                        <p class="tl-desc">Berpengalaman sebagai freelance fotografer dan videografer dengan menangani berbagai kebutuhan dokumentasi dan produksi konten visual. Bertanggung jawab dalam proses pengambilan foto dan video, penyesuaian konsep sesuai kebutuhan klien, hingga proses penyuntingan hasil dokumentasi. Pengalaman ini mengembangkan kemampuan kreativitas, komunikasi dengan klien, manajemen waktu, ketelitian, serta kemampuan menghasilkan konten visual yang sesuai dengan kebutuhan.</p>
+                        <ul class="chips"><li>Photography</li><li>Videography</li><li>Video Editing</li><li>Client Communication</li><li>Visual Content Production</li></ul>
+                      </div></div>
+                    </article>
+                  </li>
+                  <li class="tl-item" data-search="bendahara mpk sma negeri 3 subang keuangan">
+                    <span class="tl-dot" style="--tile: var(--green)"><svg class="icon"><use href="#i-wallet"/></svg></span>
+                    <article class="card tl-card tl-card--fold">
+                      <button class="tl-toggle" type="button" aria-expanded="false">
+                        <span class="tl-head"><span class="tl-date">2022 – 2023</span><strong class="tl-title">Bendahara MPK</strong><span class="tl-org">SMA Negeri 3 Subang</span></span>
+                        <svg class="icon tl-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+                      </button>
+                      <div class="tl-panel"><div class="tl-panel-inner">
+                        <p class="tl-desc">Menjabat sebagai Bendahara MPK SMA Negeri 3 Subang dengan tanggung jawab mengelola dan mencatat keuangan organisasi, menyusun laporan keuangan, serta mengatur pemasukan dan pengeluaran untuk mendukung berbagai kegiatan organisasi. Pengalaman ini mengasah keterampilan dalam pengelolaan keuangan, ketelitian, tanggung jawab, administrasi, dan koordinasi dalam organisasi.</p>
+                        <ul class="chips"><li>Financial Management</li><li>Financial Recording</li><li>Financial Reports</li><li>Organization Administration</li></ul>
+                      </div></div>
+                    </article>
+                  </li>
+                </ol>
+              </div>
+            </div>
+            <div class="edge-swipe" aria-hidden="true"></div>
+          </section>
+
+          <!-- ========== EDUCATION (Health-summary style) ========== -->
+          <section class="app" id="app-education" data-app="education" aria-labelledby="education-title">
+            <div class="app-page" data-page="root">
+              <header class="navbar">
+                <button class="nav-back" type="button" data-action="back"><svg class="icon"><use href="#i-chevron-left"/></svg><span data-i18n="app.home">Home</span></button>
+                <p class="nav-title" aria-hidden="true" data-i18n="app.education">Education</p>
+                <div class="nav-actions"><button class="nav-btn" type="button" data-action="share" aria-label="Share"><svg class="icon"><use href="#i-share"/></svg></button></div>
+              </header>
+              <div class="app-scroll">
+                <div class="ptr" aria-hidden="true"><span class="spinner" data-spinner></span></div>
+                <h2 class="large-title t-large-title" id="education-title" data-i18n="app.education">Education</h2>
+
+                <h3 class="group-header" data-i18n="edu.summary">Summary</h3>
+                <div class="card ring-card" data-search="politeknik negeri subang d3 sistem informasi ipk">
+                  <div class="ring" style="--p: 0.945" role="img" aria-label="IPK 3.78 dari 4.00">
+                    <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-track" cx="60" cy="60" r="50"/><circle class="ring-value" cx="60" cy="60" r="50" pathLength="100"/></svg>
+                    <span class="ring-label"><strong data-count="3.78" data-decimals="2">3.78</strong><em>IPK / 4.00</em></span>
+                  </div>
+                  <div class="ring-text">
+                    <p class="ring-kicker"><svg class="icon"><use href="#i-cap"/></svg> <span data-i18n="edu.gpa">Grade point average</span></p>
+                    <h3 class="t-title-3">D3 Sistem Informasi</h3>
+                    <p class="t-subhead t-secondary">Politeknik Negeri Subang · 2023 – 2026</p>
+                    <p class="ring-badge">Cumlaude 2026</p>
+                  </div>
+                </div>
+
+                <h3 class="group-header" data-i18n="edu.history">History</h3>
+                <ol class="timeline stagger">
+                  <li class="tl-item education-card" data-search="politeknik negeri subang d3 sistem informasi ipk">
+                    <span class="tl-dot" style="--tile: var(--accent)"><svg class="icon"><use href="#i-cap"/></svg></span>
+                    <article class="card tl-card">
+                      <p class="tl-date">2023 – 2026</p>
+                      <h4 class="tl-title">D3 Sistem Informasi</h4>
+                      <p class="tl-org">Politeknik Negeri Subang</p>
+                      <p class="edu-gpa">IPK 3.78 / 4.00</p>
+                    </article>
+                  </li>
+                  <li class="tl-item education-card" data-search="sman 3 subang ips ilmu pengetahuan sosial">
+                    <span class="tl-dot" style="--tile: var(--teal)"><svg class="icon"><use href="#i-school"/></svg></span>
+                    <article class="card tl-card">
+                      <p class="tl-date">2019 – 2023</p>
+                      <h4 class="tl-title">Ilmu Pengetahuan Sosial (IPS)</h4>
+                      <p class="tl-org">SMA Negeri 3 Subang</p>
+                    </article>
+                  </li>
+                </ol>
+              </div>
+            </div>
+            <div class="edge-swipe" aria-hidden="true"></div>
+          </section>
+
+          <!-- ========== SKILLS (Settings style) ========== -->
+          <section class="app" id="app-skills" data-app="skills" aria-labelledby="skills-title">
+            <div class="app-page" data-page="root">
+              <header class="navbar">
+                <button class="nav-back" type="button" data-action="back"><svg class="icon"><use href="#i-chevron-left"/></svg><span data-i18n="app.home">Home</span></button>
+                <p class="nav-title" aria-hidden="true" data-i18n="app.skills">Skills</p>
+                <div class="nav-actions"><button class="nav-btn" type="button" data-action="share" aria-label="Share"><svg class="icon"><use href="#i-share"/></svg></button></div>
+              </header>
+              <div class="app-scroll">
+                <div class="ptr" aria-hidden="true"><span class="spinner" data-spinner></span></div>
+                <h2 class="large-title t-large-title" id="skills-title" data-i18n="app.skills">Skills</h2>
+
+                <div class="search-row" id="skillSearchRow">
+                  <label class="search-field">
+                    <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+                    <input type="search" id="skillSearch" placeholder="Search skills" data-i18n-placeholder="skills.search" aria-label="Search skills" autocomplete="off" enterkeyhint="search">
+                    <button class="search-clear" type="button" id="skillSearchClear" aria-label="Clear search" hidden><svg class="icon"><use href="#i-x"/></svg></button>
+                  </label>
+                  <button class="search-cancel" type="button" id="skillSearchCancel" data-i18n="common.cancel">Cancel</button>
+                </div>
+
+                <a class="list profile-row" href="#/about" data-open="about">
+                  <span class="row">
+                    <img src="assets/img/profile-photo2.jpeg" alt="">
+                    <span class="row-body"><span class="row-text"><span class="row-title"><strong>Mikal Raya Gumelar</strong></span><span class="row-sub" data-i18n="skills.profile">Technical, analysis &amp; soft skills</span></span><svg class="icon row-chevron"><use href="#i-chevron-right"/></svg></span>
+                  </span>
+                </a>
+
+                <div class="skill-groups">
+                  <h3 class="group-header">Technical Skills · Development</h3>
+                  <ul class="list skill-list">
+                    <li class="row tech-item"><span class="tile-icon tile-icon--brand"><svg><use href="#logo-php"/></svg></span><span class="row-body"><span class="row-title">PHP</span><span class="level" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span></li>
+                    <li class="row tech-item"><span class="tile-icon tile-icon--bleed"><svg><use href="#logo-laravel"/></svg></span><span class="row-body"><span class="row-title">Laravel</span><span class="level" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span></li>
+                    <li class="row tech-item"><span class="tile-icon tile-icon--brand"><svg><use href="#logo-html5"/></svg></span><span class="row-body"><span class="row-title">HTML</span><span class="level" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span></li>
+                    <li class="row tech-item"><span class="tile-icon tile-icon--brand"><svg><use href="#logo-css3"/></svg></span><span class="row-body"><span class="row-title">CSS</span><span class="level" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span></li>
+                    <li class="row tech-item"><span class="tile-icon tile-icon--bleed"><svg><use href="#logo-js"/></svg></span><span class="row-body"><span class="row-title">JavaScript</span><span class="level" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span></li>
+                  </ul>
+
+                  <h3 class="group-header">Technical Skills · Data &amp; Office</h3>
+                  <ul class="list skill-list">
+                    <li class="row tech-item"><span class="tile-icon tile-icon--brand"><svg><use href="#logo-sql"/></svg></span><span class="row-body"><span class="row-title">SQL</span><span class="level" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span></li>
+                    <li class="row tech-item"><span class="tile-icon tile-icon--brand"><svg><use href="#logo-mysql"/></svg></span><span class="row-body"><span class="row-title">MySQL</span><span class="level" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span></li>
+                    <li class="row tech-item"><span class="tile-icon tile-icon--brand"><svg><use href="#logo-data"/></svg></span><span class="row-body"><span class="row-title">Pengolahan Data</span><span class="level" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span></li>
+                    <li class="row tech-item"><span class="tile-icon tile-icon--brand"><svg><use href="#logo-msoffice"/></svg></span><span class="row-body"><span class="row-title">Microsoft Office</span><span class="level" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span></li>
+                  </ul>
+
+                  <h3 class="group-header">Technical Skills · Version Control</h3>
+                  <ul class="list skill-list">
+                    <li class="row tech-item"><span class="tile-icon tile-icon--brand"><svg><use href="#logo-github"/></svg></span><span class="row-body"><span class="row-title">GitHub</span><span class="level" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span></li>
+                    <li class="row tech-item"><span class="tile-icon tile-icon--brand"><svg><use href="#logo-gitlab"/></svg></span><span class="row-body"><span class="row-title">GitLab</span><span class="level" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span></li>
+                  </ul>
+
+                  <h3 class="group-header">Technical Skills · Creative</h3>
+                  <ul class="list skill-list">
+                    <li class="row tech-item"><span class="tile-icon tile-icon--bleed"><svg><use href="#logo-capcut"/></svg></span><span class="row-body"><span class="row-title">CapCut</span><span class="level" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span></li>
+                    <li class="row tech-item"><span class="tile-icon tile-icon--bleed"><svg><use href="#logo-canva"/></svg></span><span class="row-body"><span class="row-title">Canva</span><span class="level" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span></li>
+                  </ul>
+
+                  <h3 class="group-header">Analysis &amp; System</h3>
+                  <ul class="list skill-list">
+                    <li class="row"><span class="tile-icon" style="--tile: var(--accent)"><svg class="icon"><use href="#i-network"/></svg></span><span class="row-body"><span class="row-title">Flowchart</span></span></li>
+                    <li class="row"><span class="tile-icon" style="--tile: var(--indigo)"><svg class="icon"><use href="#i-shapes"/></svg></span><span class="row-body"><span class="row-title">UML</span></span></li>
+                    <li class="row"><span class="tile-icon" style="--tile: var(--teal)"><svg class="icon"><use href="#i-workflow"/></svg></span><span class="row-body"><span class="row-title">Business Process Mapping</span></span></li>
+                    <li class="row"><span class="tile-icon" style="--tile: var(--orange)"><svg class="icon"><use href="#i-lightbulb"/></svg></span><span class="row-body"><span class="row-title">Problem Solving</span></span></li>
+                  </ul>
+
+                  <h3 class="group-header">Soft Skills</h3>
+                  <ul class="list skill-list">
+                    <li class="row"><span class="tile-icon" style="--tile: var(--orange)"><svg class="icon"><use href="#i-lightbulb"/></svg></span><span class="row-body"><span class="row-title">Problem Solving</span></span></li>
+                    <li class="row"><span class="tile-icon" style="--tile: var(--green)"><svg class="icon"><use href="#i-users"/></svg></span><span class="row-body"><span class="row-title">Teamwork</span></span></li>
+                    <li class="row"><span class="tile-icon" style="--tile: var(--accent)"><svg class="icon"><use href="#i-message"/></svg></span><span class="row-body"><span class="row-title">Communication</span></span></li>
+                    <li class="row"><span class="tile-icon" style="--tile: var(--red)"><svg class="icon"><use href="#i-clock"/></svg></span><span class="row-body"><span class="row-title">Time Management</span></span></li>
+                    <li class="row"><span class="tile-icon" style="--tile: var(--purple)"><svg class="icon"><use href="#i-globe"/></svg></span><span class="row-body"><span class="row-title">Bahasa Inggris (pasif)</span></span></li>
+                  </ul>
+                </div>
+                <div class="empty" id="skillEmpty" hidden><svg class="icon"><use href="#i-search-x"/></svg><strong data-i18n="empty.title">No results found</strong><span data-i18n="empty.spelling">Check the spelling or try a new search.</span></div>
+
+                <h3 class="group-header" data-i18n="prefs.title">Preferences</h3>
+                <ul class="list prefs">
+                  <li><label class="row"><span class="tile-icon" style="--tile: var(--indigo)"><svg class="icon"><use href="#i-moon"/></svg></span><span class="row-body"><span class="row-title" data-i18n="cc.dark">Dark Mode</span><span class="switch"><input type="checkbox" role="switch" data-pref="dark"><span class="switch-track"><span class="switch-thumb"></span></span></span></span></label></li>
+                  <li><label class="row"><span class="tile-icon" style="--tile: var(--accent)"><svg class="icon"><use href="#i-text-size"/></svg></span><span class="row-body"><span class="row-title" data-i18n="cc.text">Larger Text</span><span class="switch"><input type="checkbox" role="switch" data-pref="text"><span class="switch-track"><span class="switch-thumb"></span></span></span></span></label></li>
+                  <li><label class="row"><span class="tile-icon" style="--tile: var(--teal)"><svg class="icon"><use href="#i-sparkles"/></svg></span><span class="row-body"><span class="row-title" data-i18n="cc.motion">Reduce Motion</span><span class="switch"><input type="checkbox" role="switch" data-pref="motion"><span class="switch-track"><span class="switch-thumb"></span></span></span></span></label></li>
+                  <li><label class="row"><span class="tile-icon" style="--tile: var(--pink)"><svg class="icon"><use href="#i-volume-x"/></svg></span><span class="row-body"><span class="row-title" data-i18n="cc.mute">Mute Sound</span><span class="switch"><input type="checkbox" role="switch" data-pref="mute"><span class="switch-track"><span class="switch-thumb"></span></span></span></span></label></li>
+                  <li><button class="row" type="button" data-action="language"><span class="tile-icon" style="--tile: var(--accent)"><svg class="icon"><use href="#i-languages"/></svg></span><span class="row-body"><span class="row-title" data-i18n="cc.lang">Language</span><span class="row-value" data-lang-label>English</span><svg class="icon row-chevron"><use href="#i-chevron-right"/></svg></span></button></li>
+                </ul>
+              </div>
+            </div>
+            <div class="edge-swipe" aria-hidden="true"></div>
+          </section>
+
+          <!-- ========== CERTIFICATES (Files style) ========== -->
+          <section class="app" id="app-certificates" data-app="certificates" aria-labelledby="certificates-title">
+            <div class="app-page" data-page="root">
+              <header class="navbar">
+                <button class="nav-back" type="button" data-action="back"><svg class="icon"><use href="#i-chevron-left"/></svg><span data-i18n="app.home">Home</span></button>
+                <p class="nav-title" aria-hidden="true" data-i18n="app.certificates">Certificates</p>
+                <div class="nav-actions"><button class="nav-btn" type="button" data-action="share" aria-label="Share"><svg class="icon"><use href="#i-share"/></svg></button></div>
+              </header>
+              <div class="app-scroll">
+                <div class="ptr" aria-hidden="true"><span class="spinner" data-spinner></span></div>
+                <h2 class="large-title t-large-title" id="certificates-title" data-i18n="app.certificates">Certificates</h2>
+
+                <div class="files-toolbar">
+                  <div class="segmented" id="filesView" role="radiogroup" aria-label="View as" style="--count: 2; --index: 0">
+                    <span class="segmented-thumb" aria-hidden="true"></span>
+                    <button type="button" role="radio" aria-checked="true" data-view="grid" aria-label="Grid"><svg class="icon"><use href="#i-grid"/></svg></button>
+                    <button type="button" role="radio" aria-checked="false" data-view="list" aria-label="List"><svg class="icon"><use href="#i-list"/></svg></button>
+                  </div>
+                </div>
+
+                <div class="files" id="filesRoot" data-view="grid">
+                  <h3 class="group-header" data-i18n="files.certs">Certifications</h3>
+                  <div class="files-grid stagger">
+                    <button class="file cert-card pressable" type="button" data-cert="mos-excel" data-search="microsoft office specialist mos excel certification">
+                      <span class="file-thumb media"><img src="assets/img/excel.jpeg" alt="Sertifikat Microsoft Office Specialist Excel" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback')"><span class="fallback"><svg class="icon"><use href="#i-award"/></svg></span></span>
+                      <span class="file-text"><strong>Microsoft Office Specialist (MOS) Excel</strong><span>2023</span></span>
+                    </button>
+                    <button class="file cert-card pressable" type="button" data-cert="data-analyst" data-search="associate data analyst certification">
+                      <span class="file-thumb media"><img src="assets/img/data-analyst.jpg" alt="Sertifikat Associate Data Analyst" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback')"><span class="fallback"><svg class="icon"><use href="#i-award"/></svg></span></span>
+                      <span class="file-text"><strong>Associate Data Analyst Certification</strong><span>2026</span></span>
+                    </button>
+                    <button class="file cert-card pressable" type="button" data-cert="toeic" data-search="toeic test of english for international communication">
+                      <span class="file-thumb media"><img src="assets/img/toeic.png" alt="Sertifikat TOEIC" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback')"><span class="fallback"><svg class="icon"><use href="#i-award"/></svg></span></span>
+                      <span class="file-text"><strong>Test of English for International Communication (TOEIC)</strong><span>2026</span></span>
+                    </button>
+                  </div>
+
+                  <h3 class="group-header" data-i18n="files.docs">Documents</h3>
+                  <div class="files-grid">
+                    <a class="file file--doc pressable" href="assets/dokumen/Curriculum%20Vitae-Mikal%20Raya%20Gumelar.pdf" download="Curriculum Vitae - Mikal Raya Gumelar.pdf" data-search="curriculum vitae cv resume pdf">
+                      <span class="file-thumb file-thumb--pdf"><svg class="icon"><use href="#i-file"/></svg><span>PDF</span></span>
+                      <span class="file-text"><strong>Curriculum Vitae - Mikal Raya Gumelar.pdf</strong><span data-i18n="files.pdf">PDF Document</span></span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="edge-swipe" aria-hidden="true"></div>
+          </section>
+
+          <!-- ========== CONTACT (Messages) ========== -->
+          <section class="app app--chat" id="app-contact" data-app="contact" aria-labelledby="contact-title">
+            <div class="app-page" data-page="root">
+              <header class="navbar navbar--chat">
+                <button class="nav-back" type="button" data-action="back"><svg class="icon"><use href="#i-chevron-left"/></svg><span data-i18n="app.home">Home</span></button>
+                <p class="nav-title" aria-hidden="true">Mikal Raya</p>
+                <div class="nav-actions"><a class="nav-btn" href="https://wa.me/6289512413003" target="_blank" rel="noopener noreferrer" aria-label="Call on WhatsApp"><svg class="icon"><use href="#i-phone"/></svg></a></div>
+              </header>
+              <div class="app-scroll chat-scroll" id="chatScroll">
+                <div class="ptr" aria-hidden="true"><span class="spinner" data-spinner></span></div>
+                <div class="chat-hero">
+                  <img src="assets/img/profile-photo2.jpeg" alt="">
+                  <h2 class="large-title t-title-2" id="contact-title">Mikal Raya Gumelar</h2>
+                  <p><span class="status-dot"></span> <span data-i18n="status.available">Available for work</span></p>
+                </div>
+                <p class="chat-stamp" data-i18n="chat.stamp">iMessage · Today</p>
+                <div class="chat-log" id="chatLog" aria-live="polite">
+                  <p class="bubble bubble--in" data-i18n="chat.hi">Hi! Thanks for stopping by my portfolio.</p>
+                  <p class="bubble bubble--in" data-i18n="chat.reach">Reach me on WhatsApp, Instagram or email — or type a message below and send it through WhatsApp or Email.</p>
+                  <div class="bubble bubble--in bubble--card">
+                    <ul class="list contact-grid" data-search="whatsapp instagram email location subang jawa barat contact">
+                      <li><a class="row contact-card" href="https://wa.me/6289512413003" target="_blank" rel="noopener noreferrer" data-copy="+62 895-1241-3003"><span class="tile-icon" style="--tile: var(--green)"><svg class="icon"><use href="#i-phone"/></svg></span><span class="row-body"><span class="row-text"><span class="row-sub">WhatsApp</span><span class="row-title">+62 895-1241-3003</span></span><svg class="icon row-chevron"><use href="#i-chevron-right"/></svg></span></a></li>
+                      <li><a class="row contact-card" href="https://www.instagram.com/mikalraya?igsi=MWRjb2sxMzg1bGNmOA==" target="_blank" rel="noopener noreferrer" data-copy="@mikalraya"><span class="tile-icon ai-insta"><svg class="icon"><use href="#i-instagram"/></svg></span><span class="row-body"><span class="row-text"><span class="row-sub">Instagram</span><span class="row-title">@mikalraya</span></span><svg class="icon row-chevron"><use href="#i-chevron-right"/></svg></span></a></li>
+                      <li><a class="row contact-card" href="mailto:mikalraya02@gmail.com" data-copy="mikalraya02@gmail.com"><span class="tile-icon" style="--tile: var(--accent)"><svg class="icon"><use href="#i-mail"/></svg></span><span class="row-body"><span class="row-text"><span class="row-sub">Email</span><span class="row-title">mikalraya02<wbr>@gmail.com</span></span><svg class="icon row-chevron"><use href="#i-chevron-right"/></svg></span></a></li>
+                      <li><div class="row contact-card" data-copy="Subang, Jawa Barat, Indonesia"><span class="tile-icon" style="--tile: var(--red)"><svg class="icon"><use href="#i-pin"/></svg></span><span class="row-body"><span class="row-text"><span class="row-sub">Location</span><span class="row-title">Subang, Jawa Barat, Indonesia</span></span></span></div></li>
+                    </ul>
+                  </div>
+                  <p class="chat-hint" data-i18n="chat.tip">Tip: long-press (or right-click) a contact to copy it.</p>
+                </div>
+              </div>
+
+              <!-- Composer: the old "Send a Message" form, now an iMessage field -->
+              <form class="composer" id="composer" autocomplete="on">
+                <label class="sr-only" for="contactName">Name (optional)</label>
+                <input class="composer-name" type="text" id="contactName" placeholder="Your name (optional)" data-i18n-placeholder="chat.name" autocomplete="name">
+                <div class="composer-row">
+                  <label class="sr-only" for="contactMessage">Message</label>
+                  <textarea id="contactMessage" rows="1" placeholder="Message" data-i18n-placeholder="chat.placeholder"></textarea>
+                  <button class="composer-send" type="submit" id="sendMessageBtn" aria-label="Send message" disabled><svg class="icon"><use href="#i-send"/></svg></button>
+                </div>
+              </form>
+            </div>
+            <div class="edge-swipe" aria-hidden="true"></div>
+          </section>
+
+          <!-- ========== MUSIC (Now Playing) ========== -->
+          <section class="app app--music" id="app-music" data-app="music" aria-labelledby="music-title">
+            <div class="app-page" data-page="root">
+              <header class="navbar">
+                <button class="nav-back" type="button" data-action="back"><svg class="icon"><use href="#i-chevron-left"/></svg><span data-i18n="app.home">Home</span></button>
+                <p class="nav-title" aria-hidden="true" data-i18n="app.music">Music</p>
+                <div class="nav-actions"></div>
+              </header>
+              <div class="app-scroll music-scroll">
+                <h2 class="sr-only" id="music-title" data-i18n="widget.nowPlaying">Now Playing</h2>
+                <div class="np-art"><img src="assets/img/profile-photo2.jpeg" alt=""></div>
+                <div class="np-titlebar">
+                  <div class="np-titles"><p class="np-title">Ribuan Memori</p><p class="np-sub">Lomba Sihir</p></div>
+                  <button class="btn-round like-btn" type="button" id="likeBtn" aria-label="Like" aria-pressed="false"><svg class="icon"><use href="#i-heart"/></svg></button>
+                </div>
+                <div class="np-progress">
+                  <div class="progress-track" id="progressTrack" role="slider" tabindex="0" aria-label="Track position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div class="progress-fill" id="progressFill"></div>
+                  </div>
+                  <div class="progress-times"><span id="progressCurrent">0:00</span><span id="progressTotal">4:00</span></div>
+                </div>
+                <div class="np-controls">
+                  <button class="np-btn np-btn--sm" type="button" id="shuffleBtn" aria-label="Shuffle: open a random app"><svg class="icon"><use href="#i-shuffle"/></svg></button>
+                  <button class="np-btn" type="button" id="rewindBtn" data-action="music-rewind" aria-label="Back 10 seconds"><svg class="icon"><use href="#i-rewind"/></svg></button>
+                  <button class="np-btn np-btn--play" type="button" data-action="toggle-music" aria-label="Play music" aria-pressed="false"><svg class="icon icon-fill"><use href="#i-play"/></svg></button>
+                  <button class="np-btn" type="button" id="skipBtn" data-action="music-skip" aria-label="Forward 10 seconds"><svg class="icon"><use href="#i-skip"/></svg></button>
+                  <button class="np-btn np-btn--sm" type="button" id="repeatBtn" aria-label="Repeat track" aria-pressed="false"><svg class="icon"><use href="#i-repeat"/></svg></button>
+                </div>
+                <div class="np-volume">
+                  <svg class="icon" aria-hidden="true"><use href="#i-volume-low"/></svg>
+                  <input type="range" class="slider" id="volumeRange" min="0" max="100" value="70" step="5" aria-label="Volume">
+                  <svg class="icon" aria-hidden="true"><use href="#i-volume"/></svg>
+                </div>
+              </div>
+            </div>
+            <div class="edge-swipe" aria-hidden="true"></div>
+          </section>
+        </main>
+      </div>
+
+      <!-- Home indicator: tap → Home, swipe up → Home, long swipe → App Switcher -->
+      <button class="home-indicator" id="homeIndicator" type="button" aria-label="Go to Home Screen"><span></span></button>
+
+      <!-- =================== SYSTEM LAYERS =================== -->
+
+      <!-- Spotlight -->
+      <div class="spotlight" id="spotlight" role="dialog" aria-modal="true" aria-label="Spotlight Search" hidden>
+        <div class="spotlight-head">
+          <div class="search-row is-active">
+            <label class="search-field glass">
+              <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+              <input type="search" id="spotlightInput" placeholder="Search portfolio" data-i18n-placeholder="spotlight.placeholder" aria-label="Search portfolio" autocomplete="off" enterkeyhint="search">
+              <button class="search-clear" type="button" id="spotlightClear" aria-label="Clear search" hidden><svg class="icon"><use href="#i-x"/></svg></button>
+            </label>
+            <button class="search-cancel" type="button" id="spotlightCancel" data-i18n="common.cancel">Cancel</button>
+          </div>
+        </div>
+        <div class="spotlight-body" id="spotlightBody">
+          <p class="spotlight-label" data-i18n="spotlight.suggest">Suggestions</p>
+          <div class="spotlight-suggest" id="spotlightSuggest"></div>
+          <div id="spotlightResults"></div>
+          <div class="empty" id="spotlightEmpty" hidden><svg class="icon"><use href="#i-search-x"/></svg><strong data-i18n="empty.title">No results found</strong><span data-i18n="empty.spelling">Check the spelling or try a new search.</span></div>
+        </div>
+      </div>
+
+      <!-- App Switcher -->
+      <div class="switcher" id="switcher" role="dialog" aria-modal="true" aria-label="App Switcher" hidden>
+        <div class="switcher-track" id="switcherTrack"></div>
+        <p class="switcher-empty" id="switcherEmpty" data-i18n="switcher.empty">No recent apps</p>
+        <div class="switcher-bar glass-wall">
+          <button type="button" data-action="prev-app" aria-label="Previous app"><svg class="icon"><use href="#i-chevron-left"/></svg></button>
+          <button type="button" data-action="shuffle" aria-label="Open a random app"><svg class="icon"><use href="#i-shuffle"/></svg></button>
+          <button type="button" data-action="go-home" aria-label="Home"><svg class="icon"><use href="#i-grid"/></svg></button>
+          <button type="button" data-action="next-app" aria-label="Next app"><svg class="icon"><use href="#i-chevron-right"/></svg></button>
+        </div>
+      </div>
+
+      <!-- Control Center -->
+      <div class="cc" id="controlCenter" role="dialog" aria-modal="true" aria-label="Control Center" hidden>
+        <div class="cc-grid">
+          <div class="cc-tile cc-tile--2x2 cc-toggles">
+            <button class="cc-toggle" type="button" data-pref-toggle="dark" aria-pressed="false"><svg class="icon"><use href="#i-moon"/></svg><span data-i18n="cc.dark">Dark Mode</span></button>
+            <button class="cc-toggle cc-toggle--lang" type="button" data-action="language" aria-label="Language"><svg class="icon" aria-hidden="true"><use href="#i-languages"/></svg><span data-lang-short>EN</span></button>
+            <button class="cc-toggle" type="button" data-pref-toggle="motion" aria-pressed="false"><svg class="icon"><use href="#i-sparkles"/></svg><span data-i18n="cc.motionShort">Motion</span></button>
+            <button class="cc-toggle" type="button" data-pref-toggle="mute" aria-pressed="false"><svg class="icon"><use href="#i-volume-x"/></svg><span data-i18n="cc.muteShort">Mute</span></button>
+          </div>
+          <div class="cc-tile cc-tile--2x2 cc-music">
+            <img src="assets/img/profile-photo2.jpeg" alt="">
+            <p><strong>Ribuan Memori</strong><span>Lomba Sihir</span></p>
+            <div class="cc-music-ctl">
+              <button type="button" data-action="music-rewind" aria-label="Back 10 seconds"><svg class="icon"><use href="#i-rewind"/></svg></button>
+              <button type="button" data-action="toggle-music" aria-label="Play music" aria-pressed="false"><svg class="icon icon-fill"><use href="#i-play"/></svg></button>
+              <button type="button" data-action="music-skip" aria-label="Forward 10 seconds"><svg class="icon"><use href="#i-skip"/></svg></button>
+            </div>
+          </div>
+          <label class="cc-tile cc-tile--1x2 cc-slider">
+            <input type="range" class="cc-range" id="ccVolume" min="0" max="100" value="70" step="5" aria-label="Volume">
+            <svg class="icon" aria-hidden="true"><use href="#i-volume"/></svg>
+          </label>
+          <button class="cc-tile cc-tile--1x2 cc-big" type="button" data-pref-toggle="text" aria-pressed="false"><svg class="icon"><use href="#i-text-size"/></svg><span data-i18n="cc.textShort">Text Size</span></button>
+          <button class="cc-tile cc-tile--1x2 cc-big" type="button" data-action="app-switcher"><svg class="icon"><use href="#i-layers"/></svg><span data-i18n="cc.switcher">Switcher</span></button>
+          <button class="cc-tile cc-tile--1x2 cc-big" type="button" data-action="fullscreen"><svg class="icon"><use href="#i-maximize"/></svg><span data-i18n="cc.fullscreen">Full Screen</span></button>
+          <a class="cc-tile cc-round" href="https://wa.me/6289512413003" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg class="icon"><use href="#i-phone"/></svg></a>
+          <a class="cc-tile cc-round" href="https://www.instagram.com/mikalraya?igsi=MWRjb2sxMzg1bGNmOA==" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="icon"><use href="#i-instagram"/></svg></a>
+          <a class="cc-tile cc-round" href="mailto:mikalraya02@gmail.com" aria-label="Email"><svg class="icon"><use href="#i-mail"/></svg></a>
+          <button class="cc-tile cc-round" type="button" data-action="copy-link" aria-label="Copy link"><svg class="icon"><use href="#i-link"/></svg></button>
+          <button class="cc-tile cc-wide cc-layout" type="button" data-action="layout-toggle"><svg class="icon" id="ccLayoutIcon" aria-hidden="true"><use href="#i-monitor"/></svg><span id="ccLayoutLabel">Full Layout</span></button>
+          <button class="cc-tile cc-wide cc-lock" type="button" data-action="lock"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span data-i18n="cc.lock">Lock Screen</span></button>
+        </div>
+        <p class="cc-hint" data-i18n="cc.hint">Swipe up or tap outside to close</p>
+      </div>
+
+      <!-- Bottom sheet with detents (Quick Look, Share) -->
+      <div class="sheet-root" id="sheetRoot" hidden>
+        <div class="scrim" data-dismiss></div>
+        <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+          <div class="sheet-grab" aria-hidden="true"><span></span></div>
+          <header class="sheet-head">
+            <h2 class="t-headline" id="sheetTitle"></h2>
+            <button class="btn-round btn-round--sm" type="button" data-dismiss aria-label="Close"><svg class="icon"><use href="#i-x"/></svg></button>
+          </header>
+          <div class="sheet-body" id="sheetBody"></div>
+        </div>
+      </div>
+
+      <!-- Action sheet -->
+      <div class="action-root" id="actionSheet" hidden>
+        <div class="scrim" data-dismiss></div>
+        <div class="action-sheet" role="dialog" aria-modal="true" aria-labelledby="actionTitle">
+          <div class="action-group">
+            <div class="action-header" id="actionHeader"><p class="action-title" id="actionTitle"></p><p class="action-message" id="actionMessage"></p></div>
+            <div class="action-list" id="actionList" role="menu"></div>
+          </div>
+          <button class="action-cancel" type="button" id="actionCancel" data-i18n="common.cancel">Cancel</button>
+        </div>
+      </div>
+
+      <!-- Alert -->
+      <div class="alert-root" id="alertRoot" hidden>
+        <div class="scrim" data-dismiss></div>
+        <div class="alert" role="alertdialog" aria-modal="true" aria-labelledby="alertTitle" aria-describedby="alertMessage">
+          <div class="alert-body"><h2 class="alert-title" id="alertTitle"></h2><p class="alert-message" id="alertMessage"></p></div>
+          <div class="alert-actions" id="alertActions"></div>
+        </div>
+      </div>
+
+      <!-- Context menu -->
+      <div class="context-root" id="contextRoot" hidden>
+        <div class="scrim scrim--blur" data-dismiss></div>
+        <div class="context-menu" id="contextMenu" role="menu"></div>
+      </div>
+
+      <!-- Notification banner -->
+      <div class="banner" id="banner" role="status" aria-live="polite">
+        <span class="banner-icon app-icon" id="bannerIcon"><svg class="icon"><use href="#i-check"/></svg></span>
+        <span class="banner-text"><span class="banner-head"><strong id="bannerTitle">Portfolio</strong><span data-i18n="time.now">now</span></span><span class="banner-body" id="bannerBody"></span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right panel (desktop, phone view only) -->
+  <aside class="stage-panel stage-panel--right" aria-label="Quick navigation">
+    <p class="stage-eyebrow" data-i18n="stage.jump">Jump to</p>
+    <ul class="stage-apps">
+      <li><a href="#/about" data-open="about"><span class="app-icon ai-about"><svg class="icon"><use href="#i-user"/></svg></span><span data-i18n="app.about">About</span></a></li>
+      <li><a href="#/projects" data-open="projects"><span class="app-icon ai-projects"><svg class="icon"><use href="#i-code"/></svg></span><span data-i18n="app.projects">Projects</span></a></li>
+      <li><a href="#/experience" data-open="experience"><span class="app-icon ai-exp"><svg class="icon"><use href="#i-briefcase"/></svg></span><span data-i18n="app.experience">Experience</span></a></li>
+      <li><a href="#/skills" data-open="skills"><span class="app-icon ai-skills"><svg class="icon"><use href="#i-zap"/></svg></span><span data-i18n="app.skills">Skills</span></a></li>
+      <li><a href="#/contact" data-open="contact"><span class="app-icon ai-messages"><svg class="icon"><use href="#i-message-fill"/></svg></span><span data-i18n="app.contact">Messages</span></a></li>
+    </ul>
+    <div class="stage-tools">
+      <button class="btn btn-gray btn-sm" type="button" data-action="control-center"><svg class="icon"><use href="#i-sliders"/></svg><span data-i18n="cc.title">Control Center</span></button>
+      <button class="btn btn-gray btn-sm" type="button" data-action="app-switcher"><svg class="icon"><use href="#i-layers"/></svg><span data-i18n="cc.switcher">Switcher</span></button>
+      <button class="btn btn-gray btn-sm" type="button" data-action="spotlight"><svg class="icon"><use href="#i-search"/></svg><span data-i18n="spotlight.pill">Search</span></button>
+    </div>
+  </aside>
+</div>
+
+<script src="js/ui.js"></script>
+<script src="js/os.js"></script>
+<script src="js/apps.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

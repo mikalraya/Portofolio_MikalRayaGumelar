@@ -1,3 +1,6 @@
-# Icons (reserved)
+# Icons
 
-All UI icons currently ship as inline SVG `<symbol>` definitions at the top of `index.html` (an icon "sprite"), so no icon files are required to run the site. This folder is kept for the project's documented structure and in case you want to swap any inline icon for a custom SVG file later.
+- `favicon.svg` / `favicon-32.png` — browser tab icon (iOS-style blue squircle with the "MR" monogram).
+- `apple-touch-icon.png` (180×180) — home-screen icon when the site is added to an iPhone/iPad home screen. It is full-bleed on purpose: iOS applies its own rounded mask.
+
+All UI icons ship as inline SVG `<symbol>` definitions at the top of `index.html` (Lucide-style line icons, ISC license), so no other icon files are needed.

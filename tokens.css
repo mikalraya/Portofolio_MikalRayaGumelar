@@ -1,0 +1,273 @@
+/* =========================================================================
+   DESIGN TOKENS — "iPhone Premium"
+   One place for every color, type size, radius, spacing step, material and
+   motion curve. Everything in css/*.css reads from these variables.
+
+   Theme resolution
+     • no saved choice       → follows the OS (prefers-color-scheme)
+     • data-theme on <html>   → manual override (saved by js/os.js,
+                                localStorage key "portfolio-theme")
+   ========================================================================= */
+
+/* ---------- Light (default) ---------- */
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg: #F2F2F7;                 /* grouped background */
+  --bg-card: #FFFFFF;            /* cards, list groups */
+  --bg-card-2: #F2F2F7;          /* fields inside cards */
+  --bg-elevated: #FFFFFF;        /* sheets, menus (opaque fallback) */
+
+  /* Fills */
+  --fill: rgba(120, 120, 128, 0.20);
+  --fill-2: rgba(120, 120, 128, 0.16);
+  --fill-3: rgba(118, 118, 128, 0.12);
+  --fill-4: rgba(116, 116, 128, 0.08);
+
+  /* Labels */
+  --label: #000000;
+  --label-secondary: rgba(60, 60, 67, 0.6);
+  --label-tertiary: rgba(60, 60, 67, 0.3);
+  /* AA-safe secondary text for small copy (iOS 0.6 alpha ≈ 3.5:1 on light) */
+  --text-secondary: rgba(60, 60, 67, 0.78);
+
+  /* Lines */
+  --separator: rgba(60, 60, 67, 0.29);
+  --hairline: 0.5px;
+
+  /* Accent + system palette */
+  --accent: #007AFF;
+  --accent-text: #0066D6;        /* small blue text, AA on white */
+  --accent-tint: rgba(0, 122, 255, 0.14);
+  --on-accent: #FFFFFF;
+  --green: #34C759;
+  --red: #FF3B30;
+  --orange: #FF9500;
+  --yellow: #FFCC00;
+  --purple: #AF52DE;
+  --pink: #FF2D55;
+  --indigo: #5856D6;
+  --teal: #30B0C7;
+  --gray: #8E8E93;
+
+  /* ---------- Materials (Liquid-Glass style) ----------
+     --glass-*        translucent fill used with backdrop-filter
+     --glass-*-solid  fallback when backdrop-filter is unsupported
+     --glass-edge     1px specular highlight along the top edge          */
+  --glass-blur: blur(24px) saturate(180%);
+  --glass-blur-strong: blur(40px) saturate(190%);
+  --glass-bar: rgba(249, 249, 249, 0.72);
+  --glass-bar-solid: #F7F7F9;
+  --glass-thick: rgba(255, 255, 255, 0.74);
+  --glass-thick-solid: #FFFFFF;
+  --glass-menu: rgba(242, 242, 247, 0.80);
+  --glass-menu-solid: #F2F2F7;
+  --glass-edge: rgba(255, 255, 255, 0.75);
+  --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 42%);
+  /* glass laid over a wallpaper (widgets, dock, lock-screen tiles) */
+  --glass-on-wall: rgba(255, 255, 255, 0.22);
+  --glass-on-wall-solid: rgba(52, 40, 88, 0.78);
+  --glass-on-wall-edge: rgba(255, 255, 255, 0.45);
+  --scrim: rgba(0, 0, 0, 0.32);
+
+  /* Depth — layered, soft; tinted shadows for icons */
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.04), 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-2: 0 2px 6px rgba(0, 0, 0, 0.05), 0 12px 32px rgba(0, 0, 0, 0.08);
+  --shadow-3: 0 6px 16px rgba(0, 0, 0, 0.08), 0 24px 64px rgba(0, 0, 0, 0.16);
+  --shadow-glass: 0 1px 1px rgba(0, 0, 0, 0.04), 0 10px 30px rgba(0, 0, 0, 0.12);
+
+  /* Ambient page background (desktop stage) */
+  --stage-bg: #E9ECF5;
+  --stage-1: rgba(120, 160, 255, 0.55);
+  --stage-2: rgba(255, 160, 200, 0.45);
+  --stage-3: rgba(140, 230, 210, 0.40);
+  --stage-text: #1C1C1E;
+  --stage-text-2: rgba(28, 28, 30, 0.72);
+
+  /* Wallpaper base colour (image itself: css/os.css → .wallpaper-mesh) */
+  --wall-base: #0B0A10;
+
+  /* Segmented control thumb */
+  --segment-thumb: #FFFFFF;
+
+  /* ---------- Typography ---------- */
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+  --font-rounded: ui-rounded, -apple-system, "SF Pro Rounded", "Inter", system-ui, sans-serif;
+  --fs-large-title: 2.125rem;  /* 34 */
+  --fs-title-1: 1.75rem;       /* 28 */
+  --fs-title-2: 1.375rem;      /* 22 */
+  --fs-title-3: 1.25rem;       /* 20 */
+  --fs-headline: 1.0625rem;    /* 17 semibold */
+  --fs-body: 1.0625rem;        /* 17 */
+  --fs-callout: 1rem;          /* 16 */
+  --fs-subhead: 0.9375rem;     /* 15 */
+  --fs-footnote: 0.8125rem;    /* 13 */
+  --fs-caption: 0.75rem;       /* 12 */
+  --fs-caption-2: 0.6875rem;   /* 11 */
+  --tracking-tight: -0.022em;
+  --tracking-body: -0.011em;
+
+  /* ---------- Shape ---------- */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-button: 14px;
+  --r-group: 14px;
+  --r-card: 26px;
+  --r-widget: 24px;
+  --r-sheet: 32px;
+  --r-alert: 16px;
+  --r-pill: 999px;
+  --r-settings-icon: 7px;
+  --r-app-icon: 22.5%;
+
+  /* ---------- Spacing (4/8 grid) ---------- */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+
+  /* ---------- Device geometry (logical iPhone screen) ---------- */
+  --device-w: 393px;
+  --device-h: 852px;
+  --device-bezel: 13px;
+  --screen-radius: 55px;
+  --icon-size: 62px;
+
+  /* ---------- Motion ---------- */
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --dur-fast: 220ms;
+  --dur: 340ms;
+  --dur-slow: 540ms;
+}
+
+/* ---------- Physical springs ----------
+   Where linear() easing is supported, the two motion curves become sampled
+   damped-spring responses (same feel as UIKit springs):
+     --ease-sheet  ζ≈0.92 — smooth, settles without visible bounce
+     --ease-spring ζ≈0.68 — lively, ~5% overshoot for taps and toggles
+   Older browsers keep the cubic-bezier fallbacks above. */
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --ease-sheet: linear(0, 0.0268, 0.0923, 0.1788, 0.2744, 0.3709, 0.4631, 0.5481, 0.6243, 0.6911, 0.7487, 0.7976, 0.8385, 0.8724, 0.9002, 0.9227, 0.9407, 0.9551, 0.9664, 0.9752, 0.982, 0.9872, 0.9911, 0.994, 0.9961, 0.9977, 0.9988, 0.9995, 1, 1.0003, 1.0005, 1.0006, 1.0006, 1.0006, 1.0006, 1.0005, 1);
+    --ease-spring: linear(0, 0.0372, 0.1293, 0.252, 0.3866, 0.52, 0.6431, 0.7508, 0.8407, 0.9122, 0.9664, 1.0052, 1.0309, 1.0461, 1.0531, 1.0541, 1.051, 1.0453, 1.0384, 1.031, 1.0239, 1.0175, 1.0119, 1.0073, 1.0038, 1.0011, 0.9992, 0.998, 0.9973, 0.9971, 0.9971, 0.9973, 0.9977, 0.998, 0.9984, 0.9988, 1);
+  }
+}
+
+/* ---------- Dark palette ----------
+   Repeated for "follow the OS" and for the manual override — CSS has no
+   mixins, and this keeps JavaScript free of color values. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #000000;
+    --bg-card: #1C1C1E;
+    --bg-card-2: #2C2C2E;
+    --bg-elevated: #1C1C1E;
+    --fill: rgba(120, 120, 128, 0.36);
+    --fill-2: rgba(120, 120, 128, 0.32);
+    --fill-3: rgba(118, 118, 128, 0.24);
+    --fill-4: rgba(118, 118, 128, 0.18);
+    --label: #FFFFFF;
+    --label-secondary: rgba(235, 235, 245, 0.6);
+    --label-tertiary: rgba(235, 235, 245, 0.3);
+    --text-secondary: rgba(235, 235, 245, 0.66);
+    --separator: rgba(84, 84, 88, 0.65);
+    --accent: #0A84FF;
+    --accent-text: #409CFF;
+    --accent-tint: rgba(10, 132, 255, 0.2);
+    --green: #30D158;
+    --red: #FF453A;
+    --orange: #FF9F0A;
+    --yellow: #FFD60A;
+    --purple: #BF5AF2;
+    --pink: #FF375F;
+    --indigo: #5E5CE6;
+    --teal: #40C8E0;
+    --gray: #98989D;
+    --glass-bar: rgba(22, 22, 24, 0.68);
+    --glass-bar-solid: #161618;
+    --glass-thick: rgba(40, 40, 42, 0.72);
+    --glass-thick-solid: #28282A;
+    --glass-menu: rgba(44, 44, 46, 0.76);
+    --glass-menu-solid: #2C2C2E;
+    --glass-edge: rgba(255, 255, 255, 0.16);
+    --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 42%);
+    --glass-on-wall: rgba(30, 30, 40, 0.34);
+    --glass-on-wall-solid: rgba(20, 20, 40, 0.8);
+    --glass-on-wall-edge: rgba(255, 255, 255, 0.22);
+    --scrim: rgba(0, 0, 0, 0.5);
+    --shadow-1: none;
+    --shadow-2: 0 12px 32px rgba(0, 0, 0, 0.5);
+    --shadow-3: 0 24px 64px rgba(0, 0, 0, 0.6);
+    --shadow-glass: 0 10px 30px rgba(0, 0, 0, 0.45);
+    --stage-bg: #07080C;
+    --stage-1: rgba(60, 90, 220, 0.45);
+    --stage-2: rgba(170, 60, 130, 0.35);
+    --stage-3: rgba(30, 140, 130, 0.30);
+    --stage-text: #F2F2F7;
+    --stage-text-2: rgba(235, 235, 245, 0.68);
+    --wall-base: #0B0A10;
+    --segment-thumb: #636366;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --bg-card: #1C1C1E;
+  --bg-card-2: #2C2C2E;
+  --bg-elevated: #1C1C1E;
+  --fill: rgba(120, 120, 128, 0.36);
+  --fill-2: rgba(120, 120, 128, 0.32);
+  --fill-3: rgba(118, 118, 128, 0.24);
+  --fill-4: rgba(118, 118, 128, 0.18);
+  --label: #FFFFFF;
+  --label-secondary: rgba(235, 235, 245, 0.6);
+  --label-tertiary: rgba(235, 235, 245, 0.3);
+  --text-secondary: rgba(235, 235, 245, 0.66);
+  --separator: rgba(84, 84, 88, 0.65);
+  --accent: #0A84FF;
+  --accent-text: #409CFF;
+  --accent-tint: rgba(10, 132, 255, 0.2);
+  --green: #30D158;
+  --red: #FF453A;
+  --orange: #FF9F0A;
+  --yellow: #FFD60A;
+  --purple: #BF5AF2;
+  --pink: #FF375F;
+  --indigo: #5E5CE6;
+  --teal: #40C8E0;
+  --gray: #98989D;
+  --glass-bar: rgba(22, 22, 24, 0.68);
+  --glass-bar-solid: #161618;
+  --glass-thick: rgba(40, 40, 42, 0.72);
+  --glass-thick-solid: #28282A;
+  --glass-menu: rgba(44, 44, 46, 0.76);
+  --glass-menu-solid: #2C2C2E;
+  --glass-edge: rgba(255, 255, 255, 0.16);
+  --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 42%);
+  --glass-on-wall: rgba(30, 30, 40, 0.34);
+  --glass-on-wall-solid: rgba(20, 20, 40, 0.8);
+  --glass-on-wall-edge: rgba(255, 255, 255, 0.22);
+  --scrim: rgba(0, 0, 0, 0.5);
+  --shadow-1: none;
+  --shadow-2: 0 12px 32px rgba(0, 0, 0, 0.5);
+  --shadow-3: 0 24px 64px rgba(0, 0, 0, 0.6);
+  --shadow-glass: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --stage-bg: #07080C;
+  --stage-1: rgba(60, 90, 220, 0.45);
+  --stage-2: rgba(170, 60, 130, 0.35);
+  --stage-3: rgba(30, 140, 130, 0.30);
+  --stage-text: #F2F2F7;
+  --stage-text-2: rgba(235, 235, 245, 0.68);
+  --wall-base: #0B0A10;
+  --segment-thumb: #636366;
+}

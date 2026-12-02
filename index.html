@@ -2,742 +2,518 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Mikal Raya Gumelar | Full Stack Developer</title>
-<meta name="description" content="Portfolio Mikal Raya Gumelar — Full Stack Developer dan Fresh Graduate D3 Sistem Informasi.">
-<meta name="theme-color" content="#000000">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><rect width=%2224%22 height=%2224%22 rx=%226%22 fill=%22%231db954%22/></svg>">
-<link rel="stylesheet" href="style.css">
+<meta name="description" content="Portfolio Mikal Raya Gumelar — Full Stack Developer dan Fresh Graduate D3 Sistem Informasi Politeknik Negeri Subang. Project, pengalaman, skill, sertifikat, dan kontak.">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mikal Raya Gumelar — Full Stack Developer">
+<meta property="og:description" content="The Portfolio Quest: turuni tangga dan jelajahi project, pengalaman, skill, dan kontak Mikal Raya Gumelar.">
+<meta property="og:image" content="assets/img/profile-photo2.jpeg">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#11141d">
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
+<link rel="stylesheet" href="css/quest.css">
+<link rel="stylesheet" href="css/rooms.css">
 </head>
 <body>
+<a class="skip" href="#about">Lewati ke konten</a>
 
-<!-- ============ ICON SPRITE (inline SVG symbols, reused via <use>) ============ -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="icon-home" viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5" /><path d="M6 10v9h12v-9" /><path d="M10 19v-5h4v5" /></symbol>
-    <symbol id="icon-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6" /><path d="M4.5 20c1.2-4 4-6 7.5-6s6.3 2 7.5 6" /></symbol>
-    <symbol id="icon-briefcase" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2" /><path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /><path d="M3 13h18" /></symbol>
-    <symbol id="icon-code" viewBox="0 0 24 24"><path d="m9 8-4.5 4L9 16" /><path d="m15 8 4.5 4-4.5 4" /></symbol>
-    <symbol id="icon-zap" viewBox="0 0 24 24"><path d="M13 3 5 13.5h5.5L10 21l8-10.5h-5.5L13 3Z" /></symbol>
-    <symbol id="icon-cap" viewBox="0 0 24 24"><path d="M2 9.5 12 5l10 4.5-10 4.5-10-4.5Z" /><path d="M6.5 11.7v4.3c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3v-4.3" /><path d="M21 9.5v6" /></symbol>
-    <symbol id="icon-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.2" /><path d="m8.5 13.5-1.7 6.5 5.2-2.7 5.2 2.7-1.7-6.5" /></symbol>
-    <symbol id="icon-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2" /><path d="m4 7 8 6.2L20 7" /></symbol>
-    <symbol id="icon-chevron-left" viewBox="0 0 24 24"><path d="M14.5 6 8 12l6.5 6" /></symbol>
-    <symbol id="icon-chevron-right" viewBox="0 0 24 24"><path d="m9.5 6 6.5 6-6.5 6" /></symbol>
-    <symbol id="icon-chevron-down" viewBox="0 0 24 24"><path d="m6 9.5 6 6.5 6-6.5" /></symbol>
-    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m20 20-4.3-4.3" /></symbol>
-    <symbol id="icon-x" viewBox="0 0 24 24"><path d="m5 5 14 14" /><path d="m19 5-14 14" /></symbol>
-    <symbol id="icon-bell" viewBox="0 0 24 24"><path d="M6 10a6 6 0 1 1 12 0c0 4 1.5 5.5 1.5 5.5h-15S6 14 6 10Z" /><path d="M10 19a2.2 2.2 0 0 0 4 0" /></symbol>
-    <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" /><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8" /></symbol>
-    <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" /></symbol>
-    <symbol id="icon-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.3" /><circle cx="6" cy="12" r="2.3" /><circle cx="18" cy="19" r="2.3" /><path d="m8.1 10.8 7.8-4.1M8.1 13.2l7.8 4.1" /></symbol>
-    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 4v11.5" /><path d="m7 11 5 5 5-5" /><path d="M5 19.5h14" /></symbol>
-    <symbol id="icon-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5-13-7.5Z" /></symbol>
-    <symbol id="icon-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4" height="15" /><rect x="14" y="4.5" width="4" height="15" /></symbol>
-    <symbol id="icon-prev" viewBox="0 0 24 24"><path d="M18 5v14L7 12l11-7Z" /><path d="M6 5v14" /></symbol>
-    <symbol id="icon-next" viewBox="0 0 24 24"><path d="M6 5v14l11-7L6 5Z" /><path d="M18 5v14" /></symbol>
-    <symbol id="icon-shuffle" viewBox="0 0 24 24"><path d="m4 6 4.5 0L16 18h4" /><path d="m4 18 4.5 0L16 6h4" /><path d="m17 3 3 3-3 3" /><path d="m17 15 3 3-3 3" /></symbol>
-    <symbol id="icon-repeat" viewBox="0 0 24 24"><path d="M5 8h11l-2.5-2.5" /><path d="M19 16H8l2.5 2.5" /></symbol>
-    <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9.7-9.2C.8 7.3 2.6 4 6 4c2 0 3.5 1.1 4.3 2.6l1.7 3 1.7-3C14.5 5.1 16 4 18 4c3.4 0 5.2 3.3 3.7 6.8C19.5 15.4 12 20 12 20Z" /></symbol>
-    <symbol id="icon-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0" /><path d="M12 18v3" /></symbol>
-    <symbol id="icon-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13" /><circle cx="4" cy="6" r="1" /><circle cx="4" cy="12" r="1" /><circle cx="4" cy="18" r="1" /></symbol>
-    <symbol id="icon-monitor" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2" /><path d="M9 20h6M12 16.5V20" /></symbol>
-    <symbol id="icon-volume" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4H4Z" /><path d="M16.5 9a5 5 0 0 1 0 6" /></symbol>
-    <symbol id="icon-maximize" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5" /></symbol>
-    <symbol id="icon-external" viewBox="0 0 24 24"><path d="M9 15 20 4" /><path d="M14 4h6v6" /><path d="M19 13v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol>
-    <symbol id="icon-github" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.1-1-1.4-1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-4.9 0-1.1.4-2 1-2.6-.1-.3-.5-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .6 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.6 0 3.8-2.4 4.6-4.6 4.9.4.3.7 1 .7 2v3c0 .3.2.6.7.5A10 10 0 0 0 12 2Z" /></symbol>
-    <symbol id="icon-phone" viewBox="0 0 24 24"><path d="M6.5 3.5 9 6l-1.5 3c1 2.3 2.7 4 5 5l3-1.5 2.5 2.5c.6.6.6 1.6-.1 2.1l-1.4 1a2 2 0 0 1-1.9.3C9 16.7 6.3 14 4.6 8.9a2 2 0 0 1 .3-1.9l1-1.4c.5-.7 1.5-.7 2.1-.1Z" /></symbol>
-    <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21Z" /><circle cx="12" cy="10.5" r="2.2" /></symbol>
-    <symbol id="icon-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4.2" /><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none" /></symbol>
-    <symbol id="icon-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4" /><circle cx="12" cy="12" r="1.4" /><circle cx="19" cy="12" r="1.4" /></symbol>
-    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16" /></symbol>
-
-    <!-- Technical-skill brand icons — real brand colors baked in (not affected by .icon's currentColor). -->
-    <linearGradient id="canva-gradient" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#00C4CC" />
-      <stop offset="0.5" stop-color="#7D2AE8" />
-      <stop offset="1" stop-color="#FF6B6B" />
-    </linearGradient>
-    <symbol id="logo-msoffice" viewBox="0 0 24 24">
-      <rect x="2" y="2" width="9" height="9" rx="1.5" fill="#2B579A" />
-      <rect x="13" y="2" width="9" height="9" rx="1.5" fill="#21A366" />
-      <rect x="2" y="13" width="9" height="9" rx="1.5" fill="#D35230" />
-      <rect x="13" y="13" width="9" height="9" rx="1.5" fill="#0072C6" />
-    </symbol>
-    <symbol id="logo-sql" viewBox="0 0 24 24">
-      <ellipse cx="12" cy="6" rx="8" ry="3" fill="#336791" />
-      <path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6" fill="none" stroke="#336791" stroke-width="2" />
-      <path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" fill="none" stroke="#336791" stroke-width="2" />
-    </symbol>
-    <symbol id="logo-mysql" viewBox="0 0 24 24">
-      <ellipse cx="12" cy="6" rx="8" ry="3" fill="#00758F" />
-      <path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6" fill="none" stroke="#00758F" stroke-width="2" />
-      <path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" fill="none" stroke="#00758F" stroke-width="2" />
-      <path d="M9 16.2l2 2 4-5" fill="none" stroke="#E48E00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-    </symbol>
-    <symbol id="logo-data" viewBox="0 0 24 24">
-      <rect x="3" y="12" width="4" height="9" rx="1" fill="#1db954" />
-      <rect x="10" y="7" width="4" height="14" rx="1" fill="#1db954" />
-      <rect x="17" y="3" width="4" height="18" rx="1" fill="#1db954" />
-    </symbol>
-    <symbol id="logo-php" viewBox="0 0 24 24">
-      <ellipse cx="12" cy="12" rx="11" ry="7" fill="#777BB4" />
-      <text x="12" y="15" font-size="8" font-weight="700" font-family="Arial, sans-serif" fill="#ffffff" text-anchor="middle">php</text>
-    </symbol>
-    <symbol id="logo-laravel" viewBox="0 0 24 24">
-      <rect x="1" y="1" width="22" height="22" rx="5" fill="#FF2D20" />
-      <text x="12" y="17" font-size="13" font-weight="800" font-family="Georgia, 'Times New Roman', serif" fill="#ffffff" text-anchor="middle">L</text>
-    </symbol>
-    <symbol id="logo-html5" viewBox="0 0 24 24">
-      <path d="M3 2h18l-1.6 18L12 22 4.6 20 3 2Z" fill="#E34F26" />
-      <text x="12" y="16" font-size="9" font-weight="800" font-family="Arial, sans-serif" fill="#ffffff" text-anchor="middle">5</text>
-    </symbol>
-    <symbol id="logo-css3" viewBox="0 0 24 24">
-      <path d="M3 2h18l-1.6 18L12 22 4.6 20 3 2Z" fill="#1572B6" />
-      <text x="12" y="16" font-size="9" font-weight="800" font-family="Arial, sans-serif" fill="#ffffff" text-anchor="middle">3</text>
-    </symbol>
-    <symbol id="logo-js" viewBox="0 0 24 24">
-      <rect x="1" y="1" width="22" height="22" rx="4" fill="#F7DF1E" />
-      <text x="12" y="16.5" font-size="9" font-weight="800" font-family="Arial, sans-serif" fill="#000000" text-anchor="middle">JS</text>
-    </symbol>
-    <symbol id="logo-github" viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="11" fill="#181717" />
-      <path d="M12 5.5a6.5 6.5 0 0 0-2.05 12.67c.325.06.445-.14.445-.312v-1.09c-1.81.394-2.19-.871-2.19-.871-.297-.75-.725-.952-.725-.952-.59-.404.045-.396.045-.396.654.046 1 .673 1 .673.58.994 1.523.708 1.895.54.06-.42.227-.708.412-.871-1.445-.164-2.965-.723-2.965-3.216 0-.71.253-1.29.67-1.744-.068-.164-.29-.826.063-1.72 0 0 .547-.175 1.79.666a6.2 6.2 0 0 1 3.26 0c1.242-.84 1.788-.667 1.788-.667.354.895.132 1.557.065 1.72.417.455.67 1.034.67 1.745 0 2.5-1.523 3.05-2.973 3.21.234.202.442.6.442 1.212v1.797c0 .173.117.375.45.311A6.5 6.5 0 0 0 12 5.5Z" fill="#ffffff" />
-    </symbol>
-    <symbol id="logo-gitlab" viewBox="0 0 24 24">
-      <path d="M12 21 4.5 9.5 7 3l1.8 5.5h6.4L17 3l2.5 6.5L12 21Z" fill="#FC6D26" />
-      <path d="M12 21 8.8 8.5h6.4L12 21Z" fill="#E24329" />
-    </symbol>
-    <symbol id="logo-capcut" viewBox="0 0 24 24">
-      <rect x="1" y="1" width="22" height="22" rx="6" fill="#000000" />
-      <path d="M15.5 7.5a5.5 5.5 0 1 0 0 9" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" />
-      <circle cx="16.4" cy="7.2" r="1.6" fill="#00F0FF" />
-      <circle cx="16.4" cy="16.8" r="1.6" fill="#FF3B7F" />
-    </symbol>
-    <symbol id="logo-canva" viewBox="0 0 24 24">
-      <rect x="1" y="1" width="22" height="22" rx="6" fill="url(#canva-gradient)" />
-      <text x="12" y="16.5" font-size="12" font-weight="800" font-family="Arial, sans-serif" fill="#ffffff" text-anchor="middle">C</text>
-    </symbol>
-  </defs>
-</svg>
-
-<div class="app">
-
-  <!-- ============ SIDEBAR NAVIGATION ============ -->
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-brand">
-      <span class="brand-logo" aria-hidden="true"><img src="assets/img/profile-photo2.jpeg" alt=""></span>
-      <div class="brand-text">
-        <span class="brand-name">Mikal Raya</span>
-        <span class="brand-sub">Developer Portfolio</span>
-      </div>
+<!-- ============================ HUD ============================ -->
+<header class="hud" id="hud">
+  <div class="hud-row">
+    <a class="hud-logo" href="#start" aria-label="Kembali ke atas">
+      <span class="hud-title">MIKAL RAYA</span>
+      <span class="hud-sub">THE PORTFOLIO QUEST</span>
+    </a>
+    <div class="hud-lives" aria-hidden="true">
+      <span class="hearts"><i data-sprite="heart"></i><i data-sprite="heart"></i><i data-sprite="heart"></i></span>
+      <span class="lives"><img src="assets/img/profile-photo2.jpeg" alt="" onerror="this.remove()">x03</span>
     </div>
-
-    <nav class="sidebar-nav" aria-label="Section navigation">
-      <ul class="nav-list" id="navList">
-        <li class="nav-item"><a class="nav-link active" href="#home" data-section="home"><svg class="icon"><use href="#icon-home"/></svg><span>Home</span></a></li>
-        <li class="nav-item"><a class="nav-link" href="#about" data-section="about"><svg class="icon"><use href="#icon-user"/></svg><span>About</span></a></li>
-        <li class="nav-item"><a class="nav-link" href="#experience" data-section="experience"><svg class="icon"><use href="#icon-briefcase"/></svg><span>Experience</span></a></li>
-        <li class="nav-item"><a class="nav-link" href="#projects" data-section="projects"><svg class="icon"><use href="#icon-code"/></svg><span>Projects</span></a></li>
-        <li class="nav-item"><a class="nav-link" href="#skills" data-section="skills"><svg class="icon"><use href="#icon-zap"/></svg><span>Skills</span></a></li>
-        <li class="nav-item"><a class="nav-link" href="#education" data-section="education"><svg class="icon"><use href="#icon-cap"/></svg><span>Education</span></a></li>
-        <li class="nav-item"><a class="nav-link" href="#certifications" data-section="certifications"><svg class="icon"><use href="#icon-award"/></svg><span>Certifications</span></a></li>
-        <li class="nav-item"><a class="nav-link" href="#contact" data-section="contact"><svg class="icon"><use href="#icon-mail"/></svg><span>Contact</span></a></li>
-      </ul>
-    </nav>
-  </aside>
-
-  <div class="sidebar-scrim" id="sidebarScrim"></div>
-
-  <!-- ============ MAIN COLUMN ============ -->
-  <div class="main-wrap">
-
-    <!-- TOP BAR -->
-    <header class="topbar">
-      <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Open menu" aria-expanded="false">
-        <svg class="icon"><use href="#icon-menu"/></svg>
+    <div class="hud-box hud-score" aria-live="off">
+      <span class="hud-label">SCORE</span>
+      <span class="hud-value" id="score">000000</span>
+    </div>
+    <div class="hud-right">
+      <span class="hud-coins" aria-label="Koin terkumpul"><i data-sprite="coin"></i>x<span id="coins">0</span></span>
+      <button class="hud-box hud-level" id="mapBtn" type="button" aria-haspopup="dialog" aria-controls="mapDialog" aria-label="Buka peta level">
+        <span class="hud-label">LEVEL</span>
+        <span class="hud-value" id="levelLabel">1-1</span>
       </button>
-
-      <div class="topbar-history">
-        <button class="icon-btn" id="navBackBtn" aria-label="Previous section" title="Previous section"><svg class="icon"><use href="#icon-chevron-left"/></svg></button>
-        <button class="icon-btn" id="navFwdBtn" aria-label="Next section" title="Next section"><svg class="icon"><use href="#icon-chevron-right"/></svg></button>
-      </div>
-
-      <div class="searchbar" id="searchbar">
-        <svg class="icon"><use href="#icon-search"/></svg>
-        <input type="text" id="searchInput" placeholder="What do you want to explore?" aria-label="Search portfolio" autocomplete="off">
-        <button class="search-clear" id="searchClearBtn" aria-label="Clear search" hidden><svg class="icon"><use href="#icon-x"/></svg></button>
-      </div>
-
-      <div class="topbar-actions">
-        <button class="icon-btn" id="themeToggleBtn" aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode"><svg class="icon" id="themeToggleIcon"><use href="#icon-moon"/></svg></button>
-        <button class="icon-btn" id="shareBtn" aria-label="Share this portfolio" title="Share this portfolio"><svg class="icon"><use href="#icon-share"/></svg></button>
-        <button class="icon-btn" id="downloadCvBtn" aria-label="Download CV" title="Download CV"><svg class="icon"><use href="#icon-download"/></svg></button>
-      </div>
-    </header>
-
-    <!-- MAIN SCROLLABLE CONTENT -->
-    <main class="content" id="content">
-
-      <!-- toast used by search / share -->
-      <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-      <!-- shown when a search query matches nothing anywhere on the page -->
-      <p class="empty-state global-empty-state" id="globalEmptyState" hidden>No results found</p>
-
-      <!-- ===================== HOME / HERO ===================== -->
-      <section id="home" class="section hero-section" data-search-ignore>
-        <p class="eyebrow">Profile</p>
-        <h1 class="hero-title">Hi, I'm Mikal Raya</h1>
-
-        <div class="hero-body">
-          <div class="hero-photo">
-            <img src="assets/img/profile-photo2.jpeg" alt="Foto profil Mikal Raya Gumelar" onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback')">
-            <span class="fallback-mark" aria-hidden="true">MR</span>
-          </div>
-
-          <div class="hero-info">
-            <p class="hero-desc">Fresh Graduate D-3 Sistem Informasi Politeknik Negeri Subang dengan pengalaman magang sebagai Programmer dan keterlibatan dalam perancangan dan pengembangan sistem informasi berbasis web.</p>
-            <p class="hero-tags"><span>Full Stack Developer</span><span class="dot">•</span><span>Information Systems</span><span class="dot">•</span><span>Web Development</span></p>
-
-            <div class="hero-actions">
-              <button class="play-btn" id="heroPlayBtn" aria-label="Play music" aria-pressed="false" title="Play music">
-                <svg class="icon" id="heroPlayIcon"><use href="#icon-play"/></svg>
-              </button>
-              <a href="#contact" class="btn-outline" data-nav-link>Contact Me</a>
-              <a href="assets/dokumen/Curriculum%20Vitae-Mikal%20Raya%20Gumelar.pdf" class="btn-outline" download="Curriculum Vitae - Mikal Raya Gumelar.pdf">
-                <svg class="icon"><use href="#icon-download"/></svg>Download CV
-              </a>
-              <div class="popover-wrap">
-                <button class="icon-btn ghost" id="moreBtn" aria-label="More options" aria-haspopup="true" aria-expanded="false" title="More options">
-                  <svg class="icon"><use href="#icon-dots"/></svg>
-                </button>
-                <div class="popover" id="morePopover" role="menu" hidden>
-                  <button type="button" id="copyLinkBtn" role="menuitem">Copy profile link</button>
-                  <button type="button" id="printBtn" role="menuitem">Print portfolio</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================== ABOUT ===================== -->
-      <section id="about" class="section">
-        <h2 class="section-title">About Me</h2>
-        <div class="about-layout">
-          <div class="card about-card" data-search-text="about background journey profile sistem informasi programmer">
-            <h3 class="card-heading">Background &amp; Journey</h3>
-            <p>Fresh Graduate D-3 Sistem Informasi Politeknik Negeri Subang dengan pengalaman magang sebagai Programmer dan keterlibatan dalam perancangan dan pengembangan sistem informasi berbasis web. Selama perkuliahan, terlibat dalam proses analisis kebutuhan, perancangan, hingga pembuatan sistem. Memiliki pengalaman Praktik Kerja Lapangan sebagai bagian dari tim development dengan tugas melakukan <strong>maintenance dan pengembangan sistem</strong>, seperti menyesuaikan, menambahkan, maupun menghapus fitur serta menyesuaikan alur dan tampilan sistem berdasarkan kebutuhan pengguna. Terbiasa melakukan pengujian dan memastikan perubahan sistem berjalan sesuai kebutuhan. Memiliki kemampuan analitis, teliti, serta pemahaman dalam pengembangan web, SQL, dan pengelolaan data.</p>
-          </div>
-
-          <article class="project-card about-photo-card" data-search-text="mikal raya gumelar politeknik negeri subang cumlaude wisuda">
-            <div class="project-image">
-              <img src="assets/img/profile-photo2.jpeg" alt="Foto Mikal Raya Gumelar saat wisuda Politeknik Negeri Subang" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback')">
-              <span class="fallback-mark" aria-hidden="true">MR</span>
-            </div>
-            <h3 class="project-title">Mikal Raya Gumelar</h3>
-            <p class="project-sub">D3 Sistem Informasi &middot; Cumlaude 2026</p>
-          </article>
-        </div>
-      </section>
-
-      <!-- ===================== EXPERIENCE ===================== -->
-      <section id="experience" class="section">
-        <h2 class="section-title">Experience</h2>
-
-        <article class="card experience-card featured" data-search-text="full stack developer intern pt teknologi mudah terhubung php laravel mysql javascript maintenance testing">
-          <div class="experience-head">
-            <div>
-              <h3 class="card-heading">Full Stack Developer Intern</h3>
-              <p class="experience-org">PT Teknologi Mudah Terhubung <span class="dot">•</span> 2025 – 2026</p>
-            </div>
-          </div>
-          <p>Berperan sebagai Full Stack Developer dalam melakukan maintenance dan pengembangan sistem sesuai dengan kebutuhan pengguna. Bertanggung jawab melakukan penyesuaian pada sisi frontend dan backend, termasuk menambahkan, mengubah, maupun menghapus fitur serta menyesuaikan alur sistem berdasarkan permintaan user untuk meningkatkan kemudahan dan efektivitas penggunaan sistem. Selain itu, melakukan pengecekan dan pengujian setiap perubahan untuk memastikan hasil maintenance sesuai dengan kebutuhan user serta tidak memengaruhi fungsi sistem lainnya.</p>
-          <ul class="tag-list">
-            <li>Full Stack Development</li><li>Frontend</li><li>Backend</li><li>PHP</li><li>Laravel</li><li>MySQL</li><li>JavaScript</li><li>Maintenance</li><li>Testing</li>
-          </ul>
-        </article>
-
-         <article class="card experience-card featured" data-search-text="full stack developer intern pt teknologi mudah terhubung php laravel mysql javascript maintenance testing">
-          <div class="experience-head">
-            <div>
-              <h3 class="card-heading">Project External</h3>
-              <p class="experience-org">PT Indobuzz <span class="dot">•</span>2025</p>
-            </div>
-          </div>
-          <p>Berperan sebagai UI/UX Designer, Frontend Developer, dan Quality Assurance (QA) dalam pengembangan aplikasi 
-Jastru.ID bersama PT Indobuzz. Bertanggung jawab dalam merancang antarmuka dan pengalaman pengguna, 
-mengimplementasikan desain ke dalam frontend, serta melakukan pengujian fitur untuk memastikan sistem berjalan 
-sesuai dengan kebutuhan dan rancangan yang telah ditentukan. Pengalaman ini mengembangkan kemampuan 
-dalam UI/UX design, frontend development, functional testing, problem solving, dan quality assurance. </p>
-          <ul class="tag-list">
-            <li>Desain UI/UX</li><li>Frontend</li><li>QA</li>
-          </ul>
-        </article>
-
-        <h3 class="subsection-title">Other Experience</h3>
-        <div class="experience-list" id="experienceList">
-          <!-- expandable experience cards injected identically in markup below; JS toggles .expanded -->
-          <article class="card exp-item" data-search-text="staff biro himatikom social media content documentation">
-            <button class="exp-toggle" aria-expanded="false">
-              <span>
-                <strong>Staff BIRO</strong>
-                <em>Himpunan Mahasiswa Teknologi Informasi dan Komputer • 2024 – 2025</em>
-              </span>
-              <svg class="icon chevron"><use href="#icon-chevron-down"/></svg>
-            </button>
-            <div class="exp-panel">
-              <p>Bertanggung bertanggung jawab dalam mengelola media sosial himpunan, membuat dan menyusun konten untuk 
-kebutuhan publikasi, serta melakukan dokumentasi berbagai kegiatan himpunan. Pengalaman ini mengembangkan 
-kemampuan dalam pengelolaan media sosial, pembuatan konten, dokumentasi, kreativitas, komunikasi, dan kerja 
-sama tim. </p>
-              <ul class="tag-list"><li>Social Media Management</li><li>Content Creation</li><li>Event Documentation</li><li>Publication</li><li>Teamwork</li></ul>
-            </div>
-          </article>
-
-          <article class="card exp-item" data-search-text="ketua divisi desain digital festival poster banner id card">
-            <button class="exp-toggle" aria-expanded="false">
-              <span>
-                <strong>Ketua Divisi Desain</strong>
-                <em>Digital Festival • 2024</em>
-              </span>
-              <svg class="icon chevron"><use href="#icon-chevron-down"/></svg>
-            </button>
-            <div class="exp-panel">
-              <p>Bertanggung bertanggung jawab dalam merancang konsep visual acara sesuai dengan tema yang ditentukan. 
-Mengatur timeline publikasi, merancang poster promosi, serta menyiapkan berbagai kebutuhan visual dan desain 
-acara seperti banner, ID card, cover proposal, dan dekorasi lokasi. Pengalaman ini mengembangkan kemampuan 
-dalam kepemimpinan, desain grafis, perencanaan, koordinasi tim, kreativitas, dan manajemen waktu. jawab dalam 
-merancang konsep visual acara sesuai dengan tema yang ditentukan. Mengatur timeline publikasi, merancang poster 
-promosi, serta menyiapkan berbagai kebutuhan visual dan desain acara seperti banner, ID card, cover proposal, dan 
-dekorasi lokasi. Pengalaman ini mengembangkan kemampuan dalam kepemimpinan, desain grafis, perencanaan, 
-koordinasi tim, kreativitas, dan manajemen waktu. </p>
-              <ul class="tag-list"><li>Visual Concept</li><li>Poster Design</li><li>Banner Design</li><li>ID Card Design</li><li>Publication Timeline</li><li>Team Coordination</li></ul>
-            </div>
-          </article>
-
-          <article class="card exp-item" data-search-text="mabim himatikom polsub video footage teaser editing publikasi">
-            <button class="exp-toggle" aria-expanded="false">
-              <span>
-                <strong>Anggota Divisi Publikasi, Desain &amp; Dokumentasi</strong>
-                <em>MABIM HIMATIKOM POLSUB • 2023 – 2024</em>
-              </span>
-              <svg class="icon chevron"><use href="#icon-chevron-down"/></svg>
-            </button>
-            <div class="exp-panel">
-              <p>Bertanggung jawab dalam pengambilan footage before-after movie, pembuatan teaser MABIM, proses penyuntingan video, serta kebutuhan desain publikasi acara.</p>
-              <ul class="tag-list"><li>Video Footage</li><li>Teaser Production</li><li>Video Editing</li><li>Publication Design</li><li>Event Documentation</li></ul>
-            </div>
-          </article>
-
-          <article class="card exp-item" data-search-text="ketua divisi penanggung jawab lomba jtik cup peraturan teknis">
-            <button class="exp-toggle" aria-expanded="false">
-              <span>
-                <strong>Ketua Divisi Penanggung Jawab Lomba</strong>
-                <em>JTIK-CUP • 2023</em>
-              </span>
-              <svg class="icon chevron"><use href="#icon-chevron-down"/></svg>
-            </button>
-            <div class="exp-panel">
-              <p>Bertanggung jawab dalam pengambilan footage before-after movie, pembuatan teaser MABIM, serta proses 
-penyuntingan video. Selain itu, turut membuat berbagai kebutuhan desain publikasi untuk mendukung pelaksanaan 
-dan dokumentasi kegiatan. Pengalaman ini mengembangkan kemampuan videografi, video editing, desain grafis, 
-kreativitas, kerja sama tim, dan manajemen waktu. </p>
-              <ul class="tag-list"><li>Competition Rules</li><li>Technical Guidelines</li><li>Event Coordination</li><li>Administration</li><li>Problem Solving</li></ul>
-            </div>
-          </article>
-
-          <article class="card exp-item" data-search-text="freelance photographer videographer photography video editing">
-            <button class="exp-toggle" aria-expanded="false">
-              <span>
-                <strong>Freelance Photographer &amp; Videographer</strong>
-                <em>2021 – 2024</em>
-              </span>
-              <svg class="icon chevron"><use href="#icon-chevron-down"/></svg>
-            </button>
-            <div class="exp-panel">
-              <p>Berpengalaman sebagai freelance fotografer dan videografer dengan menangani berbagai kebutuhan dokumentasi 
-dan produksi konten visual. Bertanggung jawab dalam proses pengambilan foto dan video, penyesuaian konsep 
-sesuai kebutuhan klien, hingga proses penyuntingan hasil dokumentasi. Pengalaman ini mengembangkan 
-kemampuan kreativitas, komunikasi dengan klien, manajemen waktu, ketelitian, serta kemampuan menghasilkan 
-konten visual yang sesuai dengan kebutuhan. </p>
-              <ul class="tag-list"><li>Photography</li><li>Videography</li><li>Video Editing</li><li>Client Communication</li><li>Visual Content Production</li></ul>
-            </div>
-          </article>
-
-          <article class="card exp-item" data-search-text="bendahara mpk sma negeri 3 subang keuangan">
-            <button class="exp-toggle" aria-expanded="false">
-              <span>
-                <strong>Bendahara MPK</strong>
-                <em>SMA Negeri 3 Subang • 2022 – 2023</em>
-              </span>
-              <svg class="icon chevron"><use href="#icon-chevron-down"/></svg>
-            </button>
-            <div class="exp-panel">
-              <p>Menjabat sebagai Bendahara MPK SMA Negeri 3 Subang dengan tanggung jawab mengelola dan mencatat keuangan 
-organisasi, menyusun laporan keuangan, serta mengatur pemasukan dan pengeluaran untuk mendukung berbagai 
-kegiatan organisasi. Pengalaman ini mengasah keterampilan dalam pengelolaan keuangan, ketelitian, tanggung 
-jawab, administrasi, dan koordinasi dalam organisasi. </p>
-              <ul class="tag-list"><li>Financial Management</li><li>Financial Recording</li><li>Financial Reports</li><li>Organization Administration</li></ul>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- ===================== PROJECTS ===================== -->
-      <section id="projects" class="section">
-        <h2 class="section-title">Projects</h2>
-
-        <!-- <div class="filter-bar" id="filterBar" role="tablist" aria-label="Filter projects by category">
-          <button class="filter-chip active" data-filter="all" role="tab" aria-selected="true">All</button>
-          <button class="filter-chip" data-filter="web-development" role="tab" aria-selected="false">Web Development</button>
-          <button class="filter-chip" data-filter="ui-ux" role="tab" aria-selected="false">UI/UX</button>
-          <button class="filter-chip" data-filter="full-stack" role="tab" aria-selected="false">Full Stack</button>
-          <button class="filter-chip" data-filter="creative" role="tab" aria-selected="false">Creative</button>
-        </div> -->
-
-        <div class="project-grid" id="projectGrid">
-
-          <article class="project-card" tabindex="0" role="button"
-            data-categories="ui-ux web-development"
-            data-search-text="jastru id indobuzz ui ux design frontend developer quality assurance testing"
-            data-project="jastru">
-            <div class="project-image">
-              <img src="assets/projects/jastru.png" alt="Tampilan project Jastru.ID" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback')">
-              <span class="fallback-mark" aria-hidden="true">JD</span>
-              <button class="project-play" aria-label="View Jastru.ID details"><svg class="icon"><use href="#icon-play"/></svg></button>
-            </div>
-            <h3 class="project-title">Jastru.ID</h3>
-            <p class="project-sub">PT Indobuzz • 2025</p>
-          </article>
-
-          <article class="project-card" tabindex="0" role="button"
-            data-categories="web-development full-stack"
-            data-search-text="bengkel one workshop information system php laravel mysql maintenance"
-            data-project="bengkel-one">
-            <div class="project-image">
-              <img src="assets/projects/bengkel.one.png" alt="Tampilan project Bengkel.One" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback')">
-              <span class="fallback-mark" aria-hidden="true">BO</span>
-              <button class="project-play" aria-label="View Bengkel.One details"><svg class="icon"><use href="#icon-play"/></svg></button>
-            </div>
-            <h3 class="project-title">Bengkel.One</h3>
-            <p class="project-sub">PT Teknologi Mudah Terhubung</p>
-          </article>
-
-          <!-- <article class="project-card" tabindex="0" role="button"
-            data-categories="creative"
-            data-search-text="freelance photography videography visual content creative"
-            data-project="creative-works">
-            <div class="project-image">
-              <img src="assets/projects/creative-works.jpg" alt="Dokumentasi hasil fotografi dan videografi" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback')">
-              <span class="fallback-mark" aria-hidden="true">CW</span>
-              <button class="project-play" aria-label="View Creative Works details"><svg class="icon"><use href="#icon-play"/></svg></button>
-            </div>
-            <h3 class="project-title">Creative Works</h3>
-            <p class="project-sub">Freelance Photography &amp; Videography • 2021 – 2024</p>
-          </article> -->
-
-          <article class="project-card" tabindex="0" role="button"
-            data-categories="web-development"
-            data-search-text="infaq niaga frontend developer tampilan sistem ui"
-            data-project="infaq">
-            <div class="project-image">
-              <img src="assets/projects/infaq.png" alt="Tampilan project Infaq Niaga" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback')">
-              <span class="fallback-mark" aria-hidden="true">IN</span>
-              <button class="project-play" aria-label="View Infaq Niaga details"><svg class="icon"><use href="#icon-play"/></svg></button>
-            </div>
-            <h3 class="project-title">Infaq Niaga</h3>
-            <p class="project-sub">PT Teknologi Mudah Terhubung</p>
-          </article>
-
-          <article class="project-card" tabindex="0" role="button"
-            data-categories="web-development full-stack"
-            data-search-text="kas bengkel full stack developer frontend backend database"
-            data-project="kas-bb">
-            <div class="project-image">
-              <img src="assets/projects/kas bb.png" alt="Tampilan project Kas Bengkel" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback')">
-              <span class="fallback-mark" aria-hidden="true">KB</span>
-              <button class="project-play" aria-label="View Kas Bengkel details"><svg class="icon"><use href="#icon-play"/></svg></button>
-            </div>
-            <h3 class="project-title">Kas Bengkel</h3>
-            <p class="project-sub">PT Teknologi Mudah Terhubung</p>
-          </article>
-
-          <article class="project-card" tabindex="0" role="button"
-            data-categories="web-development full-stack"
-            data-search-text="phri subang full stack developer frontend backend database"
-            data-project="phri">
-            <div class="project-image">
-              <img src="assets/projects/phri.png" alt="Tampilan project PHRI Subang" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback')">
-              <span class="fallback-mark" aria-hidden="true">PS</span>
-              <button class="project-play" aria-label="View PHRI Subang details"><svg class="icon"><use href="#icon-play"/></svg></button>
-            </div>
-            <h3 class="project-title">PHRI Subang</h3>
-            <p class="project-sub">PT Teknologi Mudah Terhubung</p>
-          </article>
-
-          <article class="project-card" tabindex="0" role="button"
-            data-categories="web-development full-stack"
-            data-search-text="khimiya personal project produk keuangan warung"
-            data-project="khimiya">
-            <div class="project-image">
-              <img src="assets/projects/khimiya.png" alt="Tampilan project Khimiya" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback')">
-              <span class="fallback-mark" aria-hidden="true">KH</span>
-              <button class="project-play" aria-label="View Khimiya details"><svg class="icon"><use href="#icon-play"/></svg></button>
-            </div>
-            <h3 class="project-title">Khimiya</h3>
-            <p class="project-sub">Personal Project</p>
-          </article>
-
-          
-
-        </div>
-        <p class="empty-state" id="projectEmptyState" hidden>No results found</p>
-      </section>
-
-      <!-- ===================== SKILLS ===================== -->
-      <section id="skills" class="section">
-        <h2 class="section-title">Skills</h2>
-
-        <div class="skills-group" data-search-text="microsoft office sql mysql pengolahan data php laravel html css javascript github gitlab capcut canva">
-          <h3 class="card-heading">Technical Skills</h3>
-          <ul class="tech-grid">
-            <li class="tech-item"><svg class="tech-icon"><use href="#logo-msoffice"/></svg><span>Microsoft Office</span></li>
-            <li class="tech-item"><svg class="tech-icon"><use href="#logo-sql"/></svg><span>SQL</span></li>
-            <li class="tech-item"><svg class="tech-icon"><use href="#logo-mysql"/></svg><span>MySQL</span></li>
-            <li class="tech-item"><svg class="tech-icon"><use href="#logo-data"/></svg><span>Pengolahan Data</span></li>
-            <li class="tech-item"><svg class="tech-icon"><use href="#logo-php"/></svg><span>PHP</span></li>
-            <li class="tech-item"><svg class="tech-icon"><use href="#logo-laravel"/></svg><span>Laravel</span></li>
-            <li class="tech-item"><svg class="tech-icon"><use href="#logo-html5"/></svg><span>HTML</span></li>
-            <li class="tech-item"><svg class="tech-icon"><use href="#logo-css3"/></svg><span>CSS</span></li>
-            <li class="tech-item"><svg class="tech-icon"><use href="#logo-js"/></svg><span>JavaScript</span></li>
-            <li class="tech-item"><svg class="tech-icon"><use href="#logo-github"/></svg><span>GitHub</span></li>
-            <li class="tech-item"><svg class="tech-icon"><use href="#logo-gitlab"/></svg><span>GitLab</span></li>
-            <li class="tech-item"><svg class="tech-icon"><use href="#logo-capcut"/></svg><span>CapCut</span></li>
-            <li class="tech-item"><svg class="tech-icon"><use href="#logo-canva"/></svg><span>Canva</span></li>
-          </ul>
-        </div>
-
-        <div class="skills-group" data-search-text="flowchart uml business process mapping problem solving analysis">
-          <h3 class="card-heading">Analysis &amp; System</h3>
-          <ul class="tag-list skill-tags">
-            <li>Flowchart</li><li>UML</li><li>Business Process Mapping</li><li>Problem Solving</li>
-          </ul>
-        </div>
-
-        <div class="skills-group" data-search-text="problem solving teamwork communication time management bahasa inggris soft skills">
-          <h3 class="card-heading">Soft Skills</h3>
-          <ul class="tag-list skill-tags">
-            <li>Problem Solving</li><li>Teamwork</li><li>Communication</li><li>Time Management</li><li>Bahasa Inggris (pasif)</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- ===================== EDUCATION ===================== -->
-      <section id="education" class="section">
-        <h2 class="section-title">Education</h2>
-
-        <div class="card education-card" data-search-text="politeknik negeri subang d3 sistem informasi ipk">
-          <div class="education-head">
-            <h3 class="card-heading">D3 Sistem Informasi</h3>
-            <span class="education-gpa">IPK 3.78 / 4.00</span>
-          </div>
-          <p class="experience-org">Politeknik Negeri Subang <span class="dot">•</span> 2023 – 2026</p>
-        </div>
-
-        <div class="card education-card" data-search-text="sman 3 subang ips ilmu pengetahuan sosial">
-          <div class="education-head">
-            <h3 class="card-heading">Ilmu Pengetahuan Sosial (IPS)</h3>
-          </div>
-          <p class="experience-org">SMA Negeri 3 Subang <span class="dot">•</span> 2019 – 2023</p>
-        </div>
-      </section>
-
-      <!-- ===================== CERTIFICATIONS ===================== -->
-      <section id="certifications" class="section">
-        <h2 class="section-title">Certifications</h2>
-        <div class="cert-grid">
-          <article class="card cert-card" tabindex="0" role="button" data-cert="mos-excel" data-search-text="microsoft office specialist mos excel certification">
-            <div class="cert-image">
-              <img src="assets/img/excel.jpeg" alt="Sertifikat Microsoft Office Specialist Excel" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback')">
-              <span class="fallback-mark" aria-hidden="true"><svg class="icon"><use href="#icon-award"/></svg></span>
-            </div>
-            <h3 class="card-heading">Microsoft Office Specialist (MOS) Excel</h3>
-            <p class="experience-org">2023</p>
-          </article>
-
-          <article class="card cert-card" tabindex="0" role="button" data-cert="data-analyst" data-search-text="associate data analyst certification">
-            <div class="cert-image">
-              <img src="assets/img/data-analyst.jpg" alt="Sertifikat Associate Data Analyst" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback')">
-              <span class="fallback-mark" aria-hidden="true"><svg class="icon"><use href="#icon-award"/></svg></span>
-            </div>
-            <h3 class="card-heading">Associate Data Analyst Certification</h3>
-            <p class="experience-org">2026</p>
-          </article>
-
-          <article class="card cert-card" tabindex="0" role="button" data-cert="toeic" data-search-text="toeic test of english for international communication">
-            <div class="cert-image">
-              <img src="assets/img/toeic.png" alt="Sertifikat TOEIC" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback')">
-              <span class="fallback-mark" aria-hidden="true"><svg class="icon"><use href="#icon-award"/></svg></span>
-            </div>
-            <h3 class="card-heading">Test of English for International Communication (TOEIC)</h3>
-            <p class="experience-org">2026</p>
-          </article>
-        </div>
-      </section>
-
-      <!-- ===================== CONTACT ===================== -->
-      <section id="contact" class="section">
-        <h2 class="section-title">Contact</h2>
-        <div class="contact-grid" data-search-text="whatsapp instagram email location subang jawa barat contact">
-          <a class="card contact-card" href="https://wa.me/6289512413003" target="_blank" rel="noopener noreferrer">
-            <svg class="icon"><use href="#icon-phone"/></svg>
-            <div><span class="contact-label">WhatsApp</span><span class="contact-value">+62 895-1241-3003</span></div>
-          </a>
-          <a class="card contact-card" href="https://www.instagram.com/mikalraya?igsi=MWRjb2sxMzg1bGNmOA==" target="_blank" rel="noopener noreferrer">
-            <svg class="icon"><use href="#icon-instagram"/></svg>
-            <div><span class="contact-label">Instagram</span><span class="contact-value">@mikalraya</span></div>
-          </a>
-          <a class="card contact-card" href="mailto:mikalraya02@gmail.com">
-            <svg class="icon"><use href="#icon-mail"/></svg>
-            <div><span class="contact-label">Email</span><span class="contact-value">mikalraya02<wbr>@gmail.com</span></div>
-          </a>
-          <div class="card contact-card no-link">
-            <svg class="icon"><use href="#icon-pin"/></svg>
-            <div><span class="contact-label">Location</span><span class="contact-value">Subang, Jawa Barat, Indonesia</span></div>
-          </div>
-        </div>
-
-        <!-- "Send a Message" card — commented out for now, kept here in case it's wanted back later.
-        <div class="card contact-message-card" data-search-text="send message kirim pesan whatsapp email">
-          <h3 class="card-heading">Send a Message</h3>
-          <p class="contact-message-hint">Tulis pesan singkat, lalu kirim langsung lewat WhatsApp. Kalau WhatsApp tidak bisa dibuka, kirim lewat email saja — gratis, tanpa server atau API.</p>
-
-          <label class="field-label" for="contactName">Name (optional)</label>
-          <input type="text" id="contactName" placeholder="Nama kamu" autocomplete="name">
-
-          <label class="field-label" for="contactMessage">Message</label>
-          <textarea id="contactMessage" rows="4" placeholder="Tulis pesan kamu di sini..."></textarea>
-
-          <div class="contact-message-actions">
-            <button type="button" class="btn-outline btn-whatsapp" id="sendWhatsappBtn">
-              <svg class="icon"><use href="#icon-phone"/></svg>Send via WhatsApp
-            </button>
-            <button type="button" class="btn-outline" id="sendEmailBtn">
-              <svg class="icon"><use href="#icon-mail"/></svg>Send via Email
-            </button>
-          </div>
-        </div>
-        -->
-      </section>
-
-      <footer class="site-footer">
-        <ul class="footer-contact-list">
-          <li><a href="https://wa.me/6289512413003" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#icon-phone"/></svg><span>+62 895-1241-3003</span></a></li>
-          <li><a href="https://www.instagram.com/mikalraya?igsi=MWRjb2sxMzg1bGNmOA==" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#icon-instagram"/></svg><span>@mikalraya</span></a></li>
-          <li><a href="mailto:mikalraya02@gmail.com"><svg class="icon"><use href="#icon-mail"/></svg><span>mikalraya02<wbr>@gmail.com</span></a></li>
-          <li class="footer-static"><svg class="icon"><use href="#icon-pin"/></svg><span>Subang, Jawa Barat, Indonesia</span></li>
-        </ul>
-      </footer>
-    </main>
+    </div>
   </div>
+  <div class="progress" id="progress">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <i class="progress-star" id="progressStar" data-sprite="star"></i>
+    <i class="progress-flag" aria-hidden="true"></i>
+  </div>
+</header>
+
+<!-- ============================ TOWER ============================ -->
+<main class="tower" id="tower">
+  <div class="ladder" id="ladder" aria-hidden="true"><div class="ladder-hatch"></div></div>
+
+  <!-- ===== 1-1 START ===== -->
+  <section class="floor floor--start" id="start" data-theme="living" data-place="LANTAI 1 · RUANG UTAMA" data-level="1-1" data-name="START" data-bubble="Halo! Scroll ke bawah, aku turun tangga ⬇" aria-labelledby="start-title">
+    <div class="room">
+      <div class="ceiling" aria-hidden="true"><span class="pendant"></span><span class="pendant pendant--2"></span></div>
+      <div class="level-sign"><span>LANTAI 1 · RUANG UTAMA</span></div>
+      <div class="window window--day" aria-hidden="true"><span class="cloud c1"></span><span class="cloud c2"></span><span class="tree"></span><span class="curtain"></span><span class="curtain curtain--r"></span></div>
+      <div class="wallframes" aria-hidden="true"><span></span><span></span></div>
+      <div class="clock" aria-hidden="true"></div>
+      <div class="sofa" aria-hidden="true"><span class="sofa-pillow"></span><span class="sofa-pillow sofa-pillow--2"></span></div>
+      <div class="floorlamp" aria-hidden="true"></div>
+      <div class="rug" aria-hidden="true"></div>
+      <div class="floor-decor" aria-hidden="true">
+        <i data-sprite="vase" class="d-vase"></i>
+        <i data-sprite="tv" class="d-tv"></i>
+        <i data-sprite="cat" class="d-cat"></i>
+        <i data-sprite="plant" class="d-plant"></i>
+        <i data-sprite="guitar" class="d-guitar"></i>
+        <i data-sprite="shoes" class="d-shoes"></i>
+      </div>
+
+      <div class="floor-content start-grid">
+        <div class="start-copy">
+          <p class="kicker"><span class="blink">▶</span> PLAYER 1 · READY</p>
+          <h1 class="mega" id="start-title"><span>MIKAL RAYA</span><span>GUMELAR</span></h1>
+          <p class="role">Full Stack Developer</p>
+          <div class="speech speech--inline">
+            <p>Hi, I'm Mikal Raya! Fresh Graduate D-3 Sistem Informasi Politeknik Negeri Subang dengan pengalaman magang sebagai Programmer.</p>
+          </div>
+          <ul class="tags">
+            <li>Full Stack Developer</li><li>Information Systems</li><li>Web Development</li>
+          </ul>
+          <div class="btn-row">
+            <a class="pbtn pbtn--gold" href="#about">▶ PRESS START</a>
+            <a class="pbtn" href="assets/dokumen/Curriculum%20Vitae-Mikal%20Raya%20Gumelar.pdf" download="Curriculum Vitae - Mikal Raya Gumelar.pdf">⬇ CV</a>
+            <a class="pbtn" href="#contact">✉ KONTAK</a>
+          </div>
+        </div>
+        <figure class="mirror">
+          <div class="mirror-frame">
+            <img src="assets/img/profile-photo2.jpeg" alt="Foto Mikal Raya Gumelar" onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback')">
+            <span class="fallback">MR</span>
+          </div>
+          <figcaption class="chalk">
+            <span>NOT A COPY.</span>
+            <span>AN <b>ORIGINAL.</b></span>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="scroll-hint" aria-hidden="true">SCROLL ⬇ UNTUK TURUN TANGGA</p>
+      <button class="coin" type="button" style="--x:58%;--y:30px" aria-label="Ambil koin"><i data-sprite="coin"></i></button>
+    </div>
+    <div class="slab"></div>
+  </section>
+
+  <!-- ===== 1-2 PROFILE ===== -->
+  <section class="floor" id="about" data-theme="study" data-place="B1 · RUANG KERJA" data-level="1-2" data-name="PROFILE" data-bubble="Ini profilku. Cek quest-nya!" aria-labelledby="about-title">
+    <div class="room">
+      <div class="ceiling" aria-hidden="true"><span class="bulb"></span><span class="bulb bulb--2"></span><span class="bulb bulb--3"></span></div>
+      <div class="level-sign"><span>B1 · RUANG KERJA</span></div>
+      <div class="bookshelf" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="floor-decor">
+        <i data-sprite="desk" class="d-desk" aria-hidden="true"></i>
+        <i data-sprite="chair" class="d-chair" aria-hidden="true"></i>
+        <button class="boombox" id="boombox" type="button" aria-pressed="false" aria-label="Putar musik">
+          <i data-sprite="boombox"></i><span class="boombox-note" aria-hidden="true">♪</span>
+        </button>
+        <i data-sprite="globe" class="d-globe" aria-hidden="true"></i>
+        <i data-sprite="books" class="d-books" aria-hidden="true"></i>
+        <i data-sprite="plant" class="d-plant" aria-hidden="true"></i>
+      </div>
+
+      <div class="floor-content">
+        <h2 class="room-title" id="about-title"><span class="room-kicker">PROFILE</span>Tentang Saya</h2>
+        <div class="cols cols--about">
+          <div class="panel quest-panel">
+            <p class="panel-label">TUJUAN:</p>
+            <ul class="checklist">
+              <li><span>Lulus D3 Sistem Informasi — Cumlaude 2026</span><i class="check on" aria-label="selesai"></i></li>
+              <li><span>Magang sebagai Full Stack Developer</span><i class="check on" aria-label="selesai"></i></li>
+              <li><span>Bangun sistem informasi berbasis web</span><i class="check on" aria-label="selesai"></i></li>
+            </ul>
+          </div>
+          <dl class="panel stats">
+            <div><dt>STATUS</dt><dd><span class="dot dot--green"></span>Available for work</dd></div>
+            <div><dt>LOKASI</dt><dd>Subang, Jawa Barat, Indonesia</dd></div>
+            <div><dt>EDUKASI</dt><dd>D3 Sistem Informasi · Cumlaude 2026</dd></div>
+          </dl>
+        </div>
+        <div class="textbox">
+          <p class="textbox-name">MIKAL</p>
+          <p>Fresh Graduate D-3 Sistem Informasi Politeknik Negeri Subang dengan pengalaman magang sebagai Programmer dan keterlibatan dalam perancangan dan pengembangan sistem informasi berbasis web. Selama perkuliahan, terlibat dalam proses analisis kebutuhan, perancangan, hingga pembuatan sistem. Memiliki pengalaman Praktik Kerja Lapangan sebagai bagian dari tim development dengan tugas melakukan <strong>maintenance dan pengembangan sistem</strong>, seperti menyesuaikan, menambahkan, maupun menghapus fitur serta menyesuaikan alur dan tampilan sistem berdasarkan kebutuhan pengguna. Terbiasa melakukan pengujian dan memastikan perubahan sistem berjalan sesuai kebutuhan. Memiliki kemampuan analitis, teliti, serta pemahaman dalam pengembangan web, SQL, dan pengelolaan data.</p>
+          <span class="textbox-next" aria-hidden="true">▼</span>
+        </div>
+      </div>
+      <button class="coin" type="button" style="--x:60%;--y:26px" aria-label="Ambil koin"><i data-sprite="coin"></i></button>
+    </div>
+    <div class="slab"></div>
+  </section>
+
+  <!-- ===== 2-1 QUEST LOG (Experience) ===== -->
+  <section class="floor" id="experience" data-theme="archive" data-place="B2 · RUANG ARSIP" data-level="2-1" data-name="QUEST LOG" data-bubble="Quest yang sudah kuselesaikan!" aria-labelledby="experience-title">
+    <div class="room">
+      <div class="ceiling" aria-hidden="true"><span class="pipe"></span><span class="pipe pipe--2"></span></div>
+      <div class="level-sign"><span>B2 · RUANG ARSIP</span></div>
+      <div class="cabinet" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="poster" aria-hidden="true"><span>HIRE</span><span>ME</span><i data-sprite="star"></i></div>
+
+      <div class="floor-content">
+        <h2 class="room-title" id="experience-title"><span class="room-kicker">QUEST LOG</span>Pengalaman</h2>
+
+        <p class="section-label">★ MAIN QUEST</p>
+        <div class="quest-list">
+          <article class="panel quest">
+            <header class="quest-head">
+              <span class="badge">2025 – 2026</span>
+              <span class="quest-state">COMPLETE ✔</span>
+            </header>
+            <h3>Full Stack Developer Intern</h3>
+            <p class="quest-org">PT Teknologi Mudah Terhubung</p>
+            <p>Berperan sebagai Full Stack Developer dalam melakukan maintenance dan pengembangan sistem sesuai dengan kebutuhan pengguna. Bertanggung jawab melakukan penyesuaian pada sisi frontend dan backend, termasuk menambahkan, mengubah, maupun menghapus fitur serta menyesuaikan alur sistem berdasarkan permintaan user untuk meningkatkan kemudahan dan efektivitas penggunaan sistem. Selain itu, melakukan pengecekan dan pengujian setiap perubahan untuk memastikan hasil maintenance sesuai dengan kebutuhan user serta tidak memengaruhi fungsi sistem lainnya.</p>
+            <ul class="tags tags--sm"><li>Full Stack Development</li><li>Frontend</li><li>Backend</li><li>PHP</li><li>Laravel</li><li>MySQL</li><li>JavaScript</li><li>Maintenance</li><li>Testing</li></ul>
+          </article>
+          <article class="panel quest">
+            <header class="quest-head">
+              <span class="badge">2025</span>
+              <span class="quest-state">COMPLETE ✔</span>
+            </header>
+            <h3>Project External</h3>
+            <p class="quest-org">PT Indobuzz</p>
+            <p>Berperan sebagai UI/UX Designer, Frontend Developer, dan Quality Assurance (QA) dalam pengembangan aplikasi Jastru.ID bersama PT Indobuzz. Bertanggung jawab dalam merancang antarmuka dan pengalaman pengguna, mengimplementasikan desain ke dalam frontend, serta melakukan pengujian fitur untuk memastikan sistem berjalan sesuai dengan kebutuhan dan rancangan yang telah ditentukan. Pengalaman ini mengembangkan kemampuan dalam UI/UX design, frontend development, functional testing, problem solving, dan quality assurance.</p>
+            <ul class="tags tags--sm"><li>Desain UI/UX</li><li>Frontend</li><li>QA</li></ul>
+          </article>
+        </div>
+
+        <p class="section-label">◆ SIDE QUEST</p>
+        <div class="side-quests">
+          <details class="panel side">
+            <summary><span class="badge">2024 – 2025</span><span class="side-title">Staff BIRO Himpunan Mahasiswa Teknologi Informasi dan Komputer</span></summary>
+            <p>Bertanggung jawab dalam mengelola media sosial himpunan, membuat dan menyusun konten untuk kebutuhan publikasi, serta melakukan dokumentasi berbagai kegiatan himpunan. Pengalaman ini mengembangkan kemampuan dalam pengelolaan media sosial, pembuatan konten, dokumentasi, kreativitas, komunikasi, dan kerja sama tim.</p>
+            <ul class="tags tags--sm"><li>Social Media Management</li><li>Content Creation</li><li>Event Documentation</li><li>Publication</li><li>Teamwork</li></ul>
+          </details>
+          <details class="panel side">
+            <summary><span class="badge">2024</span><span class="side-title">Ketua Divisi Desain · Digital Festival</span></summary>
+            <p>Bertanggung jawab dalam merancang konsep visual acara sesuai dengan tema yang ditentukan. Mengatur timeline publikasi, merancang poster promosi, serta menyiapkan berbagai kebutuhan visual dan desain acara seperti banner, ID card, cover proposal, dan dekorasi lokasi. Pengalaman ini mengembangkan kemampuan dalam kepemimpinan, desain grafis, perencanaan, koordinasi tim, kreativitas, dan manajemen waktu.</p>
+            <ul class="tags tags--sm"><li>Visual Concept</li><li>Poster Design</li><li>Banner Design</li><li>ID Card Design</li><li>Publication Timeline</li><li>Team Coordination</li></ul>
+          </details>
+          <details class="panel side">
+            <summary><span class="badge">2023 – 2024</span><span class="side-title">Anggota Divisi Publikasi, Desain &amp; Dokumentasi · MABIM HIMATIKOM POLSUB</span></summary>
+            <p>Bertanggung jawab dalam pengambilan footage before-after movie, pembuatan teaser MABIM, proses penyuntingan video, serta kebutuhan desain publikasi acara.</p>
+            <ul class="tags tags--sm"><li>Video Footage</li><li>Teaser Production</li><li>Video Editing</li><li>Publication Design</li><li>Event Documentation</li></ul>
+          </details>
+          <details class="panel side">
+            <summary><span class="badge">2023</span><span class="side-title">Ketua Divisi Penanggung Jawab Lomba · JTIK-CUP</span></summary>
+            <p>Bertanggung jawab dalam pengambilan footage before-after movie, pembuatan teaser MABIM, serta proses penyuntingan video. Selain itu, turut membuat berbagai kebutuhan desain publikasi untuk mendukung pelaksanaan dan dokumentasi kegiatan. Pengalaman ini mengembangkan kemampuan videografi, video editing, desain grafis, kreativitas, kerja sama tim, dan manajemen waktu.</p>
+            <ul class="tags tags--sm"><li>Competition Rules</li><li>Technical Guidelines</li><li>Event Coordination</li><li>Administration</li><li>Problem Solving</li></ul>
+          </details>
+          <details class="panel side">
+            <summary><span class="badge">2021 – 2024</span><span class="side-title">Freelance Photographer &amp; Videographer</span></summary>
+            <p>Berpengalaman sebagai freelance fotografer dan videografer dengan menangani berbagai kebutuhan dokumentasi dan produksi konten visual. Bertanggung jawab dalam proses pengambilan foto dan video, penyesuaian konsep sesuai kebutuhan klien, hingga proses penyuntingan hasil dokumentasi. Pengalaman ini mengembangkan kemampuan kreativitas, komunikasi dengan klien, manajemen waktu, ketelitian, serta kemampuan menghasilkan konten visual yang sesuai dengan kebutuhan.</p>
+            <ul class="tags tags--sm"><li>Photography</li><li>Videography</li><li>Video Editing</li><li>Client Communication</li><li>Visual Content Production</li></ul>
+          </details>
+          <details class="panel side">
+            <summary><span class="badge">2022 – 2023</span><span class="side-title">Bendahara MPK · SMA Negeri 3 Subang</span></summary>
+            <p>Menjabat sebagai Bendahara MPK SMA Negeri 3 Subang dengan tanggung jawab mengelola dan mencatat keuangan organisasi, menyusun laporan keuangan, serta mengatur pemasukan dan pengeluaran untuk mendukung berbagai kegiatan organisasi. Pengalaman ini mengasah keterampilan dalam pengelolaan keuangan, ketelitian, tanggung jawab, administrasi, dan koordinasi dalam organisasi.</p>
+            <ul class="tags tags--sm"><li>Financial Management</li><li>Financial Recording</li><li>Financial Reports</li><li>Organization Administration</li></ul>
+          </details>
+        </div>
+      </div>
+      <div class="floor-decor" aria-hidden="true">
+        <i data-sprite="cartons" class="d-cartons"></i>
+        <i data-sprite="papers" class="d-papers"></i>
+        <i data-sprite="plant" class="d-plant"></i>
+        <i data-sprite="extinguisher" class="d-extinguisher"></i>
+        <i data-sprite="bin" class="d-bin"></i>
+        <i data-sprite="cartons" class="d-cartons"></i>
+      </div>
+      <button class="coin" type="button" style="--x:92%;--y:150px" aria-label="Ambil koin"><i data-sprite="coin"></i></button>
+    </div>
+    <div class="slab"></div>
+  </section>
+
+  <!-- ===== 2-2 INVENTORY (Projects) ===== -->
+  <section class="floor" id="projects" data-theme="gallery" data-place="B3 · GALERI" data-level="2-2" data-name="INVENTORY" data-bubble="Klik bingkai untuk lihat detail project!" aria-labelledby="projects-title">
+    <div class="room">
+      <div class="ceiling" aria-hidden="true"><span class="track"></span><span class="spot"></span><span class="spot spot--2"></span><span class="spot spot--3"></span></div>
+      <div class="level-sign"><span>B3 · GALERI</span></div>
+      <div class="floor-decor" aria-hidden="true">
+        <i data-sprite="bust" class="d-bust"></i>
+        <i data-sprite="rope" class="d-rope"></i>
+        <i data-sprite="bench" class="d-bench"></i>
+        <i data-sprite="rope" class="d-rope"></i>
+        <i data-sprite="plant" class="d-plant"></i>
+        <i data-sprite="bust" class="d-bust"></i>
+      </div>
+      <div class="floor-content">
+        <h2 class="room-title" id="projects-title"><span class="room-kicker">INVENTORY</span>Project</h2>
+        <div class="tabs" role="tablist" aria-label="Filter project">
+          <button type="button" role="tab" aria-selected="true" data-filter="all">ALL</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="web-development">WEB DEV</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="ui-ux">UI/UX</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="full-stack">FULL STACK</button>
+        </div>
+        <div class="gallery" id="gallery">
+          <button class="frame" type="button" data-project="jastru" data-categories="ui-ux web-development">
+            <span class="frame-pic"><img src="assets/projects/jastru.png" alt="" loading="lazy" onerror="this.remove()"><span class="fallback">JD</span></span>
+            <span class="frame-plate"><b>Jastru.ID</b><small>PT Indobuzz · 2025</small></span>
+            <span class="frame-tag">★ FEATURED</span>
+          </button>
+          <button class="frame" type="button" data-project="bengkel-one" data-categories="full-stack web-development">
+            <span class="frame-pic"><img src="assets/projects/bengkel.one.png" alt="" loading="lazy" onerror="this.remove()"><span class="fallback">BO</span></span>
+            <span class="frame-plate"><b>Bengkel.One</b><small>Full Stack · Web</small></span>
+          </button>
+          <button class="frame" type="button" data-project="infaq" data-categories="web-development">
+            <span class="frame-pic"><img src="assets/projects/infaq.png" alt="" loading="lazy" onerror="this.remove()"><span class="fallback">IN</span></span>
+            <span class="frame-plate"><b>Infaq Niaga</b><small>Web Development</small></span>
+          </button>
+          <button class="frame" type="button" data-project="kas-bengkel" data-categories="full-stack web-development">
+            <span class="frame-pic"><img src="assets/projects/kas%20bb.png" alt="" loading="lazy" onerror="this.remove()"><span class="fallback">KB</span></span>
+            <span class="frame-plate"><b>Kas Bengkel</b><small>Full Stack · Web</small></span>
+          </button>
+          <button class="frame" type="button" data-project="phri" data-categories="full-stack web-development">
+            <span class="frame-pic"><img src="assets/projects/phri.png" alt="" loading="lazy" onerror="this.remove()"><span class="fallback">PH</span></span>
+            <span class="frame-plate"><b>PHRI Subang</b><small>Full Stack · Web</small></span>
+          </button>
+          <button class="frame" type="button" data-project="khimiya" data-categories="full-stack web-development">
+            <span class="frame-pic"><img src="assets/projects/khimiya.png" alt="" loading="lazy" onerror="this.remove()"><span class="fallback">KH</span></span>
+            <span class="frame-plate"><b>Khimiya</b><small>Personal Project</small></span>
+          </button>
+        </div>
+      </div>
+      <button class="coin" type="button" style="--x:62%;--y:30px" aria-label="Ambil koin"><i data-sprite="coin"></i></button>
+    </div>
+    <div class="slab"></div>
+  </section>
+
+  <!-- ===== 3-1 SKILL TREE ===== -->
+  <section class="floor" id="skills" data-theme="lab" data-place="B4 · LAB SERVER" data-level="3-1" data-name="SKILLS" data-bubble="Item & skill yang aku bawa." aria-labelledby="skills-title">
+    <div class="room">
+      <div class="ceiling" aria-hidden="true"><span class="tray"></span></div>
+      <div class="level-sign"><span>B4 · LAB SERVER</span></div>
+      <div class="floor-decor" aria-hidden="true">
+        <i data-sprite="robot" class="d-robot"></i>
+        <i data-sprite="laptop" class="d-laptop"></i>
+        <i data-sprite="toolbox" class="d-toolbox"></i>
+        <i data-sprite="fan" class="d-fan"></i>
+        <i data-sprite="cartons" class="d-cartons"></i>
+        <i data-sprite="robot" class="d-robot"></i>
+      </div>
+      <div class="server" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="floor-content">
+        <h2 class="room-title" id="skills-title"><span class="room-kicker">SKILL TREE</span>Skills</h2>
+        <div class="inv-grid">
+          <div class="panel inv">
+            <p class="panel-label">DEVELOPMENT</p>
+            <ul class="slots"><li>PHP</li><li>Laravel</li><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          </div>
+          <div class="panel inv">
+            <p class="panel-label">DATA &amp; OFFICE</p>
+            <ul class="slots"><li>SQL</li><li>MySQL</li><li>Pengolahan Data</li><li>Microsoft Office</li></ul>
+          </div>
+          <div class="panel inv">
+            <p class="panel-label">VERSION CONTROL</p>
+            <ul class="slots"><li>GitHub</li><li>GitLab</li></ul>
+          </div>
+          <div class="panel inv">
+            <p class="panel-label">CREATIVE</p>
+            <ul class="slots"><li>CapCut</li><li>Canva</li></ul>
+          </div>
+          <div class="panel inv">
+            <p class="panel-label">ANALYSIS &amp; SYSTEM</p>
+            <ul class="slots"><li>Flowchart</li><li>UML</li><li>Business Process Mapping</li><li>Problem Solving</li></ul>
+          </div>
+          <div class="panel inv">
+            <p class="panel-label">SOFT SKILLS</p>
+            <ul class="slots"><li>Problem Solving</li><li>Teamwork</li><li>Communication</li><li>Time Management</li><li>Bahasa Inggris (pasif)</li></ul>
+          </div>
+        </div>
+      </div>
+      <button class="coin" type="button" style="--x:50%;--y:20px" aria-label="Ambil koin"><i data-sprite="coin"></i></button>
+    </div>
+    <div class="slab"></div>
+  </section>
+
+  <!-- ===== 3-2 CHECKPOINT (Education) ===== -->
+  <section class="floor" id="education" data-theme="trophy" data-place="B5 · RUANG TROFI" data-level="3-2" data-name="CHECKPOINT" data-bubble="Checkpoint! Riwayat pendidikanku." aria-labelledby="education-title">
+    <div class="room">
+      <div class="ceiling" aria-hidden="true"><span class="bunting"></span></div>
+      <div class="level-sign"><span>B5 · RUANG TROFI</span></div>
+      <div class="shelf" aria-hidden="true"><i data-sprite="trophy"></i><i data-sprite="star"></i><i data-sprite="trophy"></i></div>
+      <div class="floor-content">
+        <h2 class="room-title" id="education-title"><span class="room-kicker">CHECKPOINT</span>Pendidikan</h2>
+        <div class="cols cols--edu">
+          <div class="panel gpa">
+            <i class="gpa-trophy" data-sprite="trophy" aria-hidden="true"></i>
+            <p class="gpa-num">3.78<small>/4.00</small></p>
+            <p class="gpa-label">IPK · CUMLAUDE 2026</p>
+          </div>
+          <ol class="timeline">
+            <li class="panel">
+              <span class="badge">2023 – 2026</span>
+              <h3>D3 Sistem Informasi</h3>
+              <p>Politeknik Negeri Subang · IPK 3.78 / 4.00</p>
+            </li>
+            <li class="panel">
+              <span class="badge">2019 – 2023</span>
+              <h3>Ilmu Pengetahuan Sosial (IPS)</h3>
+              <p>SMA Negeri 3 Subang</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+      <div class="floor-decor" aria-hidden="true">
+        <i data-sprite="ball" class="d-ball"></i>
+        <i data-sprite="podium" class="d-podium"></i>
+        <i data-sprite="plant" class="d-plant"></i>
+        <i data-sprite="medal" class="d-medal"></i>
+        <i data-sprite="trophy" class="d-trophy"></i>
+        <i data-sprite="ball" class="d-ball"></i>
+      </div>
+      <button class="coin" type="button" style="--x:70%;--y:40px" aria-label="Ambil koin"><i data-sprite="coin"></i></button>
+    </div>
+    <div class="slab"></div>
+  </section>
+
+  <!-- ===== 3-3 ACHIEVEMENTS (Certificates) ===== -->
+  <section class="floor" id="certificates" data-theme="vault" data-place="B6 · BRANKAS" data-level="3-3" data-name="ACHIEVEMENTS" data-bubble="Achievement unlocked!" aria-labelledby="certificates-title">
+    <div class="room">
+      <div class="ceiling" aria-hidden="true"><span class="cage"></span><span class="cage cage--2"></span></div>
+      <div class="level-sign"><span>B6 · BRANKAS</span></div>
+      <div class="floor-decor" aria-hidden="true">
+        <i data-sprite="treasure" class="d-treasure"></i>
+        <i data-sprite="goldbars" class="d-goldbars"></i>
+        <i data-sprite="moneybag" class="d-moneybag"></i>
+        <i data-sprite="safe" class="d-safe"></i>
+        <i data-sprite="gem" class="d-gem"></i>
+        <i data-sprite="moneybag" class="d-moneybag"></i>
+      </div>
+      <div class="vault-door" aria-hidden="true"><span class="vault-wheel"></span></div>
+      <div class="goldpile" aria-hidden="true"><i data-sprite="coin"></i><i data-sprite="coin"></i><i data-sprite="coin"></i><i data-sprite="coin"></i><i data-sprite="coin"></i><i data-sprite="coin"></i></div>
+      <div class="floor-content">
+        <h2 class="room-title" id="certificates-title"><span class="room-kicker">ACHIEVEMENTS</span>Sertifikat</h2>
+        <div class="achievements">
+          <button class="panel achv" type="button" data-cert="mos-excel">
+            <i class="achv-icon" data-sprite="trophy" aria-hidden="true"></i>
+            <span class="achv-body"><small>ACHIEVEMENT UNLOCKED · 2023</small><b>Microsoft Office Specialist (MOS) Excel</b></span>
+          </button>
+          <button class="panel achv" type="button" data-cert="data-analyst">
+            <i class="achv-icon" data-sprite="star" aria-hidden="true"></i>
+            <span class="achv-body"><small>ACHIEVEMENT UNLOCKED · 2026</small><b>Associate Data Analyst Certification</b></span>
+          </button>
+          <button class="panel achv" type="button" data-cert="toeic">
+            <i class="achv-icon" data-sprite="coin" aria-hidden="true"></i>
+            <span class="achv-body"><small>ACHIEVEMENT UNLOCKED · 2026</small><b>Test of English for International Communication (TOEIC)</b></span>
+          </button>
+        </div>
+        <a class="chest" href="assets/dokumen/Curriculum%20Vitae-Mikal%20Raya%20Gumelar.pdf" download="Curriculum Vitae - Mikal Raya Gumelar.pdf">
+          <span class="chest-box" aria-hidden="true"><span class="chest-lid"></span><span class="chest-lock"></span></span>
+          <span class="chest-text"><b>TREASURE: CURRICULUM VITAE</b><small>PDF · klik untuk download</small></span>
+        </a>
+      </div>
+      <button class="coin" type="button" style="--x:86%;--y:60px" aria-label="Ambil koin"><i data-sprite="coin"></i></button>
+    </div>
+    <div class="slab"></div>
+  </section>
+
+  <!-- ===== 4-1 FINAL (Contact) ===== -->
+  <section class="floor floor--final" id="contact" data-theme="cave" data-place="B7 · GUA KRISTAL" data-level="4-1" data-name="FINAL" data-bubble="Kamu sampai! Yuk ngobrol 👋" aria-labelledby="contact-title">
+    <div class="room">
+      <div class="ceiling" aria-hidden="true"><span class="stalactites"></span><span class="lights"></span></div>
+      <div class="level-sign"><span>B7 · GUA KRISTAL</span></div>
+      <div class="floor-decor" aria-hidden="true">
+        <div class="crystal crystal--l"><span></span><span></span><span></span></div>
+        <i data-sprite="mushroom" class="d-mushroom"></i>
+        <i data-sprite="rock" class="d-rock"></i>
+        <i data-sprite="minecart" class="d-minecart"></i>
+        <i data-sprite="pickaxe" class="d-pickaxe"></i>
+        <i data-sprite="crystals" class="d-crystals"></i>
+        <div class="crystal crystal--r"><span></span><span></span><span></span></div>
+      </div>
+      <div class="confetti" id="confetti" aria-hidden="true"></div>
+      <div class="floor-content">
+        <p class="complete" aria-hidden="true">LEVEL COMPLETE!</p>
+        <h2 class="room-title room-title--center" id="contact-title"><span class="room-kicker">FINAL STAGE</span>Hubungi Saya</h2>
+
+        <div class="cols cols--contact">
+          <div class="panel quest-panel">
+            <p class="panel-label">TUJUAN:</p>
+            <ul class="checklist" id="goals">
+              <li data-goal="about"><span>Kenali profilku</span><i class="check" aria-label="belum"></i></li>
+              <li data-goal="projects"><span>Jelajahi project</span><i class="check" aria-label="belum"></i></li>
+              <li data-goal="skills"><span>Lihat skill &amp; item</span><i class="check" aria-label="belum"></i></li>
+              <li data-goal="contact"><span>Sapa aku!</span><i class="check" aria-label="belum"></i></li>
+            </ul>
+          </div>
+          <ul class="contact-list">
+            <li><a class="panel clink" href="https://wa.me/6289512413003" target="_blank" rel="noopener noreferrer" data-goal-hit><small>WHATSAPP</small><b>+62 895-1241-3003</b></a></li>
+            <li><a class="panel clink" href="https://www.instagram.com/mikalraya" target="_blank" rel="noopener noreferrer" data-goal-hit><small>INSTAGRAM</small><b>@mikalraya</b></a></li>
+            <li><a class="panel clink" href="mailto:mikalraya02@gmail.com" data-goal-hit><small>EMAIL</small><b>mikalraya02@gmail.com</b></a></li>
+            <li><div class="panel clink"><small>LOKASI</small><b>Subang, Jawa Barat, Indonesia</b></div></li>
+          </ul>
+        </div>
+
+        <form class="panel composer" id="composer">
+          <p class="panel-label">KIRIM PESAN</p>
+          <label><span>NAMA (opsional)</span><input type="text" name="name" autocomplete="name" maxlength="80"></label>
+          <label><span>PESAN</span><textarea name="message" rows="3" required maxlength="1000" placeholder="Halo Mikal, saya ingin..."></textarea></label>
+          <div class="btn-row">
+            <button class="pbtn pbtn--green" type="submit" value="wa">▶ VIA WHATSAPP</button>
+            <button class="pbtn" type="submit" value="mail">✉ VIA EMAIL</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- basement -->
+    <div class="slab"></div>
+    <div class="basement">
+      <span class="lantern lantern--l" aria-hidden="true"></span><span class="lantern lantern--r" aria-hidden="true"></span>
+      <div class="box box--a" aria-hidden="true">IDE</div>
+      <div class="box box--b" aria-hidden="true">RENCANA</div>
+      <i class="prop prop--plant" data-sprite="plant" aria-hidden="true"></i>
+      <a class="door" href="#start">
+        <span class="door-sign">LIFT KE ATAS ▲</span>
+        <span class="door-frame"><span class="door-view"></span></span>
+      </a>
+      <i class="prop prop--plant" data-sprite="plant" aria-hidden="true"></i>
+      <div class="box box--c" aria-hidden="true"><i data-sprite="trophy"></i>DISIPLIN</div>
+      <footer class="credits">© 2026 MIKAL RAYA GUMELAR · THANKS FOR PLAYING</footer>
+    </div>
+  </section>
+</main>
+
+<!-- ============================ PLAYER ============================ -->
+<div class="player" id="player" aria-hidden="true">
+  <div class="player-sprite" id="playerSprite"></div>
+  <div class="bubble" id="bubble"></div>
 </div>
 
-<!-- ============ FIXED BOTTOM PORTFOLIO BAR ============ -->
-<footer class="bottom-bar" id="bottomBar" aria-label="Portfolio navigation bar">
-  <div class="bottom-now">
-    <div class="bottom-thumb" aria-hidden="true"><img src="assets/img/profile-photo2.jpeg" alt=""></div>
-    <div class="bottom-now-text">
-      <span class="bottom-now-title" id="bottomNowTitle">Home</span>
-      <span class="bottom-now-sub">Mikal Raya Gumelar — Portfolio</span>
-    </div>
-    <button class="icon-btn like-btn" id="likeBtn" aria-label="Like this section" aria-pressed="false" title="Like this section">
-      <svg class="icon"><use href="#icon-heart"/></svg>
-    </button>
+<!-- ============================ DIALOGS ============================ -->
+<dialog class="dlg" id="mapDialog" aria-labelledby="mapTitle">
+  <div class="dlg-panel">
+    <header class="dlg-head"><h2 id="mapTitle">PETA LEVEL</h2><button class="dlg-x" type="button" data-close aria-label="Tutup">✕</button></header>
+    <ol class="map-list" id="mapList"></ol>
   </div>
+</dialog>
 
-  <div class="bottom-center">
-    <div class="bottom-controls">
-      <button class="icon-btn" id="shuffleBtn" aria-label="Jump to a random section" aria-pressed="false" title="Shuffle to random section"><svg class="icon"><use href="#icon-shuffle"/></svg></button>
-      <button class="icon-btn" id="prevBtn" aria-label="Previous section" title="Previous section"><svg class="icon"><use href="#icon-prev"/></svg></button>
-      <button class="icon-btn play-toggle" id="playBtn" aria-label="Play music" aria-pressed="false" title="Play music"><svg class="icon" id="playIcon"><use href="#icon-play"/></svg></button>
-      <button class="icon-btn" id="nextBtn" aria-label="Next section" title="Next section"><svg class="icon"><use href="#icon-next"/></svg></button>
-      <button class="icon-btn" id="repeatBtn" aria-label="Loop track" aria-pressed="false" title="Loop track when it ends"><svg class="icon"><use href="#icon-repeat"/></svg></button>
-    </div>
-    <div class="bottom-progress">
-      <span class="progress-label" id="progressCurrent">0:00</span>
-      <div class="progress-track" id="progressTrack" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Reading progress through the portfolio">
-        <div class="progress-fill" id="progressFill"></div>
-      </div>
-      <span class="progress-label" id="progressTotal">4:00</span>
-    </div>
+<dialog class="dlg" id="detailDialog" aria-labelledby="detailTitle">
+  <div class="dlg-panel">
+    <header class="dlg-head"><h2 id="detailTitle"></h2><button class="dlg-x" type="button" data-close aria-label="Tutup">✕</button></header>
+    <div class="dlg-body" id="detailBody"></div>
   </div>
+</dialog>
 
-  <div class="bottom-extra">
-    <button class="icon-btn" id="micBtn" aria-label="Focus search" title="Focus search"><svg class="icon"><use href="#icon-mic"/></svg></button>
-    <div class="popover-wrap">
-      <button class="icon-btn" id="queueBtn" aria-label="Jump to section" aria-haspopup="true" aria-expanded="false" title="Jump to section"><svg class="icon"><use href="#icon-list"/></svg></button>
-      <div class="popover queue-popover" id="queuePopover" role="menu" hidden></div>
-    </div>
-    <button class="icon-btn" id="densityBtn" aria-label="Toggle comfortable density" aria-pressed="false" title="Toggle comfortable density"><svg class="icon"><use href="#icon-monitor"/></svg></button>
-    <div class="volume-wrap">
-      <svg class="icon"><use href="#icon-volume"/></svg>
-      <input type="range" id="volumeRange" min="0" max="100" value="70" step="5" aria-label="Adjust volume">
-    </div>
-    <button class="icon-btn" id="fullscreenBtn" aria-label="Toggle fullscreen" title="Toggle fullscreen"><svg class="icon"><use href="#icon-maximize"/></svg></button>
-  </div>
-</footer>
-
-<!-- ============ PROJECT MODAL ============ -->
-<div class="modal-overlay" id="projectModalOverlay" hidden>
-  <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <button class="modal-close" id="modalCloseBtn" aria-label="Close"><svg class="icon"><use href="#icon-x"/></svg></button>
-    <div class="modal-image">
-      <img id="modalImage" src="" alt="" onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback')">
-      <span class="fallback-mark" id="modalImageFallback" aria-hidden="true"></span>
-    </div>
-    <div class="modal-body">
-      <h3 id="modalTitle"></h3>
-      <p class="modal-sub" id="modalSub"></p>
-      <p id="modalDescription"></p>
-
-      <div class="modal-section">
-        <h4>Role</h4>
-        <ul class="tag-list" id="modalRole"></ul>
-      </div>
-      <div class="modal-section" id="modalTechWrap">
-        <h4>Technology</h4>
-        <ul class="tag-list" id="modalTech"></ul>
-      </div>
-      <div class="modal-section" id="modalFeaturesWrap">
-        <h4>Features</h4>
-        <ul class="tag-list" id="modalFeatures"></ul>
-      </div>
-
-      <div class="modal-actions" id="modalActions">
-        <a href="#" id="modalGithub" class="btn-outline disabled" aria-disabled="true" title="GitHub link not provided"><svg class="icon"><use href="#icon-github"/></svg>GitHub</a>
-        <a href="#" id="modalDemo" class="btn-outline disabled" aria-disabled="true" title="Demo link not provided"><svg class="icon"><use href="#icon-external"/></svg>Live Demo</a>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ============ CERTIFICATE MODAL ============ -->
-<div class="modal-overlay" id="certModalOverlay" hidden>
-  <div class="modal" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
-    <button class="modal-close" id="certModalCloseBtn" aria-label="Close"><svg class="icon"><use href="#icon-x"/></svg></button>
-    <div class="modal-image">
-      <img id="certModalImage" src="" alt="" onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback')">
-      <span class="fallback-mark" id="certModalImageFallback" aria-hidden="true"><svg class="icon"><use href="#icon-award"/></svg></span>
-    </div>
-    <div class="modal-body">
-      <h3 id="certModalTitle"></h3>
-      <p class="modal-sub" id="certModalSub"></p>
-    </div>
-  </div>
-</div>
-
-<script src="script.js"></script>
+<audio id="bgm" preload="none" loop src="assets/music/Lomba%20Sihir%20-%20Ribuan%20Memori%20Official%20Lyric%20Video.mp3"></audio>
+<script src="js/quest.js"></script>
 </body>
 </html>

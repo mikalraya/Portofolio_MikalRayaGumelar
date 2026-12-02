@@ -1,0 +1,430 @@
+/* =========================================================================
+   ROOMS — every floor of the tower is a different room.
+   Top: the living room of the house. Below it the ladder goes underground,
+   one tidy room per level, getting deeper (and rockier) as you go down:
+     LANTAI 1  living   → ruang utama rumah        (Start)
+     B1        study    → ruang kerja berpanel kayu (Profile)
+     B2        archive  → ruang arsip               (Experience)
+     B3        gallery  → galeri                    (Projects)
+     B4        lab      → lab server                (Skills)
+     B5        trophy   → ruang trofi batu          (Education)
+     B6        vault    → brankas                   (Certificates)
+     B7        cave     → gua kristal + gudang       (Contact)
+   Each theme sets the wall (.room), the floor surface + earth layer under
+   it (.slab), a ceiling strip (.ceiling) and a few pieces of furniture.
+   ========================================================================= */
+
+/* ---------- shared ---------- */
+.ceiling { position: absolute; z-index: 1; inset: 0 0 auto 0; height: 14px; pointer-events: none; }
+.ceiling > span { position: absolute; }
+
+.room::after { /* soft vignette so every room feels lit from the middle */
+  content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(ellipse 80% 70% at 50% 40%, transparent 55%, #0000004d);
+}
+
+/* floor surface (top) + earth layer below it */
+.slab {
+  --fl-a: #a07a52; --fl-b: #7a5a3c; --earth: #4a3a30;
+  height: 58px;
+  background:
+    linear-gradient(var(--fl-a) 0 4px, var(--fl-b) 4px 11px, #0007 11px 13px, transparent 13px) 0 0 / 100% 100% no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 62px, #0005 62px 64px) 0 0 / 100% 11px no-repeat,
+    linear-gradient(#0005, transparent 18px) 0 13px / 100% 30px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' shape-rendering='crispEdges'%3E%3Crect x='2' y='3' width='2' height='2' fill='%23000' fill-opacity='.28'/%3E%3Crect x='14' y='6' width='3' height='2' fill='%23fff' fill-opacity='.09'/%3E%3Crect x='8' y='14' width='2' height='2' fill='%23000' fill-opacity='.32'/%3E%3Crect x='19' y='17' width='2' height='1' fill='%23fff' fill-opacity='.11'/%3E%3Crect x='4' y='20' width='3' height='2' fill='%23000' fill-opacity='.22'/%3E%3Crect x='12' y='0' width='1' height='1' fill='%23fff' fill-opacity='.14'/%3E%3Crect x='21' y='9' width='2' height='2' fill='%23000' fill-opacity='.2'/%3E%3C/svg%3E") 0 0 / 48px 48px,
+    var(--earth);
+}
+.slab::after { content: none; }
+
+/* =========================================================================
+   LANTAI 1 · RUANG UTAMA (living room)
+   ========================================================================= */
+.floor[data-theme="living"] .room {
+  background:
+    linear-gradient(transparent calc(100% - 140px), #4a2e1a calc(100% - 140px) calc(100% - 134px), transparent calc(100% - 134px)),
+    repeating-linear-gradient(90deg, #6e4a2e 0 58px, #5c3d25 58px 60px) 0 100% / 100% 134px no-repeat,
+    radial-gradient(#ffffff18 1.5px, transparent 2px) 10px 10px / 40px 40px,
+    repeating-linear-gradient(90deg, #a5825e 0 20px, #98754f 20px 40px),
+    #a5825e;
+  padding-top: 44px;
+}
+.floor[data-theme="living"] .slab { --fl-a: #d39a5e; --fl-b: #a86f3c; --earth: #5c4130; }
+.floor[data-theme="living"] .kicker,
+.floor[data-theme="living"] .scroll-hint { color: #fff; text-shadow: 2px 2px 0 #000; }
+.floor[data-theme="living"] .level-sign { top: 22px; }
+
+.floor[data-theme="living"] .ceiling { background: linear-gradient(#efe0c2 0 4px, #cdb68e 4px 9px, #7a5a3a 9px 14px); }
+.pendant { top: 14px; left: 56%; width: 2px; height: 20px; background: #2a1d12; }
+.pendant--2 { left: 84%; }
+.pendant::after {
+  content: ''; position: absolute; left: -15px; top: 20px; width: 32px; height: 14px;
+  background: #2f5a48; box-shadow: inset 0 -3px 0 #1d3a2e;
+  clip-path: polygon(28% 0, 72% 0, 100% 100%, 0 100%);
+}
+.pendant::before {
+  content: ''; position: absolute; left: -50px; top: 34px; width: 102px; height: 80px;
+  background: radial-gradient(ellipse at 50% 0, #ffe9a87a, transparent 70%);
+}
+
+.floor[data-theme="living"] .window--day {
+  right: 40px; top: 84px; width: 170px; height: 170px;
+  border-color: #f1e4c8; box-shadow: inset 0 0 0 3px #c9b48c, 6px 6px 0 #0004;
+  background: linear-gradient(#6fb0ec, #b9dcf5 75%);
+}
+.window--day::before, .window--day::after { background: #f1e4c8; }
+.window--day .tree {
+  position: absolute; left: 18px; bottom: 0; width: 70px; height: 80px;
+  background: radial-gradient(circle at 50% 40%, #4f9a46 0 30px, transparent 31px), linear-gradient(90deg, transparent 32px, #6b4423 32px 38px, transparent 38px);
+}
+.curtain { position: absolute; z-index: 3; top: -8px; left: -14px; width: 26px; height: calc(100% + 16px); background: repeating-linear-gradient(90deg, #a3343a 0 6px, #86282d 6px 10px); }
+.curtain--r { left: auto; right: -14px; }
+
+.wallframes { position: absolute; z-index: 1; right: 240px; top: 96px; display: none; gap: 14px; }
+.wallframes span { display: block; width: 54px; height: 66px; border: 5px solid #3b2a1c; box-shadow: 3px 3px 0 #0005; background: linear-gradient(#e8d9b5 0 60%, #5c8f5a 60%); }
+.wallframes span + span { width: 66px; height: 50px; margin-top: 10px; background: linear-gradient(#9cc6ea 0 55%, #e0c07a 55%); }
+
+.clock {
+  position: absolute; z-index: 1; left: calc(var(--col) + 46%); top: 60px; display: none;
+  width: 44px; height: 44px; background: #f4ead2; border: 5px solid #3b2a1c; box-shadow: 3px 3px 0 #0005;
+}
+.clock::before { content: ''; position: absolute; left: 16px; top: 6px; width: 3px; height: 13px; background: #222; }
+.clock::after { content: ''; position: absolute; left: 16px; top: 16px; width: 11px; height: 3px; background: #222; }
+
+.sofa {
+  position: absolute; z-index: 1; right: 60px; bottom: 30px; width: 230px; height: 88px; display: none;
+  background:
+    linear-gradient(#4a6d8c, #4a6d8c) 0 30px / 22px 50px no-repeat,
+    linear-gradient(#4a6d8c, #4a6d8c) 100% 30px / 22px 50px no-repeat,
+    linear-gradient(#5b82a6 0 36px, #4a6d8c 36px 62px, #2d4560 62px 66px, transparent 66px) 22px 0 / calc(100% - 44px) 100% no-repeat,
+    linear-gradient(90deg, #2a1a0e 0 8px, transparent 8px calc(100% - 8px), #2a1a0e calc(100% - 8px)) 6px 100% / calc(100% - 12px) 12px no-repeat;
+  filter: drop-shadow(4px 4px 0 #0005);
+}
+.sofa-pillow { position: absolute; left: 36px; top: 14px; width: 40px; height: 30px; background: #e8b34a; box-shadow: inset -4px -4px 0 #c08a2a; transform: rotate(-6deg); }
+.sofa-pillow--2 { left: auto; right: 36px; background: #e5e0d0; box-shadow: inset -4px -4px 0 #b8b2a0; transform: rotate(5deg); }
+.floorlamp { position: absolute; z-index: 1; right: 300px; bottom: 30px; width: 46px; height: 180px; display: none; }
+.floorlamp::before { content: ''; position: absolute; left: 21px; top: 28px; bottom: 0; width: 4px; background: #2a1d12; box-shadow: -10px 100% 0 0 #2a1d12; }
+.floorlamp::after {
+  content: ''; position: absolute; left: 0; top: 0; width: 46px; height: 32px;
+  background: #f2dfb0; box-shadow: inset 0 -4px 0 #d1b87e, 0 30px 50px 10px #ffe9a840;
+  clip-path: polygon(22% 0, 78% 0, 100% 100%, 0 100%);
+}
+.rug { position: absolute; z-index: 0; right: 40px; bottom: 0; width: 300px; height: 18px; display: none; background: repeating-linear-gradient(90deg, #8a2f35 0 12px, #a3484e 12px 24px); box-shadow: inset 0 0 0 3px #e8c27a; }
+.prop--living { right: auto; left: calc(var(--col) + 12px); bottom: 26px; display: none; }
+
+/* =========================================================================
+   B1 · RUANG KERJA (wood-panelled study)
+   ========================================================================= */
+.floor[data-theme="study"] .room {
+  background:
+    linear-gradient(#2a1a0e 0 14px, transparent 14px),
+    linear-gradient(transparent calc(100% - 120px), #3a2414 calc(100% - 120px) calc(100% - 114px), transparent calc(100% - 114px)),
+    repeating-linear-gradient(90deg, #5d3e27 0 30px, #553823 30px 32px, #63432b 32px 62px, #3f2816 62px 64px),
+    #5d3e27;
+}
+.floor[data-theme="study"] .slab { --fl-a: #9a7550; --fl-b: #74553a; --earth: #4a3527; }
+.floor[data-theme="study"] .ceiling { background: repeating-linear-gradient(90deg, #2a1a0e 0 120px, #1c1108 120px 132px); }
+.bulb { top: 14px; left: 30%; width: 2px; height: 26px; background: #111; }
+.bulb--2 { left: 58%; } .bulb--3 { left: 86%; }
+.bulb::after { content: ''; position: absolute; left: -5px; top: 26px; width: 12px; height: 14px; background: #ffe58a; box-shadow: 0 0 0 2px #c79a12, 0 0 24px 10px #ffd44755; }
+.bulb::before { content: ''; position: absolute; left: -3px; top: 22px; width: 8px; height: 6px; background: #777; }
+.bookshelf {
+  position: absolute; z-index: 1; right: 40px; bottom: 0; width: 210px; height: 300px; display: none;
+  padding: 12px 12px 0; background: #3a2414; box-shadow: inset 0 0 0 6px #2a1a0e, 6px 0 0 #0004;
+  flex-direction: column; justify-content: space-around;
+}
+.bookshelf span {
+  display: block; height: 52px; border-bottom: 8px solid #6e4626;
+  background:
+    repeating-linear-gradient(90deg, #a3343a 0 12px, #2f5a8a 12px 22px, #d9a33a 22px 30px, transparent 30px 34px, #3f7a4a 34px 46px, #e5e0d0 46px 52px, #6a3a8a 52px 64px, transparent 64px 72px) 0 100% / 100% 44px no-repeat;
+}
+.bookshelf span:nth-child(2) { background-position: -30px 100%; background-size: 100% 38px; }
+.bookshelf span:nth-child(3) { background-position: -52px 100%; }
+.bookshelf span:nth-child(4) { background-position: -12px 100%; background-size: 100% 40px; }
+
+/* =========================================================================
+   B2 · RUANG ARSIP (painted block wall, pipes)
+   ========================================================================= */
+.floor[data-theme="archive"] .room {
+  background:
+    linear-gradient(transparent 58%, #c9a227 58% calc(58% + 4px), #46524b calc(58% + 4px)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='16' shape-rendering='crispEdges'%3E%3Crect y='15' width='32' height='1' fill='%23000' fill-opacity='.18'/%3E%3Crect x='15' width='1' height='15' fill='%23000' fill-opacity='.18'/%3E%3Crect x='0' y='0' width='15' height='1' fill='%23fff' fill-opacity='.07'/%3E%3Crect x='16' y='0' width='15' height='1' fill='%23fff' fill-opacity='.07'/%3E%3C/svg%3E") 0 0 / 96px 48px,
+    #5f6e66;
+}
+.floor[data-theme="archive"] .slab { --fl-a: #8b9490; --fl-b: #687270; --earth: #423229; }
+.floor[data-theme="archive"] .ceiling { background: #3a4540; }
+.pipe {
+  left: 0; right: 0; top: 18px; height: 12px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 150px, #39463f 150px 160px) ,
+    linear-gradient(#b9c8c0, #7d8c85 60%, #56645d);
+  box-shadow: 0 3px 0 #0004;
+}
+.pipe--2 { top: 36px; height: 8px; background: repeating-linear-gradient(90deg, transparent 0 210px, #6e3a14 210px 218px), linear-gradient(#e0a36a, #b87333 60%, #7d4a1d); }
+.cabinet {
+  position: absolute; z-index: 1; right: 36px; bottom: 0; width: 120px; height: 230px; display: none;
+  padding: 10px; background: #7d8a96; box-shadow: inset 0 0 0 4px #4f5a64, 5px 0 0 #0004;
+  flex-direction: column; gap: 8px;
+}
+.cabinet span { flex: 1; background: #929fab; box-shadow: inset 0 0 0 3px #5f6a74; position: relative; }
+.cabinet span::after { content: ''; position: absolute; left: 50%; top: 14px; width: 34px; height: 6px; transform: translateX(-50%); background: #3a424a; }
+.cabinet span::before { content: ''; position: absolute; left: 50%; top: 26px; width: 26px; height: 12px; transform: translateX(-50%); background: #f3ecd6; box-shadow: inset 0 0 0 2px #b8b2a0; }
+.floor[data-theme="archive"] .poster { right: 190px; top: 90px; }
+.floor[data-theme="archive"] .prop--plant { right: 170px; }
+
+/* =========================================================================
+   B3 · GALERI (deep green gallery, track spots)
+   ========================================================================= */
+.floor[data-theme="gallery"] .room {
+  background:
+    linear-gradient(transparent 60px, #6b4a32 60px 66px, transparent 66px),
+    linear-gradient(transparent calc(100% - 100px), #18291f calc(100% - 100px)),
+    radial-gradient(circle, #ffffff10 2px, transparent 3px) 0 0 / 32px 32px,
+    radial-gradient(circle, #ffffff0a 2px, transparent 3px) 16px 16px / 32px 32px,
+    #23392f;
+}
+.floor[data-theme="gallery"] .slab { --fl-a: #7a5638; --fl-b: #5a3e28; --earth: #3a2c26; }
+.floor[data-theme="gallery"] .ceiling { background: #15211b; }
+.track { left: 10%; right: 6%; top: 14px; height: 6px; background: #0c120f; }
+.spot { top: 20px; left: 30%; width: 14px; height: 16px; background: #222; box-shadow: inset 0 -4px 0 #555; }
+.spot--2 { left: 55%; } .spot--3 { left: 80%; }
+.spot::after {
+  content: ''; position: absolute; left: -60px; top: 16px; width: 134px; height: 220px;
+  background: linear-gradient(#fff6c840, transparent 85%);
+  clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%);
+}
+
+/* =========================================================================
+   B4 · LAB SERVER (metal panels, cable tray, rack)
+   ========================================================================= */
+.floor[data-theme="lab"] .room {
+  background:
+    radial-gradient(circle, #7a8396 1.5px, transparent 2px) 8px 8px / 96px 64px,
+    radial-gradient(circle, #7a8396 1.5px, transparent 2px) 88px 8px / 96px 64px,
+    linear-gradient(90deg, #00000055 2px, #ffffff0d 2px 4px, transparent 4px) 0 0 / 96px 64px,
+    linear-gradient(#00000055 2px, #ffffff0d 2px 4px, transparent 4px) 0 0 / 96px 64px,
+    linear-gradient(#323947, #2a303c);
+}
+.floor[data-theme="lab"] .slab {
+  --fl-a: #8a93a6; --fl-b: #5a6274; --earth: #2f2a2c;
+  background:
+    repeating-linear-gradient(90deg, var(--fl-a) 0 4px, var(--fl-b) 4px 8px) 0 0 / 100% 11px no-repeat,
+    linear-gradient(transparent 11px, #0007 11px 13px, transparent 13px) 0 0 / 100% 100% no-repeat,
+    radial-gradient(ellipse 22px 10px, #3e3739 60%, transparent 64%) 0 20px / 70px 38px,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' shape-rendering='crispEdges'%3E%3Crect x='2' y='3' width='2' height='2' fill='%23000' fill-opacity='.3'/%3E%3Crect x='14' y='6' width='3' height='2' fill='%23fff' fill-opacity='.08'/%3E%3Crect x='8' y='14' width='2' height='2' fill='%23000' fill-opacity='.3'/%3E%3C/svg%3E") 0 0 / 48px 48px,
+    var(--earth);
+}
+.floor[data-theme="lab"] .ceiling { height: 22px; background: #151820; box-shadow: 0 3px 0 #0006; }
+.tray {
+  left: 0; right: 0; top: 7px; height: 8px;
+  background:
+    radial-gradient(circle, #5bd16b 2px, transparent 3px) 0 50% / 26px 100% repeat-x,
+    radial-gradient(circle, #e5484d 2px, transparent 3px) 13px 50% / 52px 100% repeat-x;
+  animation: leds 1.2s steps(1) infinite;
+}
+@keyframes leds { 50% { opacity: .45; } }
+.server {
+  position: absolute; z-index: 1; right: 36px; bottom: 0; width: 130px; height: 320px; display: none;
+  padding: 12px 10px; background: #14171e; box-shadow: inset 0 0 0 5px #2a2f3b, 6px 0 0 #0005;
+  flex-direction: column; gap: 10px;
+}
+.server span {
+  flex: 1; position: relative;
+  background:
+    repeating-linear-gradient(90deg, #262b36 0 4px, #1c2029 4px 6px) 40% 50% / 60% 40% no-repeat,
+    #2f3542;
+  box-shadow: inset 0 0 0 2px #3d4454;
+}
+.server span::after {
+  content: ''; position: absolute; left: 10px; top: 50%; width: 6px; height: 6px; transform: translateY(-50%);
+  background: #5bd16b; box-shadow: 10px 0 0 #7fd6ff, 20px 0 0 #ffd447;
+  animation: leds .9s steps(1) infinite;
+}
+.server span:nth-child(2n)::after { animation-delay: -.4s; background: #e5484d; }
+
+/* =========================================================================
+   B5 · RUANG TROFI (tidy stone cellar, bunting)
+   ========================================================================= */
+.floor[data-theme="trophy"] .room {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' shape-rendering='crispEdges'%3E%3Crect width='23' height='11' fill='%23fff' fill-opacity='.05'/%3E%3Crect x='24' width='24' height='11' fill='%23000' fill-opacity='.06'/%3E%3Crect x='12' y='12' width='23' height='11' fill='%23000' fill-opacity='.04'/%3E%3Crect y='11' width='48' height='1' fill='%23000' fill-opacity='.35'/%3E%3Crect y='23' width='48' height='1' fill='%23000' fill-opacity='.35'/%3E%3Crect x='23' width='1' height='11' fill='%23000' fill-opacity='.35'/%3E%3Crect x='11' y='12' width='1' height='11' fill='%23000' fill-opacity='.35'/%3E%3Crect x='35' y='12' width='1' height='11' fill='%23000' fill-opacity='.35'/%3E%3C/svg%3E") 0 0 / 96px 48px,
+    #5a5047;
+}
+.floor[data-theme="trophy"] .slab { --fl-a: #9a8e7e; --fl-b: #776c5e; --earth: #2c262b; }
+.floor[data-theme="trophy"] .ceiling { background: #2c2620; }
+.bunting { left: 0; right: 0; top: 14px; height: 22px; display: flex; justify-content: space-around; border-top: 2px solid #1c1814; }
+.bunting i { display: block; width: 18px; height: 20px; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.shelf {
+  position: absolute; z-index: 1; right: 30px; top: 110px; display: none;
+  align-items: flex-end; gap: 16px; padding: 0 16px; height: 80px;
+  border-bottom: 10px solid #6e4626; box-shadow: 0 6px 0 #0004; --sp: 4px;
+}
+.shelf i[data-sprite="star"] { --sp: 4px; margin-bottom: 4px; }
+
+/* =========================================================================
+   B6 · BRANKAS (navy tiles, gold trim, vault door)
+   ========================================================================= */
+.floor[data-theme="vault"] .room {
+  background:
+    linear-gradient(transparent calc(100% - 112px), #c79a2f calc(100% - 112px) calc(100% - 106px), #1a2236 calc(100% - 106px)),
+    linear-gradient(90deg, #00000066 2px, transparent 2px) 0 0 / 40px 40px,
+    linear-gradient(#00000066 2px, transparent 2px) 0 0 / 40px 40px,
+    linear-gradient(135deg, #ffffff0a 0 50%, transparent 50%) 0 0 / 40px 40px,
+    #24304a;
+}
+.floor[data-theme="vault"] .slab { --fl-a: #d6a943; --fl-b: #8a6a22; --earth: #241f27; }
+.floor[data-theme="vault"] .ceiling { background: #121a2b; border-bottom: 3px solid #c79a2f; }
+.cage { top: 17px; left: 36%; width: 20px; height: 24px; background: #ffe58a; box-shadow: 0 0 26px 10px #ffd44744; }
+.cage--2 { left: 74%; }
+.cage::after { content: ''; position: absolute; inset: -2px; background: repeating-linear-gradient(90deg, #222 0 2px, transparent 2px 6px), linear-gradient(#222 0 3px, transparent 3px calc(100% - 3px), #222 calc(100% - 3px)); }
+.vault-door {
+  position: absolute; z-index: 1; right: 50px; top: 120px; width: 220px; height: 220px; display: none;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 60%, #00000040 61% 63%, transparent 64%),
+    radial-gradient(circle at 35% 30%, #c3cad6, #7d8796 55%, #545d6b);
+  box-shadow: 0 0 0 10px #3a4252, 0 0 0 14px #1a1f29, 8px 8px 0 14px #0006;
+}
+.vault-door::before { /* bolts */
+  content: ''; position: absolute; inset: 10px; border-radius: 50%;
+  background:
+    radial-gradient(circle, #e6ebf2 4px, transparent 5px) 50% 0 / 12px 12px no-repeat,
+    radial-gradient(circle, #e6ebf2 4px, transparent 5px) 50% 100% / 12px 12px no-repeat,
+    radial-gradient(circle, #e6ebf2 4px, transparent 5px) 0 50% / 12px 12px no-repeat,
+    radial-gradient(circle, #e6ebf2 4px, transparent 5px) 100% 50% / 12px 12px no-repeat;
+}
+.vault-wheel {
+  position: absolute; left: 50%; top: 50%; width: 90px; height: 90px; transform: translate(-50%, -50%);
+  border: 8px solid #2c323e; border-radius: 50%;
+  background: linear-gradient(#2c323e, #2c323e) center / 8px 100% no-repeat, linear-gradient(#2c323e, #2c323e) center / 100% 8px no-repeat;
+  transition: transform .6s steps(6);
+}
+.floor[data-theme="vault"].is-active .vault-wheel { transform: translate(-50%, -50%) rotate(180deg); }
+.goldpile { position: absolute; z-index: 1; right: 60px; bottom: 6px; width: 180px; display: none; flex-wrap: wrap-reverse; justify-content: center; --sp: 4px; }
+.goldpile i { margin: -6px -2px; }
+
+/* =========================================================================
+   B7 · GUA KRISTAL (rock cave, stalactites, string lights) + storage
+   ========================================================================= */
+.floor[data-theme="cave"] .room,
+.floor[data-theme="cave"] .basement {
+  background:
+    radial-gradient(ellipse 60px 34px at 20% 30%, #3a3444 60%, transparent 63%) 0 0 / 230px 170px,
+    radial-gradient(ellipse 46px 26px at 70% 72%, #1f1c26 60%, transparent 63%) 0 0 / 190px 150px,
+    radial-gradient(ellipse 52px 22px at 45% 55%, #34303d 60%, transparent 63%) 60px 30px / 270px 200px,
+    radial-gradient(ellipse 30px 18px at 80% 20%, #403a4c 60%, transparent 63%) 20px 90px / 160px 210px,
+    #2b2733;
+}
+.floor[data-theme="cave"] .room { padding-top: 84px; }
+.floor[data-theme="cave"] .slab { --fl-a: #6a6476; --fl-b: #4a4555; --earth: #1e1b22; }
+.floor[data-theme="cave"] .basement {
+  background-color: #24212b;
+  box-shadow: inset 0 calc(-1 * var(--ground)) 0 #3a3542, inset 0 calc(-1 * var(--ground) - 4px) 0 #4a4555;
+}
+.floor[data-theme="cave"] .ceiling { height: 60px; background: none; }
+.stalactites {
+  left: 0; right: 0; top: 0; height: 40px; background: #1a1720;
+  clip-path: polygon(0 0, 100% 0, 100% 40%, 97% 70%, 94% 35%, 90% 100%, 86% 40%, 82% 55%, 78% 30%, 74% 85%, 70% 35%, 65% 50%, 61% 30%, 57% 95%, 53% 40%, 49% 60%, 45% 30%, 41% 80%, 37% 35%, 33% 55%, 29% 30%, 25% 90%, 21% 40%, 17% 60%, 13% 30%, 9% 75%, 5% 35%, 2% 55%, 0 30%);
+}
+.lights {
+  left: 6%; right: 6%; top: 44px; height: 12px;
+  background:
+    radial-gradient(circle, #ffd447 3px, transparent 4px) 0 50% / 72px 12px repeat-x,
+    radial-gradient(circle, #7fd6ff 3px, transparent 4px) 24px 50% / 72px 12px repeat-x,
+    radial-gradient(circle, #ff7fb0 3px, transparent 4px) 48px 50% / 72px 12px repeat-x,
+    linear-gradient(transparent 4px, #111 4px 6px, transparent 6px);
+  filter: drop-shadow(0 0 4px #ffd44799);
+  animation: leds 1.6s steps(1) infinite;
+}
+.crystal { position: absolute; z-index: 1; bottom: 30px; display: flex; align-items: flex-end; gap: 2px; filter: drop-shadow(0 0 12px #b07cff88); }
+.crystal span { display: block; width: 18px; height: 54px; background: linear-gradient(90deg, #d9b8ff 0 40%, #9b6ae0 40%); clip-path: polygon(50% 0, 100% 20%, 100% 100%, 0 100%, 0 20%); }
+.crystal span:nth-child(2) { height: 80px; width: 22px; }
+.crystal span:nth-child(3) { height: 40px; }
+.crystal--l { left: calc(var(--col) + 6px); display: none; }
+.crystal--r { right: 20px; }
+.crystal--r span { background: linear-gradient(90deg, #c8f2ff 0 40%, #5bbfe0 40%); }
+.crystal--r { filter: drop-shadow(0 0 12px #7fd6ff88); }
+.lantern { position: absolute; top: 0; width: 2px; height: 30px; background: #111; }
+.lantern--l { left: 30%; } .lantern--r { left: 72%; }
+.lantern::after { content: ''; position: absolute; left: -8px; top: 30px; width: 18px; height: 22px; background: #ffcf6a; box-shadow: inset 0 0 0 3px #3a2a1a, 0 0 30px 12px #ffcf6a44; }
+.door-view { background: linear-gradient(90deg, #9aa3b3 0 8%, #7d8696 8% 48%, #1a1d24 48% 52%, #7d8696 52% 92%, #9aa3b3 92%) !important; }
+.door-frame { position: relative; }
+.door-frame::after { content: '▲'; position: absolute; right: -26px; top: 40px; font-size: 14px; color: var(--green); text-shadow: 0 0 6px var(--green); }
+.floor[data-theme="cave"] .box { background: linear-gradient(transparent 44%, #d8b27c 44% 56%, transparent 56%), #a07a4c; }
+
+/* =========================================================================
+   FLOOR DECOR — a row of pixel furniture standing on every room's floor.
+   Rooms reserve space at the bottom for it, so it never covers content.
+   Phones show the first 4 items, tablets 6, desktop all of them.
+   ========================================================================= */
+:root { --decor-h: 92px; --dsp: 3px; }
+@media (min-width: 700px) { :root { --decor-h: 112px; --dsp: 3.5px; } }
+@media (min-width: 1100px) { :root { --decor-h: 150px; --dsp: 5px; } }
+
+.room, .floor--final .room { padding-bottom: var(--decor-h); }
+.floor-decor {
+  position: absolute; z-index: 1; bottom: 0;
+  left: calc(var(--col) + 10px); right: 14px;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 10px;
+  pointer-events: none;
+  --sp: var(--dsp);
+}
+.floor-decor > * { flex: none; filter: drop-shadow(3px 2px 0 #0006); }
+.floor-decor > :nth-child(n + 5) { display: none; }
+@media (min-width: 700px) { .floor-decor > :nth-child(n + 5) { display: block; } .floor-decor > :nth-child(n + 7) { display: none; } }
+@media (min-width: 1100px) { .floor-decor { justify-content: space-around; } .floor-decor > :nth-child(n + 7) { display: block; } }
+
+/* items that stand on something / sit lower */
+.floor-decor .d-cat { margin-bottom: 0; }
+.floor-decor .d-shoes, .floor-decor .d-papers, .floor-decor .d-ball, .floor-decor .d-rock,
+.floor-decor .d-gem, .floor-decor .d-mushroom, .floor-decor .d-goldbars { align-self: flex-end; }
+.floor-decor .d-medal { align-self: center; margin-bottom: 30px; }
+
+/* the boombox is a real button inside the row */
+.floor-decor .boombox { position: relative; right: auto; bottom: auto; pointer-events: auto; --sp: var(--dsp); display: block; }
+.floor-decor .boombox-note { top: -22px; }
+
+/* crystals inside the cave row */
+.floor-decor .crystal { position: relative; left: auto; right: auto; bottom: auto; transform: none; line-height: 0; white-space: nowrap; }
+.floor-decor .crystal--l { display: block; }
+.floor-decor .crystal span { display: inline-block; vertical-align: bottom; margin-right: 2px; width: calc(var(--dsp) * 4); height: calc(var(--dsp) * 12); }
+.floor-decor .crystal span:nth-child(2) { width: calc(var(--dsp) * 5); height: calc(var(--dsp) * 18); }
+.floor-decor .crystal span:nth-child(3) { height: calc(var(--dsp) * 9); }
+
+/* furniture now stands directly on the floor */
+.sofa, .floorlamp { bottom: 0; }
+.goldpile { bottom: 0; }
+
+/* desktop: keep the row clear of the big furniture on the right */
+@media (min-width: 1100px) {
+  .floor[data-theme="living"] .floor-decor { right: 380px; }
+  .floor[data-theme="study"] .floor-decor { right: 270px; }
+  .floor[data-theme="archive"] .floor-decor { right: 180px; }
+  .floor[data-theme="lab"] .floor-decor { right: 190px; }
+  .floor[data-theme="vault"] .floor-decor { right: 260px; }
+}
+
+/* tablet: bring some wall pieces back where there's space next to content */
+@media (min-width: 700px) and (max-width: 1099px) {
+  .floor[data-theme="living"] .wallframes { display: flex; right: 24px; top: auto; bottom: calc(var(--decor-h) + 10px); }
+  .floor[data-theme="living"] .wallframes span { width: 40px; height: 48px; }
+  .floor[data-theme="living"] .wallframes span + span { width: 48px; height: 38px; }
+}
+
+/* room name in the speech bubble + level map */
+.bubble-place { display: block; margin-bottom: 4px; font-weight: 400; color: #2f6b3a; font-size: .85em; }
+.map-list .nm small { display: block; margin-top: 6px; font-family: var(--f-text); font-size: 18px; color: var(--muted); }
+
+/* ---------- show furniture where there's room for it ---------- */
+@media (min-width: 1100px) {
+  .wallframes, .bookshelf, .cabinet, .server, .shelf, .goldpile { display: flex; }
+  .clock, .sofa, .floorlamp, .rug, .prop--living, .vault-door, .crystal--l { display: block; }
+  .floor[data-theme="living"] .window--day { display: block; }
+  #certificates .floor-content { padding-right: 300px; }
+  #skills .floor-content { padding-right: 190px; }
+  #education .floor-content { padding-right: 230px; }
+  #experience .floor-content { padding-right: 200px; }
+}
+@media (max-width: 1099px) {
+  .floor[data-theme="living"] .window--day { display: none; }
+  .crystal--r { transform: scale(.6); transform-origin: bottom right; }
+}
