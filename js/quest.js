@@ -904,9 +904,8 @@
     'bengkel-one': {
       title: 'Bengkel.One', sub: 'PT Teknologi Mudah Terhubung', image: 'assets/projects/bengkel.one.png',
       description: 'Web-based workshop information system used to support vehicle registration, service management, sparepart inventory, service monitoring, payment recording, and receipt management.',
-      role: ['Full Stack Developer Intern'],
-      tech: ['PHP', 'Laravel', 'MySQL', 'HTML', 'CSS', 'JavaScript'], featuresLabel: 'FEATURES',
-      features: ['Customer Management', 'Vehicle Management', 'Service Management', 'Sparepart Management', 'Stock Management', 'Service Monitoring', 'Payment Recording', 'Receipt Management'],
+      role: ['Full Stack Developer'], tech: [], featuresLabel: 'FOCUS AREAS',
+      features: ['Frontend', 'Backend', 'Database Integration'],
     },
     'infaq': {
       title: 'Infaq Niaga', sub: 'PT Teknologi Mudah Terhubung', image: 'assets/projects/infaq.png',
